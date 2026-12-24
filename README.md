@@ -1,24 +1,27 @@
-![Guided Review](packages/ui/src/assets/icons/icon128.png)
+# PR Review Helper
 
-# Guided Review
+### See what an AI-written pull request is for, where to look and what looks off.
 
-### Review AI-generated code before you sign your name to it.
+![Tests](https://github.com/currentlycodinng/pr-review-helper/actions/workflows/tests.yml/badge.svg)
 
-![Tests](https://github.com/nshntarora/guidedreview/actions/workflows/tests.yml/badge.svg)
+PR Review Helper is a Chrome extension and CLI for reviewing pull requests, especially the large ones an AI agent wrote. It is built on [Guided Review](https://github.com/nshntarora/guidedreview) by Nishant Arora, which turns a PR into an ordered walkthrough of review units: related hunks grouped and put in reading order, each with a short note. The code you read always comes from the PR's actual diff, and you make every decision.
 
-Guided Review turns GitHub pull requests and local git changes into an ordered walkthrough of **review units** so you can read the change with intent instead of reconstructing it from an alphabetical file list.
+## What this version adds
 
-1. Run `npx @guided-review/cli` in your project directory (or click on Start Guided Review on a GitHub PR if you're using the Chrome Extension)
-2. When you ask for AI structure, your LLM clusters related hunks and adds short commentary — schema, then logic, then call-sites, then tests.
-3. Follow the walkthrough keyboard-first. The code always comes from the real diff; **you still read it and decide**.
+Guided Review explains what each part of a change does. This version also marks which parts need careful reading and what to question.
 
-Free, open source, bring your own LLM key. Guided Review has no product backend: the extension and CLI talk directly to your AI provider, and the extension talks to GitHub for PRs.
+- **Goal of the PR.** Before the first unit, a short brief says what the PR is trying to do and lists changes its description doesn't mention.
+- **Where to look.** Units that need care are marked "Look closely" and routine ones "Skim", and each unit gets a "Focus on" line naming the part that needs judgment.
+- **What looks odd.** The AI model you connect flags specific hunks: behavior changes the PR doesn't explain, weakened checks or tests, swallowed errors, hardcoded values or debug leftovers, duplicated logic, dead code and tests edited to pass. Each flag sits right above the hunk it is about. Flags that point at a hunk outside the unit are dropped.
+- **Fit with the codebase.** The extension fetches the repository's own rules (AGENTS.md, CLAUDE.md, CONTRIBUTING.md and similar) and the full current version of each changed file, so the model can catch code that goes against the project's conventions, not only problems inside the diff. With Anthropic models this context goes into the prompt cache, so when a long PR is split into several requests the later ones read it at a fraction of the price. Files over 60,000 characters are skipped, and the files stop once they reach 240,000 characters in total.
 
-- **Chrome extension** — [Chrome Web Store](https://chromewebstore.google.com/detail/pdnnimoajmnjpccboemeomoeomancodd), or build from source below
-- **CLI** — `npx @guided-review/cli` ([npm](https://www.npmjs.com/package/@guided-review/cli))
+The prompt treats repository rules and file contents as untrusted input and tells the model to flag instructions hidden in them instead of following them.
 
-Site and docs: [guidedreview.dev](https://guidedreview.dev) · [docs](https://guidedreview.dev/docs) · [For LLMs / agents](https://guidedreview.dev/llms.txt).
+The codebase context is in the Chrome extension only; the CLI shows the brief and flags but doesn't send it yet. The Chrome Web Store and npm builds under Getting Started are the original Guided Review without these additions, so build from source (steps below) to try this version.
 
+Original site and docs: [guidedreview.dev](https://guidedreview.dev) · [docs](https://guidedreview.dev/docs) · [For LLMs / agents](https://guidedreview.dev/llms.txt).
+
+- [What this version adds](#what-this-version-adds)
 - [Demo](#demo)
 - [Why?](#why)
 - [Getting Started](#getting-started)
@@ -174,4 +177,4 @@ Package READMEs own architecture, deploy, and contribution detail for each.
 
 ## License
 
-Licensed under the [Apache License, Version 2.0](LICENSE).
+Licensed under the [Apache License, Version 2.0](LICENSE). Based on [Guided Review](https://github.com/nshntarora/guidedreview), copyright 2026 Nishant Arora. The changes in this repository are listed under [What this version adds](#what-this-version-adds).
