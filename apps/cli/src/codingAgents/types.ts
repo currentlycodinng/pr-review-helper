@@ -54,7 +54,6 @@ export interface AgentIo {
   which(command: string): Promise<string | null>;
   readFile(path: string): Promise<string | null>;
   fileExists(path: string): Promise<boolean>;
-  readKeychainPassword(service: string): Promise<string | null>;
 }
 
 export function unusableAuth(

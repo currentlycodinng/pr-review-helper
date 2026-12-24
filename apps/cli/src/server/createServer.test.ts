@@ -557,9 +557,7 @@ describe("createReviewServer", () => {
         settings: {
           provider: "anthropic",
           model: "claude-sonnet-4-6",
-          apiKey: "sk-ant-oat01-live",
-          authScheme: "bearer",
-          extraHeaders: { "anthropic-beta": "oauth-2025-04-20" },
+          apiKey: "sk-ant-api03-live",
         },
         codingAgent: "claude-code",
       });
@@ -595,9 +593,7 @@ describe("createReviewServer", () => {
         settings: {
           provider: "anthropic",
           model: "claude-sonnet-4-6",
-          apiKey: "sk-ant-oat01-live",
-          authScheme: "bearer",
-          extraHeaders: { "anthropic-beta": "oauth-2025-04-20" },
+          apiKey: "sk-ant-api03-live",
         },
         codingAgent: "claude-code",
       });
@@ -735,8 +731,8 @@ describe("createReviewServer", () => {
             provider: "anthropic",
             auth: {
               provider: "anthropic",
-              secret: "sk-ant-oat01-live",
-              kind: "oauth",
+              secret: "sk-ant-api03-live",
+              kind: "api_key",
               usableForReview: true,
             },
           },
