@@ -44,44 +44,28 @@ describe("claudeCodeAdapter", () => {
     expect(auth.kind).toBe("api_key");
   });
 
-  it("maps a subscription token to bearer + beta header", async () => {
-    const io = createMemoryIo({
-      home,
-      files: {
-        [credPath]: oauthJson("sk-ant-oat01-from-file"),
-      },
-    });
-    const auth = await claudeCodeAdapter.resolveAuth(io);
-    expect(auth).toMatchObject({
-      kind: "oauth",
-      usableForReview: true,
-      secret: "sk-ant-oat01-from-file",
-      authScheme: "bearer",
-      extraHeaders: { "anthropic-beta": "oauth-2025-04-20" },
-    });
-  });
-
-  it("reads the macOS keychain credential", async () => {
+  it("never reads the Claude Code login, even when one exists", async () => {
     const io = createMemoryIo({
       home,
       platform: "darwin",
       binaries: ["claude"],
-      keychain: { "Claude Code-credentials": oauthJson("sk-ant-oat01-from-keychain") },
-    });
-    const auth = await claudeCodeAdapter.resolveAuth(io);
-    expect(auth.secret).toBe("sk-ant-oat01-from-keychain");
-    expect(auth.kind).toBe("oauth");
-  });
-
-  it("rejects an expired subscription login", async () => {
-    const io = createMemoryIo({
-      home,
-      files: {
-        [credPath]: oauthJson("sk-ant-oat01-old", Date.now() - 1000),
-      },
+      files: { [credPath]: oauthJson("sk-ant-oat01-from-file") },
     });
     const auth = await claudeCodeAdapter.resolveAuth(io);
     expect(auth.usableForReview).toBe(false);
-    expect(auth.reason).toMatch(/expired/i);
+    expect(auth.secret).toBe("");
+    expect(auth.reason).toMatch(/ANTHROPIC_API_KEY/);
+  });
+
+  it("rejects a subscription token put in ANTHROPIC_API_KEY", async () => {
+    const io = createMemoryIo({
+      home,
+      binaries: ["claude"],
+      env: { ANTHROPIC_API_KEY: "sk-ant-oat01-pasted" },
+    });
+    const auth = await claudeCodeAdapter.resolveAuth(io);
+    expect(auth.usableForReview).toBe(false);
+    expect(auth.secret).toBe("");
+    expect(auth.reason).toMatch(/subscription token/);
   });
 });

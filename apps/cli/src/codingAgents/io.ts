@@ -1,11 +1,7 @@
-import { execFile } from "node:child_process";
 import { homedir } from "node:os";
 import path from "node:path";
 import { access, readFile } from "node:fs/promises";
-import { promisify } from "node:util";
 import type { AgentIo } from "./types";
-
-const execFileAsync = promisify(execFile);
 
 async function pathExists(filePath: string): Promise<boolean> {
   try {
@@ -48,21 +44,6 @@ export function createDefaultAgentIo(): AgentIo {
       }
     },
     fileExists: pathExists,
-    async readKeychainPassword(service) {
-      if (process.platform !== "darwin") return null;
-      try {
-        const { stdout } = await execFileAsync("security", [
-          "find-generic-password",
-          "-s",
-          service,
-          "-w",
-        ]);
-        const value = stdout.trim();
-        return value || null;
-      } catch {
-        return null;
-      }
-    },
   };
 }
 
@@ -72,14 +53,12 @@ export function createMemoryIo(options: {
   platform?: NodeJS.Platform;
   binaries?: string[];
   files?: Record<string, string>;
-  keychain?: Record<string, string>;
 }): AgentIo {
   const home = options.home ?? "/home/test";
   const files = options.files ?? {};
   const binaries = new Set(options.binaries ?? []);
   const env = options.env ?? {};
   const platform = options.platform ?? "linux";
-  const keychain = options.keychain ?? {};
 
   return {
     homedir: () => home,
@@ -93,9 +72,6 @@ export function createMemoryIo(options: {
     },
     async fileExists(filePath) {
       return filePath in files;
-    },
-    async readKeychainPassword(service) {
-      return keychain[service] ?? null;
     },
   };
 }

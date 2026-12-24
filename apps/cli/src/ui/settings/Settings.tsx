@@ -103,9 +103,10 @@ function SubscriptionFields({ agent }: { agent: PublicAgent | undefined }) {
       >
         <WarningIcon className="text-warning" />
         <span>
-          This is unofficial and can break when the agent rotates a token, logs out, or stores a
-          session that the provider API will not accept (Codex ChatGPT logins do not work). A
-          console API key is the better option if you want the same review tomorrow.
+          This is unofficial and can break when the agent rotates a token or logs out. Claude Code
+          only works with an API key it is set up with: a Claude subscription login is never read.
+          Codex ChatGPT logins do not work either. A console API key is the better option if you
+          want the same review tomorrow.
         </span>
       </p>
       {agent && (

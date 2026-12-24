@@ -83,7 +83,7 @@ Keys resolve in order:
 2. A key saved in `~/.config/pr-review-helper/config.json`
 3. A coding agent already on this machine (Claude Code, Codex, or Grok)
 
-No key still walks one unit per file; **Structure With AI** asks for one. In the UI, open **Settings** (`⌘/Ctrl` + `,`) to paste an API key or turn on **Use My Subscription** to use an agent already logged in on the machine. The agent token stays in that agent's store. A saved API key always wins for that machine; flags and env still win for the current run.
+No key still walks one unit per file; **Structure With AI** asks for one. In the UI, open **Settings** (`⌘/Ctrl` + `,`) to paste an API key or turn on **Use My Subscription** to reuse an agent already set up on the machine. The agent token stays in that agent's store. For Claude Code this needs an `ANTHROPIC_API_KEY` in its environment or `settings.json`: PR Review Helper never reads a Claude subscription login. A saved API key always wins for that machine; flags and env still win for the current run.
 
 ## License
 

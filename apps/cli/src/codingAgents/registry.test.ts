@@ -127,18 +127,16 @@ describe("parseCodingAgentFlag / settingsFromAuth", () => {
     const settings = settingsFromAuth({
       provider: "anthropic",
       model: "claude-sonnet-4-6",
-      secret: "sk-ant-oat01-x",
-      kind: "oauth",
+      secret: "sk-ant-api03-x",
+      kind: "api_key",
       usableForReview: true,
-      authScheme: "bearer",
-      extraHeaders: { "anthropic-beta": "oauth-2025-04-20" },
+      extraHeaders: { "x-test": "1" },
     });
     expect(settings).toMatchObject({
       provider: "anthropic",
       model: "claude-sonnet-4-6",
-      apiKey: "sk-ant-oat01-x",
-      authScheme: "bearer",
-      extraHeaders: { "anthropic-beta": "oauth-2025-04-20" },
+      apiKey: "sk-ant-api03-x",
+      extraHeaders: { "x-test": "1" },
     });
   });
 

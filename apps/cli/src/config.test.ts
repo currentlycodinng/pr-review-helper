@@ -78,8 +78,8 @@ describe("resolveSettings", () => {
       home: "/home/test",
       binaries: ["claude"],
       files: {
-        "/home/test/.claude/.credentials.json": JSON.stringify({
-          claudeAiOauth: { accessToken: "sk-ant-oat01-live", expiresAt: Date.now() + 60_000 },
+        "/home/test/.claude/settings.json": JSON.stringify({
+          env: { ANTHROPIC_API_KEY: "sk-ant-api03-live" },
         }),
       },
     });
@@ -90,8 +90,7 @@ describe("resolveSettings", () => {
       log: () => undefined,
     });
     expect(resolved.codingAgent).toBe("claude-code");
-    expect(resolved.settings.apiKey).toBe("sk-ant-oat01-live");
-    expect(resolved.settings.authScheme).toBe("bearer");
+    expect(resolved.settings.apiKey).toBe("sk-ant-api03-live");
 
     const saved = JSON.parse(await readFile(path.join(dir, "config.json"), "utf8")) as {
       codingAgent?: string;
@@ -108,8 +107,8 @@ describe("resolveSettings", () => {
       binaries: ["claude", "grok"],
       env: { ANTHROPIC_API_KEY: undefined, XAI_API_KEY: undefined },
       files: {
-        "/home/test/.claude/.credentials.json": JSON.stringify({
-          claudeAiOauth: { accessToken: "sk-ant-oat01-live", expiresAt: Date.now() + 60_000 },
+        "/home/test/.claude/settings.json": JSON.stringify({
+          env: { ANTHROPIC_API_KEY: "sk-ant-api03-live" },
         }),
         "/home/test/.grok/auth.json": JSON.stringify({
           "https://auth.x.ai::a": {
@@ -140,9 +139,8 @@ describe("applyProviderSettings", () => {
   const agentSettings = {
     provider: "anthropic" as const,
     model: "claude-sonnet-4-6",
-    apiKey: "sk-ant-oat01-live",
-    authScheme: "bearer" as const,
-    extraHeaders: { "anthropic-beta": "oauth-2025-04-20" },
+    apiKey: "sk-ant-api03-live",
+    extraHeaders: { "x-test": "1" },
   };
 
   it("keeps agent auth when no key is pasted", () => {
@@ -150,9 +148,8 @@ describe("applyProviderSettings", () => {
       provider: "anthropic",
       model: "claude-opus-4-8",
     });
-    expect(next.settings.authScheme).toBe("bearer");
-    expect(next.settings.extraHeaders).toEqual({ "anthropic-beta": "oauth-2025-04-20" });
-    expect(next.settings.apiKey).toBe("sk-ant-oat01-live");
+    expect(next.settings.extraHeaders).toEqual({ "x-test": "1" });
+    expect(next.settings.apiKey).toBe("sk-ant-api03-live");
     expect(next.codingAgent).toBe("claude-code");
     expect(next.persist.apiKey).toBeUndefined();
     expect(next.persist.model).toBe("claude-opus-4-8");
