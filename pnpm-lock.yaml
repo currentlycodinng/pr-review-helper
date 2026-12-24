@@ -230,8 +230,8 @@ importers:
         version: 4.0.1(supports-color@10.2.2)
     devDependencies:
       '@next/env':
-        specifier: ^16.4.2
-        version: 16.4.2
+        specifier: ^16.5.3
+        version: 16.5.3
       '@playwright/test':
         specifier: ^1.64.1
         version: 1.64.1
@@ -967,11 +967,11 @@ packages:
       '@types/react': ^19.2.17
       react: '>=16'
 
-  '@next/env@16.4.2':
-    resolution: {integrity: sha512-nTUTFH7G5/J/fmpkjVLegOkqyKOP0CEsJcMsyO4UCYeN1su+YMW/MfaSErnJskL7XM+UDK6aTvslxsRCyya/sA==}
-
   '@next/env@16.4.5':
     resolution: {integrity: sha512-JwSPwpdkZL5VMl2jA/q+JI8MZdweAL3xmw5/tb9y/TLtmS0YXZnmYDzSihwk8xTj1OL+WM53gTqaj96yuLp6Xw==}
+
+  '@next/env@16.5.3':
+    resolution: {integrity: sha512-nbG6LWUHzmaOmclRdHMWDlSUXqnCcYGlnDjSWCWt5YeuKNsRec3GQaBuG6mdK1lDYPnGTm6eurl7qbI4rwadwA==}
 
   '@next/mdx@16.4.5':
     resolution: {integrity: sha512-xAwdzqam24Axqk87G1n1F7tibfi1CxVskRpk8Oi3vmTlGr8QdYmaCzOMz5A5zinXlJdEyocw0JYjXSfRb5o1vg==}
@@ -4130,9 +4130,9 @@ snapshots:
       '@types/react': 19.3.0
       react: 19.3.1
 
-  '@next/env@16.4.2': {}
-
   '@next/env@16.4.5': {}
+
+  '@next/env@16.5.3': {}
 
   '@next/mdx@16.4.5(@mdx-js/loader@3.1.1(supports-color@10.2.2))(@mdx-js/react@3.1.1(@types/react@19.3.0)(react@19.3.1))':
     dependencies:
