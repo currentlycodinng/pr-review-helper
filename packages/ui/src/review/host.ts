@@ -68,6 +68,28 @@ export interface FilePreviewRequest {
   context: ReviewContext;
 }
 
+/** One question about the PR, a part of it, or selected lines. */
+export interface AskRequest {
+  question: string;
+  /** Earlier turns of this conversation, oldest first. */
+  history: { question: string; answer: string }[];
+  context: ReviewContext;
+  brief?: ReviewBrief;
+  unit?: { title: string; context: string };
+  /** What the question is about, e.g. "src/a.ts:L10–L14". */
+  scopeLabel: string;
+  /** Diff-style code with line numbers: the selection or the part's hunks. */
+  code: string;
+  /** File whose current text the host may add for context. */
+  filePath?: string;
+}
+
+export interface AskHandlers {
+  onText: (text: string) => void;
+  onDone: () => void;
+  onError: (message: string) => void;
+}
+
 export interface ReviewHost {
   kind: "github" | "local";
   /** Marketing demo controls. The underlying kind still drives the real host UI. */
@@ -102,6 +124,8 @@ export interface ReviewHost {
    * otherwise it is primary. Overlay owns formatting and copying.
    */
   exportNotes?: (drafts: DraftComment[]) => void | Promise<void>;
+  /** Enables Ask: questions about the PR answered by the host's model. */
+  ask?(request: AskRequest, handlers: AskHandlers): { cancel(): void };
 }
 
 const ReviewHostContext = createContext<ReviewHost | null>(null);

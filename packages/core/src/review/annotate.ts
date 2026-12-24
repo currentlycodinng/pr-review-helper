@@ -35,6 +35,8 @@ export interface AnnotateReviewInput {
   signal?: AbortSignal;
   /** Rules files and full changed files; capped here, so hosts may pass everything they fetched. */
   codebase?: CodebaseContext;
+  /** Overrides the client for settings.provider, e.g. a host that runs a local CLI. */
+  client?: ProviderClient;
 }
 
 /**
@@ -53,7 +55,7 @@ export async function* annotateReview(
     // "processing the diff" even when those steps take a while.
     yield { type: "STATUS", phase: "waiting_for_tokens" };
 
-    const client = getProviderClient(settings.provider);
+    const client = input.client ?? getProviderClient(settings.provider);
     const chunks = chunkDiffByFile(diff).filter((chunk) => chunk.files.length > 0);
     const allUnits: ReviewUnit[] = [];
     const seenHunkIds = new Set<string>();

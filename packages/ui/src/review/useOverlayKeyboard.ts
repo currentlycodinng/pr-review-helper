@@ -26,6 +26,8 @@
  * Do not redesign this as a generic keyboard framework. The ref pattern exists
  * only because capture ownership and React synthetic handlers cannot both win.
  */
+import { askAboutSelection } from "./ask";
+import { getActiveReviewHost } from "./host";
 import { useEffect, useRef, type MutableRefObject, type RefObject } from "react";
 import { getConfirmationDialogElement, isConfirmationOpen } from "@pr-review-helper/ui";
 import type { SelectableLine } from "./commentTypes";
@@ -459,6 +461,11 @@ export function useOverlayKeyboard({
           event.preventDefault();
           store.openComposer();
           return;
+        case "a":
+          if (!getActiveReviewHost()?.ask) return;
+          event.preventDefault();
+          askAboutSelection("", currentUnitId);
+          return;
         case "ArrowRight":
           event.preventDefault();
           store.goNext();
@@ -564,6 +571,14 @@ export function useOverlayKeyboard({
       // a choice, but it does not use ←/→; let those resume review navigation.
       // We still leave its other keys alone for native-like typeahead and
       // ArrowUp/ArrowDown behavior.
+      // The ask panel handles its own typing, Esc and ⌘/Ctrl+Enter.
+      if (
+        event
+          .composedPath()
+          .some((node) => node instanceof HTMLElement && node.hasAttribute("data-review-own-keys"))
+      ) {
+        return;
+      }
       const comboboxState = getComboboxState(event);
       if (!paletteOpenRef.current && shouldLetComboboxHandleKey(comboboxState, event.key)) {
         return;

@@ -363,7 +363,15 @@ export function DiffPane({
   );
 
   return (
-    <div ref={rootRef}>
+    <div
+      ref={rootRef}
+      onClick={(event) => {
+        const row = (event.target as Element).closest("[data-line-id]");
+        if (!row || (!event.shiftKey && window.getSelection()?.toString())) return;
+        if (event.shiftKey) window.getSelection()?.removeAllRanges();
+        useReviewStore.getState().clickLine(row.getAttribute("data-line-id") ?? "", event.shiftKey);
+      }}
+    >
       <div
         role="status"
         aria-live="polite"

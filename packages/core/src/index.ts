@@ -78,6 +78,8 @@ export {
 } from "./providers/catalog";
 export type { ProviderId } from "./providers/catalog";
 export { getProviderClient } from "./providers";
+export { postProviderJson } from "./providers/http";
+export { readSseJsonStream } from "./providers/sse";
 export { ProviderError } from "./providers/types";
 export type {
   ProviderClient,

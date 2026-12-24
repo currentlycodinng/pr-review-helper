@@ -10,6 +10,8 @@ interface CommentComposerProps {
   endLine: number;
   onSave: (body: string) => void;
   onCancel: () => void;
+  /** Ask the model about the selected lines instead of saving a draft. */
+  onAsk?: (question: string) => void;
 }
 
 /**
@@ -22,6 +24,7 @@ export function CommentComposer({
   endLine,
   onSave,
   onCancel,
+  onAsk,
 }: CommentComposerProps) {
   const body = useReviewStore((s) => s.composerText);
   const setBody = useReviewStore((s) => s.setComposerText);
@@ -71,6 +74,16 @@ export function CommentComposer({
           Cancel
           <Kbd>Esc</Kbd>
         </Button>
+        {onAsk && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => onAsk(body)}
+            data-testid="comment-composer-ask"
+          >
+            Ask About These Lines
+          </Button>
+        )}
         <Button
           size="sm"
           disabled={!canSave}

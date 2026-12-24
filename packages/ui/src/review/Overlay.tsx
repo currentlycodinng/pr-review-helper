@@ -1,3 +1,4 @@
+import { AskPanel, SelectionAskBar } from "@pr-review-helper/ui/review/components/AskPanel";
 import { useCallback, useEffect, useLayoutEffect, useId, useMemo, useRef, useState } from "react";
 import type { SelectHandle } from "@pr-review-helper/ui";
 import { formatAgentPrompt, resolveUnitFiles, summarizeDiff } from "@pr-review-helper/core";
@@ -774,6 +775,9 @@ function ReviewLayout({
         commentCount={submitSuccess?.commentCount ?? 0}
         onExit={exitAfterSubmit}
       />
+
+      {host.ask && <AskPanel />}
+      {host.ask && <SelectionAskBar unitId={currentUnitId} />}
 
       {!inert && <ConfirmationHost />}
     </div>

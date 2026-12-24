@@ -4,7 +4,7 @@
 
 ![Tests](https://github.com/currentlycodinng/pr-review-helper/actions/workflows/tests.yml/badge.svg)
 
-PR Review Helper is a Chrome extension and CLI for reviewing pull requests, especially the large ones an AI agent wrote. It is built on [Guided Review](https://github.com/nshntarora/guidedreview) by Nishant Arora, which turns a PR into an ordered walkthrough of review units: related hunks grouped and put in reading order, each with a short note. The code you read always comes from the PR's actual diff, and you make every decision.
+PR Review Helper is a Chrome extension, a VS Code extension and a CLI for reviewing pull requests, especially the large ones an AI agent wrote. It is built on [Guided Review](https://github.com/nshntarora/guidedreview) by Nishant Arora, which turns a PR into an ordered walkthrough of review units: related hunks grouped and put in reading order, each with a short note. The code you read always comes from the PR's actual diff, and you make every decision.
 
 ## What this version adds
 
@@ -15,9 +15,12 @@ Guided Review explains what each part of a change does. This version also marks 
 - **What looks odd.** The AI model you connect flags specific hunks: behavior changes the PR doesn't explain, weakened checks or tests, swallowed errors, hardcoded values or debug leftovers, duplicated logic, dead code and tests edited to pass. Each flag sits right above the hunk it is about. Flags that point at a hunk outside the unit are dropped.
 - **Fit with the codebase.** The extension fetches the repository's own rules (AGENTS.md, CLAUDE.md, CONTRIBUTING.md and similar) and the full current version of each changed file, so the model can catch code that goes against the project's conventions, not only problems inside the diff. With Anthropic models this context goes into the prompt cache, so when a long PR is split into several requests the later ones read it at a fraction of the price. Files over 60,000 characters are skipped, and the files stop once they reach 240,000 characters in total.
 
+- **Ask about the code (VS Code).** Select lines in the diff, or pick a whole unit, and ask a question. The answer streams into a side panel, and you can ask follow-ups. The model gets the PR description, the brief, the selected code and the full current file.
+- **Submit from VS Code.** Write line comments, then submit the review with Approve, Comment or Request changes straight to GitHub, signed in with VS Code's own GitHub account.
+
 The prompt treats repository rules and file contents as untrusted input and tells the model to flag instructions hidden in them instead of following them.
 
-The codebase context is in the Chrome extension only; the CLI shows the brief and flags but doesn't send it yet. The Chrome Web Store and npm releases are the original Guided Review without these additions, so build from source (steps below) to try this version.
+The codebase context is in the Chrome and VS Code extensions; the CLI shows the brief and flags but doesn't send it yet. The Chrome Web Store and npm releases are the original Guided Review without these additions, so build from source (steps below) to try this version.
 
 Most of the [original Guided Review docs](https://guidedreview.dev/docs) apply to this version too.
 
@@ -26,6 +29,7 @@ Most of the [original Guided Review docs](https://guidedreview.dev/docs) apply t
 - [Why?](#why)
 - [Getting Started](#getting-started)
   - [Chrome extension](#chrome-extension)
+  - [VS Code extension](#vs-code-extension)
   - [Local CLI](#local-cli)
   - [Development](#development)
   - [Building](#building)
@@ -68,6 +72,23 @@ pnpm build:extension
    - **Load unpacked** → select **`apps/extension/dist`** (never a root-level `dist/`)
 
 4. Open Options → add an LLM API key → open a GitHub PR → **Start PR Review Helper**
+
+### VS Code extension
+
+Requires **Node.js** ≥ 22, **pnpm** ≥ 11 and **VS Code** 1.150 or later. From the repository root:
+
+```bash
+pnpm install
+pnpm --filter pr-review-helper-vscode package
+code --install-extension apps/vscode/dist-vsix/pr-review-helper.vsix
+```
+
+Run **PR Review Helper: Review Pull Request** from the Command Palette and paste a PR link (it suggests the PR of the current branch). VS Code asks you to sign in to GitHub. The first time, it also asks how to reach Claude:
+
+- **Claude Code** runs the `claude` CLI already installed and signed in on your machine, so reviews count toward your own Claude plan. The extension starts the CLI and reads its output, and never sees or stores your Claude login.
+- **Anthropic API key** calls the API with a key you paste. The key is kept in VS Code's secret storage.
+
+Switch later with **PR Review Helper: Connect to Claude**, or clear the choice with **Disconnect From Claude**. The `prReviewHelper.model` setting picks the model (default `claude-sonnet-5-5`). When the PR's branch is checked out, flags also appear as comments in the editor.
 
 ### Local CLI
 

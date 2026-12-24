@@ -253,6 +253,8 @@ interface ReviewState {
   setDiffViewMode: (mode: DiffViewMode) => void;
 
   enterCommentMode: (lines: SelectableLine[]) => void;
+  /** Click selects a line; shift-click extends the selection from the anchor. */
+  clickLine: (lineId: string, extend: boolean) => void;
   exitCommentMode: () => void;
   /**
    * Replace the selectable-line list (e.g. after split/unified toggle).
@@ -624,6 +626,15 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
       lineSelection: { anchorIndex: 0, focusIndex: 0 },
       composerOpen: false,
     });
+  },
+
+  clickLine: (lineId, extend) => {
+    const { selectableLines, uiMode, lineSelection, composerOpen } = get();
+    const index = selectableLines.findIndex((line) => line.id === lineId);
+    if (index < 0 || composerOpen) return;
+    const anchorIndex =
+      extend && uiMode === "comment" && lineSelection ? lineSelection.anchorIndex : index;
+    set({ uiMode: "comment", lineSelection: { anchorIndex, focusIndex: index } });
   },
 
   exitCommentMode: () => set({ ...COMMENT_UI_RESET }),
