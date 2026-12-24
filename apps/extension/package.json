@@ -1,5 +1,5 @@
 {
-  "name": "@guided-review/extension",
+  "name": "@pr-review-helper/extension",
   "private": true,
   "version": "0.4.0",
   "license": "Apache-2.0",
@@ -24,8 +24,8 @@
   },
   "dependencies": {
     "@fontsource/victor-mono": "^5.3.0",
-    "@guided-review/core": "workspace:*",
-    "@guided-review/ui": "workspace:*",
+    "@pr-review-helper/core": "workspace:*",
+    "@pr-review-helper/ui": "workspace:*",
     "dompurify": "^3.4.17",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

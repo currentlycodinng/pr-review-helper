@@ -37,7 +37,7 @@ import { fetchPRDiff, parsePRUrl } from "@extension/lib/github/diffFetch";
 import { fetchRawFilePreview } from "@extension/lib/github/rawFile";
 import { fetchCodebaseContext } from "@extension/lib/github/codebaseContext";
 import { submitPullRequestReview } from "@extension/lib/github/submitReview";
-import { annotateReview, getProviderClient, ProviderError } from "@guided-review/core";
+import { annotateReview, getProviderClient, ProviderError } from "@pr-review-helper/core";
 import { getProviderSettings } from "@extension/lib/settings";
 import { grantSessionAccessToContentScripts } from "@extension/lib/storage";
 

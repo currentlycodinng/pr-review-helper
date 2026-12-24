@@ -1,4 +1,4 @@
-import type { DiffLine } from "@guided-review/ui/review/types";
+import type { DiffLine } from "@pr-review-helper/ui/review/types";
 
 /** One side of a split-diff row. */
 export type SplitCell =

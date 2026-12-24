@@ -1,19 +1,13 @@
-const SITE_URL = "https://guidedreview.dev";
-const DOCS_URL = `${SITE_URL}/docs`;
+const DOCS_URL = "https://guidedreview.dev/docs";
 const LOCAL_REVIEW_URL = `${DOCS_URL}/cli`;
-const PRIVACY_POLICY_URL = `${SITE_URL}/privacy`;
-const TERMS_URL = `${SITE_URL}/terms`;
-const GITHUB_REPO_URL = "https://github.com/nshntarora/guidedreview";
+const GITHUB_REPO_URL = "https://github.com/currentlycodinng/pr-review-helper";
 
 const textLink =
   "font-medium focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const LINKS = [
-  { href: SITE_URL, label: "Website" },
   { href: DOCS_URL, label: "Docs" },
   { href: GITHUB_REPO_URL, label: "GitHub" },
-  { href: PRIVACY_POLICY_URL, label: "Privacy" },
-  { href: TERMS_URL, label: "Terms" },
 ] as const;
 
 /**
@@ -37,14 +31,14 @@ export function About() {
           aria-hidden="true"
         />
         <h1 className="mt-5 m-0 font-brand text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Guided Review
+          PR Review Helper
         </h1>
         {version ? (
           <p className="mt-2 m-0 font-mono text-xs text-muted tabular-nums">v{version}</p>
         ) : null}
         <p className="mt-5 m-0 text-base leading-relaxed text-muted text-balance sm:text-lg">
-          Guided Review clusters related changes in GitHub PRs into ordered review units with short
-          context. AI structures the walkthrough; you read the real diff and decide.
+          PR Review Helper clusters related changes in GitHub PRs into ordered review units with
+          short context. AI structures the walkthrough; you read the real diff and decide.
         </p>
         <p className="mt-3 m-0 font-mono text-xs text-muted">
           Free · Open source · Bring your own LLM key
@@ -61,15 +55,15 @@ export function About() {
         <ol className="mt-4 m-0 list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted">
           <li>Open a pull request on GitHub.</li>
           <li>
-            Click <strong className="font-semibold text-foreground">Start Guided Review</strong> on
-            the PR page.
+            Click <strong className="font-semibold text-foreground">Start PR Review Helper</strong>{" "}
+            on the PR page.
           </li>
           <li>
             The extension fetches the diff and sends it to the AI provider you configured, which
             clusters related changes into an ordered walkthrough.
           </li>
           <li>
-            Follow the walkthrough in Guided Review — real diff hunks, short context, and your
+            Follow the walkthrough in PR Review Helper — real diff hunks, short context, and your
             judgment.
           </li>
         </ol>
@@ -101,9 +95,9 @@ export function About() {
           Privacy
         </h2>
         <p className="mt-4 m-0 text-base leading-relaxed text-muted">
-          Guided Review has no product backend. PR content comes from GitHub and is sent only to the
-          provider you choose. Reviews return to GitHub only when you submit. Your API key stays in
-          this browser via{" "}
+          PR Review Helper has no product backend. PR content comes from GitHub and is sent only to
+          the provider you choose. Reviews return to GitHub only when you submit. Your API key stays
+          in this browser via{" "}
           <code className="rounded bg-surface-raised px-1 py-0.5 font-mono text-sm text-foreground">
             chrome.storage.local
           </code>

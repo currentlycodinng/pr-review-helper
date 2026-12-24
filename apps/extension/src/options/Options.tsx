@@ -6,7 +6,7 @@ import {
   modelsForProvider,
   PROVIDER_LIST,
   type ProviderId,
-} from "@guided-review/core";
+} from "@pr-review-helper/core";
 import { getAutoOpenOnFilesTab, setAutoOpenOnFilesTab } from "@extension/lib/preferences";
 import { getProviderSettings, setProviderSettings } from "@extension/lib/settings";
 import { requestTestConnection } from "@extension/lib/messaging";
@@ -22,7 +22,7 @@ import {
   Spinner,
   Toggle,
   type SelectOption,
-} from "@guided-review/ui";
+} from "@pr-review-helper/ui";
 
 function providerIconSrc(provider: ProviderId): string {
   const def = getProvider(provider);
@@ -255,7 +255,7 @@ export function Options() {
         <Card
           title="Review"
           titleId="review-heading"
-          description="How Guided Review behaves when you open a pull request."
+          description="How PR Review Helper behaves when you open a pull request."
         >
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
@@ -266,8 +266,8 @@ export function Options() {
                 Automatically Open on Files Changed
               </p>
               <p id="autoOpenOnFilesTab-hint" className="mt-1 m-0 text-sm text-muted">
-                When enabled, Guided Review opens (or resumes) automatically on a PR’s Files changed
-                / Changes tab. You can still start it from the button anytime.
+                When enabled, PR Review Helper opens (or resumes) automatically on a PR’s Files
+                changed / Changes tab. You can still start it from the button anytime.
               </p>
             </div>
             <Toggle
@@ -283,8 +283,8 @@ export function Options() {
       </div>
 
       <p className="mt-6 m-0 text-sm leading-relaxed text-muted">
-        Guided Review has no product backend. PR content comes from GitHub and is sent only to the
-        provider you choose. Reviews return to GitHub only when you submit.
+        PR Review Helper has no product backend. PR content comes from GitHub and is sent only to
+        the provider you choose. Reviews return to GitHub only when you submit.
       </p>
     </main>
   );

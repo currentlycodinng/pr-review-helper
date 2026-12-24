@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import type { ReviewCommentInput } from "@guided-review/ui/review/types";
-import type { ReviewContext } from "@guided-review/core";
-import { EMPTY_REVIEW_BODY_MESSAGE } from "@guided-review/ui/review/types";
+import type { ReviewCommentInput } from "@pr-review-helper/ui/review/types";
+import type { ReviewContext } from "@pr-review-helper/core";
+import { EMPTY_REVIEW_BODY_MESSAGE } from "@pr-review-helper/ui/review/types";
 import type { DraftComment, ReviewEvent, ReviewSubmission } from "./commentTypes";
 import { useReviewHost } from "./host";
 

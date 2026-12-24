@@ -1,8 +1,8 @@
 import { memo, useMemo } from "react";
-import { Button, cn } from "@guided-review/ui";
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { Button, cn } from "@pr-review-helper/ui";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 import { FileIcon, FolderIcon } from "./FileIcon";
-import type { FileDirectory } from "@guided-review/ui/review/fileNavigation";
+import type { FileDirectory } from "@pr-review-helper/ui/review/fileNavigation";
 
 export const FileNavigation = memo(function FileNavigationRows({
   directory,

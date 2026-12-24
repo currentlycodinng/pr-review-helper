@@ -200,7 +200,7 @@ function mapHttpError(
       error: composeError(
         `Could not access ${prLabel} while ${ctx.action} (HTTP 404).`,
         apiDetail,
-        "Confirm the PR still exists and that your connected GitHub account can open it. For private org repos, authorize SSO for the Guided Review token (GitHub → Settings → Applications) or reconnect GitHub with repo access in Options.",
+        "Confirm the PR still exists and that your connected GitHub account can open it. For private org repos, authorize SSO for the PR Review Helper token (GitHub → Settings → Applications) or reconnect GitHub with repo access in Options.",
       ),
     };
   }

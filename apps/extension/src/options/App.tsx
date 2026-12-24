@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { cn } from "@guided-review/ui";
+import { cn } from "@pr-review-helper/ui";
 import { About } from "./About";
 import { Options } from "./Options";
 
@@ -11,8 +11,8 @@ const DOCS_URL = "https://guidedreview.dev/docs";
  * place a route is declared — nav, title, and the union type all derive from it.
  */
 const ROUTES = [
-  { id: "settings", label: "Settings", title: "Guided Review — Settings" },
-  { id: "about", label: "About", title: "Guided Review — About" },
+  { id: "settings", label: "Settings", title: "PR Review Helper — Settings" },
+  { id: "about", label: "About", title: "PR Review Helper — About" },
 ] as const;
 
 export type OptionsRoute = (typeof ROUTES)[number]["id"];
@@ -58,7 +58,7 @@ export function OptionsShell({ route, children }: { route: OptionsRoute; childre
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-5 py-3.5 sm:px-6">
           <img
             src={logoUrl}
-            alt="Guided Review"
+            alt="PR Review Helper"
             width={350}
             height={49}
             className="block h-6 w-auto shrink-0 sm:h-7"

@@ -12,10 +12,10 @@ const CLASSIC_ANCHORS = [
   ".gh-header-show",
 ] as const;
 
-export const FALLBACK_HOST_ID = "guided-review-start-btn-host";
+export const FALLBACK_HOST_ID = "pr-review-helper-start-btn-host";
 
 /**
- * Find a DOM node to append the "Start Guided Review" button into.
+ * Find a DOM node to append the "Start PR Review Helper" button into.
  * Returns null when no known header slot is present yet (caller may create a
  * fallback host, and the mutation observer will retry as the SPA renders).
  */

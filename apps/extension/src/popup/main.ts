@@ -1,12 +1,12 @@
 import { parsePRUrl } from "@extension/lib/github/diffFetch";
 import { isIgnoredPrPath } from "@extension/lib/github/prUrls";
-import { MessageType, type StartGuidedReviewMessage } from "@extension/lib/types";
+import { MessageType, type StartPrReviewHelperMessage } from "@extension/lib/types";
 import "./popup.css";
 
 const NOT_ON_PR = "Open a GitHub pull request page to start a review.";
 const RELOAD_PR = "Reload this pull request page, then try again.";
 const IGNORED_PR_PATH =
-  "Guided Review is not available on this pull request page (for example, conflict resolution).";
+  "PR Review Helper is not available on this pull request page (for example, conflict resolution).";
 
 /** Path registered as `options_page` in the manifest (stable across builds). */
 const OPTIONS_PAGE = "src/options/index.html";
@@ -47,7 +47,7 @@ async function init(): Promise<void> {
       return;
     }
 
-    const message: StartGuidedReviewMessage = { type: MessageType.START_GUIDED_REVIEW };
+    const message: StartPrReviewHelperMessage = { type: MessageType.START_PR_REVIEW_HELPER };
     try {
       await chrome.tabs.sendMessage(tabId, message);
       window.close();

@@ -27,7 +27,7 @@
  * only because capture ownership and React synthetic handlers cannot both win.
  */
 import { useEffect, useRef, type MutableRefObject, type RefObject } from "react";
-import { getConfirmationDialogElement, isConfirmationOpen } from "@guided-review/ui";
+import { getConfirmationDialogElement, isConfirmationOpen } from "@pr-review-helper/ui";
 import type { SelectableLine } from "./commentTypes";
 import type { DiffViewMode } from "./diffView";
 import { trapTabKey } from "./focusTrap";
@@ -151,7 +151,7 @@ interface UseOverlayKeyboardOptions {
 }
 
 /**
- * Global keyboard handling for the guided-review overlay.
+ * Global keyboard handling for the pr-review-helper overlay.
  * See module comment above for capture-phase ownership and action-ref contract.
  */
 export function useOverlayKeyboard({

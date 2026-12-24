@@ -1,5 +1,5 @@
-import type { ProviderSettings } from "@guided-review/core";
-import { normalizeProviderSettings } from "@guided-review/core";
+import type { ProviderSettings } from "@pr-review-helper/core";
+import { normalizeProviderSettings } from "@pr-review-helper/core";
 import { claudeCodeAdapter } from "./claudeCode";
 import { codexAdapter } from "./codex";
 import { grokAdapter } from "./grok";
@@ -65,7 +65,7 @@ export function formatUnusable(detected: DetectedAgent[]): string {
     .filter((agent) => agent.auth.reason)
     .map((agent) => `${agent.displayName}: ${agent.auth.reason}`)
     .join("\n");
-  const header = `Found ${list}, but none have a key Guided Review can use yet.`;
+  const header = `Found ${list}, but none have a key PR Review Helper can use yet.`;
   return reasons ? `${header}\n${reasons}` : header;
 }
 

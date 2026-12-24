@@ -5,7 +5,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import net from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { ParsedDiff } from "@guided-review/core";
+import type { ParsedDiff } from "@pr-review-helper/core";
 import { buildLocalReview, type LocalReviewSnapshot } from "../git/localDiff";
 import { configPath } from "../config";
 import type { CliStatus } from "../banner";
@@ -513,16 +513,16 @@ describe("createReviewServer", () => {
   });
 
   describe("PUT /api/settings", () => {
-    const prevConfigDir = process.env.GUIDED_REVIEW_CONFIG_DIR;
+    const prevConfigDir = process.env.PR_REVIEW_HELPER_CONFIG_DIR;
 
     afterEach(() => {
-      if (prevConfigDir === undefined) delete process.env.GUIDED_REVIEW_CONFIG_DIR;
-      else process.env.GUIDED_REVIEW_CONFIG_DIR = prevConfigDir;
+      if (prevConfigDir === undefined) delete process.env.PR_REVIEW_HELPER_CONFIG_DIR;
+      else process.env.PR_REVIEW_HELPER_CONFIG_DIR = prevConfigDir;
     });
 
     async function withTempConfig(): Promise<string> {
       const dir = await mkdir(path.join(os.tmpdir(), `gr-cfg-${Date.now()}`), { recursive: true });
-      process.env.GUIDED_REVIEW_CONFIG_DIR = dir!;
+      process.env.PR_REVIEW_HELPER_CONFIG_DIR = dir!;
       return dir!;
     }
 
@@ -784,16 +784,16 @@ describe("createReviewServer", () => {
   });
 
   describe("POST /api/settings/test", () => {
-    const prevConfigDir = process.env.GUIDED_REVIEW_CONFIG_DIR;
+    const prevConfigDir = process.env.PR_REVIEW_HELPER_CONFIG_DIR;
 
     afterEach(() => {
-      if (prevConfigDir === undefined) delete process.env.GUIDED_REVIEW_CONFIG_DIR;
-      else process.env.GUIDED_REVIEW_CONFIG_DIR = prevConfigDir;
+      if (prevConfigDir === undefined) delete process.env.PR_REVIEW_HELPER_CONFIG_DIR;
+      else process.env.PR_REVIEW_HELPER_CONFIG_DIR = prevConfigDir;
     });
 
     it("returns ok when the probe succeeds", async () => {
       const dir = await mkdir(path.join(os.tmpdir(), `gr-cfg-${Date.now()}`), { recursive: true });
-      process.env.GUIDED_REVIEW_CONFIG_DIR = dir!;
+      process.env.PR_REVIEW_HELPER_CONFIG_DIR = dir!;
       const calls: string[] = [];
       const server = createReviewServer({
         snapshot,
@@ -818,7 +818,7 @@ describe("createReviewServer", () => {
 
     it("returns a user-facing error when the probe fails", async () => {
       const dir = await mkdir(path.join(os.tmpdir(), `gr-cfg-${Date.now()}`), { recursive: true });
-      process.env.GUIDED_REVIEW_CONFIG_DIR = dir!;
+      process.env.PR_REVIEW_HELPER_CONFIG_DIR = dir!;
       const server = createReviewServer({
         snapshot,
         settings: { provider: "anthropic", model: "claude-opus-4-8", apiKey: "sk-bad" },

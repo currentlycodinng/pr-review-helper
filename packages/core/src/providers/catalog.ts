@@ -1,5 +1,5 @@
 /**
- * Canonical registry of AI providers and models for Guided Review.
+ * Canonical registry of AI providers and models for PR Review Helper.
  *
  * UI labels, icons, key placeholders, and model lists all come from here.
  * Adding a model is a single MODELS row. Adding a provider also requires a

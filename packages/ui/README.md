@@ -1,6 +1,6 @@
-# `@guided-review/ui`
+# `@pr-review-helper/ui`
 
-Shared design tokens, brand assets, and presentational components for Guided Review apps.
+Shared design tokens, brand assets, and presentational components for PR Review Helper apps.
 
 Product behavior and host-specific copy do not belong in this package. Components expose presentation and interaction primitives; the extension, CLI, or web app supplies labels, errors, and workflow language. When a control label is shared across hosts, match the canonical product wording documented in [`apps/web/README.md`](../../apps/web/README.md#product-copy).
 
@@ -37,10 +37,10 @@ import {
   ProviderIcon,
   confirm,
   ConfirmationHost,
-} from "@guided-review/ui";
-import type { SelectOption, ConfirmOptions } from "@guided-review/ui";
-import "@guided-review/ui/theme.css";
-import iconUrl from "@guided-review/ui/assets/icon.png";
+} from "@pr-review-helper/ui";
+import type { SelectOption, ConfirmOptions } from "@pr-review-helper/ui";
+import "@pr-review-helper/ui/theme.css";
+import iconUrl from "@pr-review-helper/ui/assets/icon.png";
 ```
 
 ### Design tokens
@@ -83,6 +83,6 @@ Used by the marketing site, options page, welcome page, and review overlay.
 ## Scripts
 
 ```bash
-pnpm --filter @guided-review/ui typecheck
-pnpm --filter @guided-review/ui test
+pnpm --filter @pr-review-helper/ui typecheck
+pnpm --filter @pr-review-helper/ui test
 ```

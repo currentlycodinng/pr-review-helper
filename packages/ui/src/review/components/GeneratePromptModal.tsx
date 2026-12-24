@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type MutableRefObject, type Ref } from "react";
-import { Button, CloseButton, Kbd, ModalShell } from "@guided-review/ui";
-import { useCopyToClipboard } from "@guided-review/ui/review/useCopyToClipboard";
+import { Button, CloseButton, Kbd, ModalShell } from "@pr-review-helper/ui";
+import { useCopyToClipboard } from "@pr-review-helper/ui/review/useCopyToClipboard";
 import { ModEnterChord } from "./ShortcutKeys";
 
 export interface GeneratePromptModalProps {

@@ -292,7 +292,7 @@ test.describe("CLI review overlay", () => {
     await expect(page.getByTestId("review-file-feat.ts")).toBeVisible();
     await expect(page.getByTestId("review-scope-select")).toBeVisible();
     await expect(page.getByTestId("navigation-tab-units")).toBeVisible();
-    await expect(page.getByTestId("guided-review-overlay")).toBeFocused();
+    await expect(page.getByTestId("pr-review-helper-overlay")).toBeFocused();
 
     await page.keyboard.press("ArrowDown");
     await expect(page.getByTestId("review-scope-select-option-branch")).toHaveCount(0);

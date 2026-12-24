@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
-import type { ReviewEvent } from "@guided-review/ui/review/commentTypes";
-import { Button, Kbd, ModalShell } from "@guided-review/ui";
+import type { ReviewEvent } from "@pr-review-helper/ui/review/commentTypes";
+import { Button, Kbd, ModalShell } from "@pr-review-helper/ui";
 
 export interface ReviewSubmittedModalProps {
   preview?: boolean;

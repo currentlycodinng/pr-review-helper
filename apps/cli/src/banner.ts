@@ -48,7 +48,7 @@ export function formatBanner(status: CliStatus, options?: { color?: boolean }): 
   const mark = options?.color ? `${LIME}${PRODUCT_MARK}${RESET}` : PRODUCT_MARK;
   const url = status.url ?? "—";
   return [
-    `  ${mark}  Guided Review`,
+    `  ${mark}  PR Review Helper`,
     `        ${url}`,
     "",
     `  ${filesLine(status)}`,

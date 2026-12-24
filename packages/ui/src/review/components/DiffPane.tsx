@@ -1,37 +1,37 @@
 import { Fragment, memo, useEffect, useMemo, useRef, useState } from "react";
-import { cn } from "@guided-review/ui";
+import { cn } from "@pr-review-helper/ui";
 
 import {
   isImagePath,
   summarizeDiff,
   type ResolvedUnitFile,
   type ReviewFlag,
-} from "@guided-review/core";
-import { languageForPath } from "@guided-review/ui/review/highlight";
-import { afterPaint } from "@guided-review/ui/review/afterPaint";
+} from "@pr-review-helper/core";
+import { languageForPath } from "@pr-review-helper/ui/review/highlight";
+import { afterPaint } from "@pr-review-helper/ui/review/afterPaint";
 import {
   displayLineNumber,
   linesInSelection,
   type DraftComment,
   type LineSelection,
   type SelectableLine,
-} from "@guided-review/ui/review/commentTypes";
-import type { SearchScrollTarget } from "@guided-review/ui/review/diffSearch";
-import { withHunkGaps } from "@guided-review/ui/review/hunkGaps";
-import { hydrateDiffViewMode, useReviewStore } from "@guided-review/ui/review/store";
-import type { DiffViewMode } from "@guided-review/ui/review/diffView";
-import type { ComposerRange } from "@guided-review/ui/review/components/diff/hunkShared";
+} from "@pr-review-helper/ui/review/commentTypes";
+import type { SearchScrollTarget } from "@pr-review-helper/ui/review/diffSearch";
+import { withHunkGaps } from "@pr-review-helper/ui/review/hunkGaps";
+import { hydrateDiffViewMode, useReviewStore } from "@pr-review-helper/ui/review/store";
+import type { DiffViewMode } from "@pr-review-helper/ui/review/diffView";
+import type { ComposerRange } from "@pr-review-helper/ui/review/components/diff/hunkShared";
 import {
   AddCommentButton,
   CommentModeChip,
   DiffViewToggle,
-} from "@guided-review/ui/review/components/diff/DiffToolbar";
-import { BinaryElidedEmptyState } from "@guided-review/ui/review/components/diff/BinaryElidedEmptyState";
-import { HunkGapPlaceholder } from "@guided-review/ui/review/components/diff/HunkGapPlaceholder";
-import { ImageDiff } from "@guided-review/ui/review/components/diff/ImageDiff";
-import { SplitHunk } from "@guided-review/ui/review/components/diff/SplitHunk";
-import { UnifiedHunk } from "@guided-review/ui/review/components/diff/UnifiedHunk";
-import { deriveSelection } from "@guided-review/ui/review/components/diff/deriveSelection";
+} from "@pr-review-helper/ui/review/components/diff/DiffToolbar";
+import { BinaryElidedEmptyState } from "@pr-review-helper/ui/review/components/diff/BinaryElidedEmptyState";
+import { HunkGapPlaceholder } from "@pr-review-helper/ui/review/components/diff/HunkGapPlaceholder";
+import { ImageDiff } from "@pr-review-helper/ui/review/components/diff/ImageDiff";
+import { SplitHunk } from "@pr-review-helper/ui/review/components/diff/SplitHunk";
+import { UnifiedHunk } from "@pr-review-helper/ui/review/components/diff/UnifiedHunk";
+import { deriveSelection } from "@pr-review-helper/ui/review/components/diff/deriveSelection";
 import { FileIcon } from "./FileIcon";
 import { DiffStatCounts } from "./DiffStatCounts";
 import { TestsUnitIcon } from "./TestsUnitIcon";

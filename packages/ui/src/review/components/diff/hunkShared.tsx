@@ -3,13 +3,13 @@
  * Used by UnifiedHunk and SplitHunk.
  */
 
-import { cn, confirm } from "@guided-review/ui";
-import { highlightToLines } from "@guided-review/ui/review/highlight";
-import type { DiffHunk } from "@guided-review/ui/review/types";
-import type { DraftComment } from "@guided-review/ui/review/commentTypes";
-import { useReviewStore } from "@guided-review/ui/review/store";
-import { CommentComposer } from "@guided-review/ui/review/components/CommentComposer";
-import { DraftCommentCard } from "@guided-review/ui/review/components/DraftCommentCard";
+import { cn, confirm } from "@pr-review-helper/ui";
+import { highlightToLines } from "@pr-review-helper/ui/review/highlight";
+import type { DiffHunk } from "@pr-review-helper/ui/review/types";
+import type { DraftComment } from "@pr-review-helper/ui/review/commentTypes";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
+import { CommentComposer } from "@pr-review-helper/ui/review/components/CommentComposer";
+import { DraftCommentCard } from "@pr-review-helper/ui/review/components/DraftCommentCard";
 
 /** File + line span the comment composer is currently anchored to. */
 export type ComposerRange = {

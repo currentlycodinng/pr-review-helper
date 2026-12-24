@@ -1,9 +1,9 @@
 import { useMemo, type ReactNode } from "react";
-import { cn } from "@guided-review/ui";
-import { summarizeDiff } from "@guided-review/core";
+import { cn } from "@pr-review-helper/ui";
+import { summarizeDiff } from "@pr-review-helper/core";
 import { FileIcon } from "./FileIcon";
 import { DiffStatCounts } from "./DiffStatCounts";
-import { useCommandAction } from "@guided-review/ui/review/commandPalette";
+import { useCommandAction } from "@pr-review-helper/ui/review/commandPalette";
 import {
   buildDiffSearchIndex,
   buildLinePreview,
@@ -12,8 +12,8 @@ import {
   searchDiff,
   type DiffSearchResult,
   type MatchRange,
-} from "@guided-review/ui/review/diffSearch";
-import type { ParsedDiff } from "@guided-review/ui/review/types";
+} from "@pr-review-helper/ui/review/diffSearch";
+import type { ParsedDiff } from "@pr-review-helper/ui/review/types";
 
 function linePrefix(type: "add" | "del" | "context"): string {
   if (type === "add") return "+";

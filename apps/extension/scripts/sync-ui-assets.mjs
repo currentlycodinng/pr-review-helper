@@ -1,5 +1,5 @@
 /**
- * Copy canonical brand assets from @guided-review/ui into this package's
+ * Copy canonical brand assets from @pr-review-helper/ui into this package's
  * public/ directory so MV3 can ship them at the extension root (manifest
  * icons, chrome.runtime.getURL, web_accessible_resources).
  *
@@ -47,4 +47,4 @@ for (const name of iconFiles) {
   copyFile(src, path.join(publicDir, "icons", name));
 }
 
-console.log("[sync-ui-assets] synced brand assets from @guided-review/ui");
+console.log("[sync-ui-assets] synced brand assets from @pr-review-helper/ui");

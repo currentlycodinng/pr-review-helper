@@ -1,5 +1,5 @@
-import type { AttentionLevel, ReviewBrief, ReviewFlag } from "@guided-review/ui/review/types";
-import { cn } from "@guided-review/ui";
+import type { AttentionLevel, ReviewBrief, ReviewFlag } from "@pr-review-helper/ui/review/types";
+import { cn } from "@pr-review-helper/ui";
 
 const ATTENTION_LABEL: Record<AttentionLevel, string | null> = {
   high: "Look closely",

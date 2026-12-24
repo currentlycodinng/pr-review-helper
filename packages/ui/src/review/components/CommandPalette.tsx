@@ -8,8 +8,8 @@ import {
   type RefObject,
 } from "react";
 import Fuse from "fuse.js";
-import { Button, cn, Input, Kbd } from "@guided-review/ui";
-import { useCommandPalette, type CommandResult } from "@guided-review/ui/review/commandPalette";
+import { Button, cn, Input, Kbd } from "@pr-review-helper/ui";
+import { useCommandPalette, type CommandResult } from "@pr-review-helper/ui/review/commandPalette";
 import { ShortcutKeys } from "./ShortcutKeys";
 
 interface CommandPaletteProps {
@@ -377,7 +377,7 @@ function CommandPaletteDialog({ dialogRef, keyActionRef }: CommandPaletteProps) 
               ) : (
                 <>
                   <CommandIcon id="command" className="size-3.5" />
-                  <span className="hidden sm:inline">Guided Review</span>
+                  <span className="hidden sm:inline">PR Review Helper</span>
                 </>
               )}
             </span>

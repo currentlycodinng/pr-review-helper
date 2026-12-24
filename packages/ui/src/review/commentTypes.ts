@@ -3,7 +3,7 @@
  * Shared submit-API shapes (`ReviewEvent`, `ReviewCommentInput`) live in `src/lib/types.ts`.
  */
 
-import type { DiffLine, ReviewEvent } from "@guided-review/ui/review/types";
+import type { DiffLine, ReviewEvent } from "@pr-review-helper/ui/review/types";
 
 export type { ReviewEvent };
 export type DiffSide = "LEFT" | "RIGHT";

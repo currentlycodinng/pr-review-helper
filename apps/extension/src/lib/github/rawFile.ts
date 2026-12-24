@@ -1,4 +1,4 @@
-import { imageMimeType, isImagePath } from "@guided-review/core";
+import { imageMimeType, isImagePath } from "@pr-review-helper/core";
 import { buildRawFileUrl, isSafeGitHubPath, isSafeGitHubRef } from "./prUrls";
 
 /** Keep data URLs well under chrome.runtime message limits. */

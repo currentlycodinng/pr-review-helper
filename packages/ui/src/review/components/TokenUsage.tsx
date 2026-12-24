@@ -1,4 +1,4 @@
-import type { ReviewTokenUsage } from "@guided-review/core";
+import type { ReviewTokenUsage } from "@pr-review-helper/core";
 
 export function TokenUsage({ usage }: { usage: ReviewTokenUsage }) {
   const count = (value: number, estimated: boolean) =>

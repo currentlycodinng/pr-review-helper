@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { isMacPlatform, Kbd, KbdGroup } from "@guided-review/ui";
+import { isMacPlatform, Kbd, KbdGroup } from "@pr-review-helper/ui";
 
 export type ShortcutJoin = "none" | "sequence" | "chord";
 

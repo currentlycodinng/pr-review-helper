@@ -1,4 +1,4 @@
-export * from "@guided-review/core";
+export * from "@pr-review-helper/core";
 
 export interface PRIdentity {
   owner: string;

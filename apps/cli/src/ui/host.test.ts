@@ -19,7 +19,10 @@ afterEach(() => {
 });
 
 it("migrates legacy unstructured notes and restores a stale disk snapshot", async () => {
-  sessionStorage.setItem(`guidedReview.session.${session.legacySessionKey}`, JSON.stringify(data));
+  sessionStorage.setItem(
+    `prReviewHelper.session.${session.legacySessionKey}`,
+    JSON.stringify(data),
+  );
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json(null))
@@ -44,11 +47,11 @@ it("retains failed saves, reports them, and retries before allowing a scope tran
   await expect(host.persistSession(session.sessionKey, data)).rejects.toThrow("Could not save");
   await expect(host.flushSessions()).rejects.toThrow();
   expect(onPersistenceError).toHaveBeenCalledWith(expect.stringContaining("Notes remain"));
-  expect(sessionStorage.getItem(`guidedReview.session.${session.sessionKey}`)).toContain(
+  expect(sessionStorage.getItem(`prReviewHelper.session.${session.sessionKey}`)).toContain(
     "Keep this note",
   );
   fetcher.mockResolvedValue(Response.json({ ok: true }));
   await host.persistSession(session.sessionKey, data);
   await host.flushSessions();
-  expect(sessionStorage.getItem(`guidedReview.session.${session.sessionKey}`)).toBeNull();
+  expect(sessionStorage.getItem(`prReviewHelper.session.${session.sessionKey}`)).toBeNull();
 });

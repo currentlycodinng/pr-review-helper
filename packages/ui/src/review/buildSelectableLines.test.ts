@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ResolvedUnitFile } from "@guided-review/core";
-import type { DiffFile, DiffHunk } from "@guided-review/ui/review/types";
+import type { ResolvedUnitFile } from "@pr-review-helper/core";
+import type { DiffFile, DiffHunk } from "@pr-review-helper/ui/review/types";
 import { buildSelectableLines } from "./buildSelectableLines";
 
 function hunkFixture(overrides: Partial<DiffHunk> = {}): DiffHunk {

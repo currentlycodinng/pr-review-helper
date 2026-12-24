@@ -137,7 +137,7 @@ export function createChromeMock() {
       getURL: vi.fn((path: string) => path),
       getManifest: vi.fn(() => ({
         manifest_version: 3,
-        name: "Guided Review",
+        name: "PR Review Helper",
         version: "0.2.1",
       })),
       openOptionsPage: vi.fn(),

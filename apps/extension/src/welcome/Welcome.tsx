@@ -1,22 +1,16 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Button, buttonClassName } from "@guided-review/ui";
+import { Button, buttonClassName } from "@pr-review-helper/ui";
 
-const SITE_URL = "https://guidedreview.dev";
-const DOCS_URL = `${SITE_URL}/docs`;
-const PRIVACY_URL = `${SITE_URL}/privacy`;
-const TERMS_URL = `${SITE_URL}/terms`;
-const GITHUB_REPO_URL = "https://github.com/nshntarora/guidedreview";
+const DOCS_URL = "https://guidedreview.dev/docs";
+const GITHUB_REPO_URL = "https://github.com/currentlycodinng/pr-review-helper";
 const GITHUB_PULLS_URL = "https://github.com/pulls";
 
 const textLink =
   "font-medium focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const LINKS = [
-  { href: SITE_URL, label: "Website" },
   { href: DOCS_URL, label: "Docs" },
   { href: GITHUB_REPO_URL, label: "GitHub" },
-  { href: PRIVACY_URL, label: "Privacy" },
-  { href: TERMS_URL, label: "Terms" },
 ] as const;
 
 type PinState = "loading" | "pinned" | "unpinned" | "unknown";
@@ -72,7 +66,7 @@ export function Welcome() {
             </p>
           ) : (
             <p className="m-0 text-base leading-relaxed text-muted">
-              Open the puzzle-piece menu and pin Guided Review so it stays visible. Unpinned
+              Open the puzzle-piece menu and pin PR Review Helper so it stays visible. Unpinned
               extensions are easy to forget.
             </p>
           )}
@@ -88,7 +82,7 @@ export function Welcome() {
         <Step n={3} title="Start a Review on a PR">
           <p className="m-0 text-base leading-relaxed text-muted">
             Open any GitHub pull request and click{" "}
-            <strong className="font-semibold text-foreground">Start Guided Review</strong>. The
+            <strong className="font-semibold text-foreground">Start PR Review Helper</strong>. The
             extension clusters related changes so you walk the PR in a sensible order.
           </p>
         </Step>
@@ -110,8 +104,8 @@ export function Welcome() {
       </div>
 
       <p className="mt-10 m-0 text-center text-sm leading-relaxed text-muted text-balance">
-        Guided Review has no product backend. PR content comes from GitHub and is sent only to the
-        provider you choose. Reviews return to GitHub only when you submit.
+        PR Review Helper has no product backend. PR content comes from GitHub and is sent only to
+        the provider you choose. Reviews return to GitHub only when you submit.
       </p>
 
       <nav

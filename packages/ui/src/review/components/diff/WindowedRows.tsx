@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Button } from "@guided-review/ui";
+import { Button } from "@pr-review-helper/ui";
 
 const PAGE_SIZE = 100;
 

@@ -94,7 +94,7 @@ describe("popup main", () => {
     expect(chrome.tabs.sendMessage).not.toHaveBeenCalled();
   });
 
-  it("sends START_GUIDED_REVIEW and closes when on a PR page", async () => {
+  it("sends START_PR_REVIEW_HELPER and closes when on a PR page", async () => {
     vi.mocked(chrome.tabs.query).mockResolvedValue([
       {
         id: 7,
@@ -105,7 +105,7 @@ describe("popup main", () => {
 
     await loadPopup();
 
-    expect(chrome.tabs.sendMessage).toHaveBeenCalledWith(7, { type: "START_GUIDED_REVIEW" });
+    expect(chrome.tabs.sendMessage).toHaveBeenCalledWith(7, { type: "START_PR_REVIEW_HELPER" });
     expect(windowClose).toHaveBeenCalled();
   });
 

@@ -15,7 +15,7 @@ const distDir = path.join(extensionRoot, "dist");
 
 const pkg = JSON.parse(fs.readFileSync(path.join(extensionRoot, "package.json"), "utf8"));
 const version = pkg.version;
-const zipName = `guided-review-${version}.zip`;
+const zipName = `pr-review-helper-${version}.zip`;
 const zipPath = path.join(extensionRoot, zipName);
 
 if (!fs.existsSync(distDir)) {

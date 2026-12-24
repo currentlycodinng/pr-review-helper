@@ -1,6 +1,6 @@
-import { GENERATE_REVIEW_UNITS, RETRY_REVIEW_UNITS } from "@guided-review/ui/review/overlayCopy";
-import { Button, buttonClassName } from "@guided-review/ui";
-import { useReviewHost } from "@guided-review/ui/review/host";
+import { GENERATE_REVIEW_UNITS, RETRY_REVIEW_UNITS } from "@pr-review-helper/ui/review/overlayCopy";
+import { Button, buttonClassName } from "@pr-review-helper/ui";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
 import { ShortcutKeys } from "./ShortcutKeys";
 
 /** The landing page's file-to-unit diagram, composed for the narrow sidebar. */

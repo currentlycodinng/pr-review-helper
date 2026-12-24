@@ -2,15 +2,15 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vites
 import type { ChromeMock } from "@extension/test/chromeMock";
 import type { FetchDiffResponse, ParsedDiff } from "@extension/lib/types";
 import { setProviderSettings } from "@extension/lib/settings";
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 
 // The overlay itself is covered by Overlay.test.tsx; these tests are about the
 // start/restore/no-provider orchestration, so keep rendering out of the way.
-vi.mock("@guided-review/ui/review/styles/overlay.css?inline", () => ({ default: "" }));
-vi.mock("@guided-review/ui/review/Overlay", () => ({ Overlay: () => null }));
+vi.mock("@pr-review-helper/ui/review/styles/overlay.css?inline", () => ({ default: "" }));
+vi.mock("@pr-review-helper/ui/review/Overlay", () => ({ Overlay: () => null }));
 
 const PR_URL = "https://github.com/acme/web/pull/42";
-const SESSION_KEY = "guidedReview.session.acme/web#42";
+const SESSION_KEY = "prReviewHelper.session.acme/web#42";
 
 function diffFixture(): ParsedDiff {
   return {
@@ -69,11 +69,11 @@ async function loadContentScript(): Promise<MessageListener[]> {
   return messageListeners;
 }
 
-/** Fire START_GUIDED_REVIEW at the content script and wait for the flow to settle. */
+/** Fire START_PR_REVIEW_HELPER at the content script and wait for the flow to settle. */
 async function startReview(): Promise<void> {
   const listeners = await loadContentScript();
   for (const listener of listeners) {
-    listener({ type: "START_GUIDED_REVIEW" }, {}, () => {});
+    listener({ type: "START_PR_REVIEW_HELPER" }, {}, () => {});
   }
   // Let the awaited storage reads / diff fetch inside onStartReview settle.
   await vi.waitFor(() => {

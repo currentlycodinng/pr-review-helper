@@ -1,5 +1,5 @@
-import { imageMimeType, isImagePath } from "@guided-review/core";
-import type { DiffFile } from "@guided-review/ui/review/types";
+import { imageMimeType, isImagePath } from "@pr-review-helper/core";
+import type { DiffFile } from "@pr-review-helper/ui/review/types";
 
 /**
  * Rebuild old/new file text from hunks. Incomplete when the patch is a

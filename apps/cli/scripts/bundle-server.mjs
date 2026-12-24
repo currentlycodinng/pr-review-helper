@@ -16,7 +16,7 @@ await build({
   // CJS deps (express → debug) call require("tty"). ESM bundles have no
   // require; createRequire restores it for Node builtins and remaining CJS.
   banner: {
-    js: `import { createRequire as __guidedReviewCreateRequire } from "node:module";
-const require = __guidedReviewCreateRequire(import.meta.url);`,
+    js: `import { createRequire as __prReviewHelperCreateRequire } from "node:module";
+const require = __prReviewHelperCreateRequire(import.meta.url);`,
   },
 });

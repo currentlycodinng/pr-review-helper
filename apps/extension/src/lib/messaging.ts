@@ -9,7 +9,7 @@
  * (`lib/github/submitReview.ts`, `ProviderClient.testConnection`).
  */
 
-import type { ReviewTokenUsage } from "@guided-review/core";
+import type { ReviewTokenUsage } from "@pr-review-helper/core";
 import {
   MessageType,
   type AnnotateReviewRequest,

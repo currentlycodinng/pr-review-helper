@@ -62,9 +62,9 @@ export function trapTabKey(event: KeyboardEvent, container: HTMLElement): void {
   }
 }
 
-/** Best-effort restore target when the guided review overlay closes. */
+/** Best-effort restore target when the PR Review Helper overlay closes. */
 export function restoreFocusAfterOverlay(previous: Element | null | undefined): void {
-  const startBtn = document.getElementById("guided-review-start-btn");
+  const startBtn = document.getElementById("pr-review-helper-start-btn");
   if (startBtn instanceof HTMLElement) {
     startBtn.focus();
     return;

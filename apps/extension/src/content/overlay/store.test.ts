@@ -1,17 +1,17 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { resolveUnitFiles } from "@guided-review/core";
-import { buildSelectableLines } from "@guided-review/ui/review/buildSelectableLines";
-import { orderedFiles } from "@guided-review/ui/review/fileNavigation";
-import { DEFAULT_DIFF_VIEW_MODE } from "@guided-review/ui/review/diffView";
+import { resolveUnitFiles } from "@pr-review-helper/core";
+import { buildSelectableLines } from "@pr-review-helper/ui/review/buildSelectableLines";
+import { orderedFiles } from "@pr-review-helper/ui/review/fileNavigation";
+import { DEFAULT_DIFF_VIEW_MODE } from "@pr-review-helper/ui/review/diffView";
 import {
   useReviewStore,
   persistSession,
   restoreSession,
   buildSessionKey,
-} from "@guided-review/ui/review/store";
+} from "@pr-review-helper/ui/review/store";
 import type { ParsedDiff, PRContext, ReviewPlan } from "@extension/lib/types";
 import { createGitHubReviewHost } from "@extension/content/githubHost";
-import { createMemoryReviewHost, setActiveReviewHost } from "@guided-review/ui/review/host";
+import { createMemoryReviewHost, setActiveReviewHost } from "@pr-review-helper/ui/review/host";
 
 function diffFixture(): ParsedDiff {
   return { files: [] };
@@ -45,7 +45,7 @@ function prContextFixture(): PRContext {
 }
 
 const SESSION_KEY = buildSessionKey({ owner: "acme", repo: "widgets", number: 1 });
-const STORAGE_KEY = `guidedReview.session.${SESSION_KEY}`;
+const STORAGE_KEY = `prReviewHelper.session.${SESSION_KEY}`;
 
 function resetStore(): void {
   useReviewStore.setState({

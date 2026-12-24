@@ -1,17 +1,17 @@
 /**
  * Host types for the Chrome extension. Domain review types live in
- * `@guided-review/core`; this file re-exports them and owns chrome messaging
+ * `@pr-review-helper/core`; this file re-exports them and owns chrome messaging
  * plus GitHub OAuth/submit shapes.
  */
 
-import type { ParsedDiff, ProviderSettings, ReviewContext } from "@guided-review/core";
-import type { ReviewEvent, ReviewCommentInput } from "@guided-review/ui/review/types";
+import type { ParsedDiff, ProviderSettings, ReviewContext } from "@pr-review-helper/core";
+import type { ReviewEvent, ReviewCommentInput } from "@pr-review-helper/ui/review/types";
 export type {
   ReviewEvent,
   ReviewCommentInput,
   SubmitReviewResponse,
-} from "@guided-review/ui/review/types";
-export { EMPTY_REVIEW_BODY_MESSAGE } from "@guided-review/ui/review/types";
+} from "@pr-review-helper/ui/review/types";
+export { EMPTY_REVIEW_BODY_MESSAGE } from "@pr-review-helper/ui/review/types";
 
 export type {
   DiffLine,
@@ -30,7 +30,7 @@ export type {
   ReviewErrorInfo,
   AnnotateStreamStatusPhase,
   AnnotateReviewStreamEvent,
-} from "@guided-review/core";
+} from "@pr-review-helper/core";
 
 export {
   FILE_ROLES,
@@ -38,7 +38,7 @@ export {
   UNIT_KINDS,
   DEFAULT_UNIT_KIND,
   NO_API_KEY_ERROR_CODE,
-} from "@guided-review/core";
+} from "@pr-review-helper/core";
 
 /**
  * GitHub PR identity + review context. `source` is always github for this host;
@@ -91,7 +91,7 @@ export const MessageType = {
   GITHUB_AUTH_GET: "GITHUB_AUTH_GET",
   GITHUB_AUTH_CLEAR: "GITHUB_AUTH_CLEAR",
   SUBMIT_REVIEW: "SUBMIT_REVIEW",
-  START_GUIDED_REVIEW: "START_GUIDED_REVIEW",
+  START_PR_REVIEW_HELPER: "START_PR_REVIEW_HELPER",
 } as const;
 
 /** First message on the `annotate-review` port from content → background. */
@@ -219,10 +219,10 @@ export type BackgroundRequest =
 
 /**
  * Toolbar action click on a PR page: content should open the overlay and
- * start (or resume) the guided review for the current PR.
+ * start (or resume) the PR Review Helper for the current PR.
  */
-export interface StartGuidedReviewMessage {
-  type: typeof MessageType.START_GUIDED_REVIEW;
+export interface StartPrReviewHelperMessage {
+  type: typeof MessageType.START_PR_REVIEW_HELPER;
 }
 
-export type ContentRequest = StartGuidedReviewMessage;
+export type ContentRequest = StartPrReviewHelperMessage;

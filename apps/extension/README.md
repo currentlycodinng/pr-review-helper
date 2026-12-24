@@ -1,8 +1,8 @@
-# `@guided-review/extension`
+# `@pr-review-helper/extension`
 
-Chrome **Manifest V3** host for reviewing GitHub pull requests with Guided Review.
+Chrome **Manifest V3** host for reviewing GitHub pull requests with PR Review Helper.
 
-Injects **Start Guided Review** on GitHub PR pages and walks the real PR diff as ordered **review units** in a Shadow DOM overlay, with keyboard shortcuts, line comments, and optional GitHub review submit. Without an AI provider it starts one unit per file. With Anthropic, OpenAI, or Grok configured, the model groups related hunks and adds short commentary; it never supplies the code shown in the overlay.
+Injects **Start PR Review Helper** on GitHub PR pages and walks the real PR diff as ordered **review units** in a Shadow DOM overlay, with keyboard shortcuts, line comments, and optional GitHub review submit. Without an AI provider it starts one unit per file. With Anthropic, OpenAI, or Grok configured, the model groups related hunks and adds short commentary; it never supplies the code shown in the overlay.
 
 Parent monorepo: [../../README.md](../../README.md)
 
@@ -26,7 +26,7 @@ pnpm build:extension
 **Always load from `apps/extension/dist`**, never a root-level `dist/` left over from older layouts. Remove any stale root entry from `chrome://extensions` if you still have one.
 
 4. Open the extension **Options** page → optionally choose an **AI Provider** and paste an API key
-5. Open a GitHub pull request → click **Start Guided Review**
+5. Open a GitHub pull request → click **Start PR Review Helper**
 
 ### After code changes
 
@@ -48,12 +48,12 @@ pnpm dev                 # Vite HMR for the extension (port 5173)
 pnpm dev:extension       # same
 ```
 
-|            |                                                                                                     |
-| ---------- | --------------------------------------------------------------------------------------------------- |
-| Dev server | `http://localhost:5173` (strict port)                                                               |
-| Load path  | **`apps/extension/dist`**                                                                           |
-| Shared UI  | `@guided-review/ui` (synced brand assets via `scripts/sync-ui-assets.mjs` on `predev` / `prebuild`) |
-| Engine     | `@guided-review/core` (parse, cluster, summarise, providers)                                        |
+|            |                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------------ |
+| Dev server | `http://localhost:5173` (strict port)                                                                  |
+| Load path  | **`apps/extension/dist`**                                                                              |
+| Shared UI  | `@pr-review-helper/ui` (synced brand assets via `scripts/sync-ui-assets.mjs` on `predev` / `prebuild`) |
+| Engine     | `@pr-review-helper/core` (parse, cluster, summarise, providers)                                        |
 
 ---
 
@@ -107,10 +107,10 @@ Providers are a thin layer over the same pipeline. Chunking, prompt building, JS
 
 Implement `ProviderClient` in `packages/core/src/providers/types.ts`:
 
-| Method                 | Behavior                                                                                                                                                                                                                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `annotateReviewStream` | Stream structured `ReviewPlan` JSON as `{ type: "text_delta"; text }` events, then `{ type: "done" }`. Prefer the provider’s **strict / schema-constrained** output mode with `REVIEW_PLAN_JSON_SCHEMA`. Use `SYSTEM_PROMPT` + `buildUserPrompt` from `@guided-review/core`. |
-| `testConnection`       | One cheap request that proves the API key (and model, if the API requires it) works. Throw `ProviderError` with a **user-safe** `message` on failure.                                                                                                                        |
+| Method                 | Behavior                                                                                                                                                                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `annotateReviewStream` | Stream structured `ReviewPlan` JSON as `{ type: "text_delta"; text }` events, then `{ type: "done" }`. Prefer the provider’s **strict / schema-constrained** output mode with `REVIEW_PLAN_JSON_SCHEMA`. Use `SYSTEM_PROMPT` + `buildUserPrompt` from `@pr-review-helper/core`. |
+| `testConnection`       | One cheap request that proves the API key (and model, if the API requires it) works. Throw `ProviderError` with a **user-safe** `message` on failure.                                                                                                                           |
 
 Throw `ProviderError` for all provider-side failures. Shared HTTP/SSE helpers live in `packages/core/src/providers/http.ts` and `sse.ts`.
 
@@ -133,7 +133,7 @@ Throw `ProviderError` for all provider-side failures. Shared HTTP/SSE helpers li
 
 5. **Verify**
    - Options page: provider + models appear; **Test Connection** succeeds with a real key.
-   - Start Guided Review on a PR: units stream and match real file/hunk ids (validation drops hallucinations either way).
+   - Start PR Review Helper on a PR: units stream and match real file/hunk ids (validation drops hallucinations either way).
    - `pnpm typecheck` and `pnpm test` from the monorepo root.
 
 ### Out of scope for a typical provider PR
@@ -170,10 +170,10 @@ From monorepo root (preferred):
 Workspace-local (same package):
 
 ```bash
-pnpm --filter @guided-review/extension build
-pnpm --filter @guided-review/extension test
-pnpm --filter @guided-review/extension test:e2e
-pnpm --filter @guided-review/extension gen-icons   # regenerate PNG icons (Python)
+pnpm --filter @pr-review-helper/extension build
+pnpm --filter @pr-review-helper/extension test
+pnpm --filter @pr-review-helper/extension test:e2e
+pnpm --filter @pr-review-helper/extension gen-icons   # regenerate PNG icons (Python)
 ```
 
 ### Tests
@@ -208,7 +208,7 @@ apps/extension/
 
 ## Privacy (product defaults)
 
-- Guided Review has no product backend. PR diffs go only to the configured AI provider; GitHub requests go directly to GitHub.
+- PR Review Helper has no product backend. PR diffs go only to the configured AI provider; GitHub requests go directly to GitHub.
 - API keys stay in `chrome.storage.local` and are used only from the background worker for LLM calls.
 - Review plans, the current step, and draft comments stay in `chrome.storage.session` for the browser session.
 - Host permissions are limited to GitHub, patch-diff, and the configured AI provider APIs.

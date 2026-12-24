@@ -15,9 +15,9 @@ import type { DetectedAgent } from "./codingAgents";
 import { createMemoryIo } from "./codingAgents";
 
 const ENV_KEYS = [
-  "GUIDED_REVIEW_CONFIG_DIR",
-  "GUIDED_REVIEW_PROVIDER",
-  "GUIDED_REVIEW_MODEL",
+  "PR_REVIEW_HELPER_CONFIG_DIR",
+  "PR_REVIEW_HELPER_PROVIDER",
+  "PR_REVIEW_HELPER_MODEL",
   "ANTHROPIC_API_KEY",
   "OPENAI_API_KEY",
   "XAI_API_KEY",
@@ -35,10 +35,10 @@ afterEach(() => {
 });
 
 async function withTempConfig(): Promise<string> {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "guided-review-"));
-  process.env.GUIDED_REVIEW_CONFIG_DIR = dir;
-  delete process.env.GUIDED_REVIEW_PROVIDER;
-  delete process.env.GUIDED_REVIEW_MODEL;
+  const dir = await mkdtemp(path.join(os.tmpdir(), "pr-review-helper-"));
+  process.env.PR_REVIEW_HELPER_CONFIG_DIR = dir;
+  delete process.env.PR_REVIEW_HELPER_PROVIDER;
+  delete process.env.PR_REVIEW_HELPER_MODEL;
   delete process.env.ANTHROPIC_API_KEY;
   delete process.env.OPENAI_API_KEY;
   delete process.env.XAI_API_KEY;

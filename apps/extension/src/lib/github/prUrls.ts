@@ -19,8 +19,8 @@ export function isPrFilesChangedPath(pathname: string): boolean {
 }
 
 /**
- * Path segments under `/pull/:n/<segment>` where we never inject Start Guided
- * Review (and should not start a review from other entry points).
+ * Path segments under `/pull/:n/<segment>` where we never inject Start PR
+ * Review Helper (and should not start a review from other entry points).
  */
 const IGNORED_PR_PATH_SEGMENTS = new Set(["conflicts"]);
 

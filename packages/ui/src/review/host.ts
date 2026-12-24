@@ -20,8 +20,8 @@ import type {
   ReviewUnit,
   ReviewTokenUsage,
   SubmitReviewResponse,
-} from "@guided-review/ui/review/types";
-import type { ReviewCommentInput, ReviewEvent } from "@guided-review/ui/review/types";
+} from "@pr-review-helper/ui/review/types";
+import type { ReviewCommentInput, ReviewEvent } from "@pr-review-helper/ui/review/types";
 import { DEFAULT_DIFF_VIEW_MODE, type DiffViewMode } from "./diffView";
 import type { DraftComment } from "./commentTypes";
 

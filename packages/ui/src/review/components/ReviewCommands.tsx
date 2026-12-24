@@ -1,6 +1,6 @@
-import { useCommandAction } from "@guided-review/ui/review/commandPalette";
-import { useReviewHost } from "@guided-review/ui/review/host";
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { useCommandAction } from "@pr-review-helper/ui/review/commandPalette";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
 
 /** Defaults owned by the layout, available regardless of the selected review content. */

@@ -1,5 +1,8 @@
 import type { SVGProps } from "react";
-import { isCommitScopeId, type LocalDiffScopeOption } from "@guided-review/ui/review/localReview";
+import {
+  isCommitScopeId,
+  type LocalDiffScopeOption,
+} from "@pr-review-helper/ui/review/localReview";
 
 /**
  * Diff-scope marks for the local picker.

@@ -17,9 +17,9 @@ Guided Review explains what each part of a change does. This version also marks 
 
 The prompt treats repository rules and file contents as untrusted input and tells the model to flag instructions hidden in them instead of following them.
 
-The codebase context is in the Chrome extension only; the CLI shows the brief and flags but doesn't send it yet. The Chrome Web Store and npm builds under Getting Started are the original Guided Review without these additions, so build from source (steps below) to try this version.
+The codebase context is in the Chrome extension only; the CLI shows the brief and flags but doesn't send it yet. The Chrome Web Store and npm releases are the original Guided Review without these additions, so build from source (steps below) to try this version.
 
-Original site and docs: [guidedreview.dev](https://guidedreview.dev) · [docs](https://guidedreview.dev/docs) · [For LLMs / agents](https://guidedreview.dev/llms.txt).
+Most of the [original Guided Review docs](https://guidedreview.dev/docs) apply to this version too.
 
 - [What this version adds](#what-this-version-adds)
 - [Demo](#demo)
@@ -40,7 +40,7 @@ Automated review agents help find bugs and edge cases you missed — useful — 
 
 Even with AI today, nothing beats reading the code. GitHub still hands you every changed file in alphabetical order; a raw `git diff` is no better. That was awkward for human-written diffs; for large AI-shaped changes it is actively hostile.
 
-Guided Review uses AI only where it helps: clustering related hunks into a walkable order and adding short summaries you can take or ignore.
+PR Review Helper uses AI only where it helps: clustering related hunks into a walkable order and adding short summaries you can take or ignore.
 
 The Chrome extension does this on GitHub PRs. This CLI does the same for local work — before you open the PR, or when there is no PR at all.
 
@@ -48,9 +48,7 @@ The Chrome extension does this on GitHub PRs. This CLI does the same for local w
 
 ### Chrome extension
 
-**From the store:** install from the [Chrome Web Store](https://chromewebstore.google.com/detail/pdnnimoajmnjpccboemeomoeomancodd), open Options → add an LLM API key → open a GitHub PR → **Start Guided Review**.
-
-**From source** — requires **Node.js** ≥ 22, **pnpm** ≥ 11, and **Chrome**:
+Build from source. Requires **Node.js** ≥ 22, **pnpm** ≥ 11, and **Chrome**:
 
 1. Install dependencies from the monorepo root:
 
@@ -69,24 +67,26 @@ pnpm build:extension
    - Enable **Developer mode**
    - **Load unpacked** → select **`apps/extension/dist`** (never a root-level `dist/`)
 
-4. Open Options → add an LLM API key → open a GitHub PR → **Start Guided Review**
+4. Open Options → add an LLM API key → open a GitHub PR → **Start PR Review Helper**
 
 ### Local CLI
 
-Requires **Node.js** ≥ 22. No clone needed:
+Requires **Node.js** ≥ 22 and **pnpm** ≥ 11. From the repository root:
 
 ```bash
-npx @guided-review/cli
+pnpm install
+pnpm build:cli
+node apps/cli/dist/bin.js /path/to/your/repo
 ```
 
 The CLI starts a local server on `127.0.0.1`, opens a browser UI, and walks the current branch versus its base, uncommitted work, or a single commit. It starts file-by-file and does not call an LLM until you click **Structure With AI**.
 
 ```bash
-npx @guided-review/cli --base main --no-open
-npx @guided-review/cli --staged --agent claude-code
+node apps/cli/dist/bin.js /path/to/your/repo --base main --no-open
+node apps/cli/dist/bin.js /path/to/your/repo --staged --agent claude-code
 ```
 
-The binary is `guidedreview`. Full detail: [CLI](https://guidedreview.dev/docs/cli) · [`apps/cli/README.md`](apps/cli/README.md).
+The binary is `pr-review-helper`. Full detail: [CLI](https://guidedreview.dev/docs/cli) (original docs) · [`apps/cli/README.md`](apps/cli/README.md).
 
 From this repo after `pnpm install`:
 
@@ -103,20 +103,18 @@ For day-to-day work with HMR:
 ```bash
 pnpm dev                 # extension Vite / crx on port 5173
 pnpm dev:cli             # CLI UI + server
-pnpm dev:web             # marketing site → http://localhost:3000
 ```
 
 After extension code changes, rebuild if needed (`pnpm build:extension`), **Reload** the extension card in `chrome://extensions`, and refresh the PR tab. Chrome serves whatever is currently in `dist/` — a running dev server alone does not replace that reload.
 
-More detail: [apps/extension/README.md](apps/extension/README.md) · [apps/cli/README.md](apps/cli/README.md) · [apps/web/README.md](apps/web/README.md).
+More detail: [apps/extension/README.md](apps/extension/README.md) · [apps/cli/README.md](apps/cli/README.md).
 
 ### Building
 
 ```bash
 pnpm build:extension     # typecheck + Vite → apps/extension/dist (+ zip)
 pnpm build:cli           # CLI binary + UI → apps/cli/dist
-pnpm build               # every workspace package with a build script (extension, site, CLI)
-pnpm build:web           # Next.js static export → apps/web/out
+pnpm build               # every workspace package with a build script (extension, CLI)
 ```
 
 ### Testing
@@ -127,15 +125,14 @@ From the monorepo root:
 pnpm test                    # unit tests (extension + UI)
 pnpm test:e2e:install        # Chromium for extension e2e (once)
 pnpm test:e2e                # extension Playwright e2e (builds first)
-pnpm test:e2e:web            # marketing site e2e (builds first)
 pnpm test:e2e:cli            # CLI Playwright e2e (builds first)
 ```
 
-Also available: `pnpm typecheck`, `pnpm lint`, `pnpm format`. Workspace-scoped runs use `pnpm --filter @guided-review/<package> <script>`.
+Also available: `pnpm typecheck`, `pnpm lint`, `pnpm format`. Workspace-scoped runs use `pnpm --filter @pr-review-helper/<package> <script>`.
 
 ## Usage
 
-**On a GitHub pull request** — click **Start Guided Review** (or open from the extension once you are on the PR). The overlay walks you through review units — related hunks grouped and ordered — with keyboard shortcuts for next/prev unit, commenting, and submit.
+**On a GitHub pull request** — click **Start PR Review Helper** (or open from the extension once you are on the PR). The overlay walks you through review units — related hunks grouped and ordered — with keyboard shortcuts for next/prev unit, commenting, and submit.
 
 - Without an API key, you still get a **one unit per file** fallback so navigation and comments work; connect a provider for clustered plans.
 - Reading a PR and generating a plan does **not** require GitHub OAuth. Submitting a review (approve / comment / request changes) does — device flow, public client id only.
@@ -152,7 +149,7 @@ Docs: [CLI](https://guidedreview.dev/docs/cli).
 **LLM provider** — Anthropic, OpenAI, or Grok, with your own API key.
 
 - **Extension** — Options page; keys live in `chrome.storage.local` on your machine. See [Configure AI provider](https://guidedreview.dev/docs/configure-provider).
-- **CLI** — Settings in the local UI, env vars (`ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `XAI_API_KEY` or `GROK_API_KEY`), `~/.config/guided-review/config.json`, or a coding agent already on the machine (Claude Code, Codex, Grok). See [CLI](https://guidedreview.dev/docs/cli).
+- **CLI** — Settings in the local UI, env vars (`ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `XAI_API_KEY` or `GROK_API_KEY`), `~/.config/pr-review-helper/config.json`, or a coding agent already on the machine (Claude Code, Codex, Grok). See [CLI](https://guidedreview.dev/docs/cli).
 
 **GitHub OAuth (extension, optional)** — needed only to submit reviews from the overlay. Create an OAuth App with **Device Flow** enabled, then at the monorepo root:
 
@@ -165,13 +162,12 @@ Full setup: [apps/extension/README.md — GitHub OAuth](apps/extension/README.md
 
 **Monorepo** — pnpm workspaces:
 
-| Path                               | What                                            |
-| ---------------------------------- | ----------------------------------------------- |
-| [`apps/extension`](apps/extension) | Chrome MV3 extension (GitHub PRs)               |
-| [`apps/cli`](apps/cli)             | Local git review CLI (`npx @guided-review/cli`) |
-| [`apps/web`](apps/web)             | Marketing site and docs (Next.js)               |
-| [`packages/core`](packages/core)   | Review engine (parse, cluster, summarise)       |
-| [`packages/ui`](packages/ui)       | Shared tokens, brand assets, presentational UI  |
+| Path                               | What                                           |
+| ---------------------------------- | ---------------------------------------------- |
+| [`apps/extension`](apps/extension) | Chrome MV3 extension (GitHub PRs)              |
+| [`apps/cli`](apps/cli)             | Local git review CLI (`pr-review-helper`)      |
+| [`packages/core`](packages/core)   | Review engine (parse, cluster, summarise)      |
+| [`packages/ui`](packages/ui)       | Shared tokens, brand assets, presentational UI |
 
 Package READMEs own architecture, deploy, and contribution detail for each.
 

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createGitHubReviewHost } from "@extension/content/githubHost";
-import { setActiveReviewHost } from "@guided-review/ui/review/host";
-import { ContextPanel } from "@guided-review/ui/review/components/ContextPanel";
+import { setActiveReviewHost } from "@pr-review-helper/ui/review/host";
+import { ContextPanel } from "@pr-review-helper/ui/review/components/ContextPanel";
 
 beforeEach(() => {
   setActiveReviewHost(createGitHubReviewHost());

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { getProviderSettings, onProviderSettingsChanged, setProviderSettings } from "./settings";
-import { defaultModelFor } from "@guided-review/core";
+import { defaultModelFor } from "@pr-review-helper/core";
 
 describe("settings", () => {
   it("returns fallback settings when nothing is stored", async () => {
@@ -20,7 +20,7 @@ describe("settings", () => {
 
   it("falls back to the provider's default model when only apiKey/provider are stored", async () => {
     await chrome.storage.local.set({
-      "guidedReview.providerSettings": { provider: "grok", apiKey: "x" },
+      "prReviewHelper.providerSettings": { provider: "grok", apiKey: "x" },
     });
     const settings = await getProviderSettings();
     expect(settings.model).toBe(defaultModelFor("grok"));
@@ -47,7 +47,7 @@ describe("settings", () => {
     const listener = vi.fn();
     const unsubscribe = onProviderSettingsChanged(listener);
 
-    await chrome.storage.local.set({ "guidedReview.somethingElse": 1 });
+    await chrome.storage.local.set({ "prReviewHelper.somethingElse": 1 });
 
     expect(listener).not.toHaveBeenCalled();
     unsubscribe();

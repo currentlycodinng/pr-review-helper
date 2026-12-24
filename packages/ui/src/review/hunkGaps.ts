@@ -1,4 +1,4 @@
-import type { DiffHunk } from "@guided-review/ui/review/types";
+import type { DiffHunk } from "@pr-review-helper/ui/review/types";
 
 /** Last file line number of a hunk (prefer new side). */
 export function hunkEndLine(hunk: DiffHunk): number | undefined {

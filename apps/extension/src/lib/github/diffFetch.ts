@@ -1,4 +1,4 @@
-import { parseDiff } from "@guided-review/core";
+import { parseDiff } from "@pr-review-helper/core";
 import type { ParsedDiff } from "@extension/lib/types";
 
 export interface PRIdentity {

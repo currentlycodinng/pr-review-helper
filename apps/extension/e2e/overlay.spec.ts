@@ -103,7 +103,7 @@ async function seedGitHubAuth(context: BrowserContext, extensionId: string): Pro
   await page.goto(`chrome-extension://${extensionId}/src/options/index.html`);
   await page.evaluate(async () => {
     await chrome.storage.local.set({
-      "guidedReview.githubAuth": {
+      "prReviewHelper.githubAuth": {
         accessToken: "gho_e2e_test_token",
         tokenType: "bearer",
         scope: "repo read:user",
@@ -151,7 +151,7 @@ async function stubPrPageAndDiff(
 /** Open the PR, start the review, wait for the AI unit, and navigate to it. */
 async function startReviewOnCodeUnit(page: Page): Promise<void> {
   await page.goto(PR_URL);
-  await page.getByTestId("guided-review-start").click();
+  await page.getByTestId("pr-review-helper-start").click();
   await expect(page.getByTestId("description-pane")).toBeVisible();
   await page.getByTestId("navigation-tab-units").click();
   await page.getByTestId("generate-review-plan").click();
@@ -162,7 +162,7 @@ async function startReviewOnCodeUnit(page: Page): Promise<void> {
   await expect(page.getByTestId("diff-view-unified")).toBeVisible();
 }
 
-test.describe("Guided review overlay", () => {
+test.describe("PR Review Helper overlay", () => {
   test("shows the goal, where to look and what looks odd", async ({ context, extensionId }) => {
     await seedProviderApiKey(context, extensionId);
     await stubPrPageAndDiff(context, {
@@ -248,7 +248,7 @@ test.describe("Guided review overlay", () => {
     });
     const page = await context.newPage();
     await page.goto(PR_URL);
-    await page.getByTestId("guided-review-start").click();
+    await page.getByTestId("pr-review-helper-start").click();
     await page.getByTestId(`review-file-${LONG_FILE_PATH}`).click();
     await expect(page.getByTestId("code-col")).toBeFocused();
     await page.keyboard.press("c");
@@ -288,7 +288,7 @@ test.describe("Guided review overlay", () => {
     await page.screenshot({ path: testInfo.outputPath("workspace-wide.png") });
   });
 
-  test("injects Start Guided Review on the modern React PR header", async ({ context }) => {
+  test("injects Start PR Review Helper on the modern React PR header", async ({ context }) => {
     await context.route(PR_URL, (route) =>
       route.fulfill({ path: PR_MODERN_FIXTURE_PATH, contentType: "text/html" }),
     );
@@ -296,14 +296,14 @@ test.describe("Guided review overlay", () => {
     const page = await context.newPage();
     await page.goto(PR_URL);
 
-    const startButton = page.getByTestId("guided-review-start");
+    const startButton = page.getByTestId("pr-review-helper-start");
     await expect(startButton).toBeVisible();
 
     // Button should land in the modern PageHeader actions slot (unhidden), not only the fallback host.
-    await expect(page.getByTestId("guided-review-start")).toBeVisible();
+    await expect(page.getByTestId("pr-review-helper-start")).toBeVisible();
   });
 
-  test("injects Start Guided Review on PR tab subpaths", async ({ context }) => {
+  test("injects Start PR Review Helper on PR tab subpaths", async ({ context }) => {
     const tabUrls = [
       "https://github.com/acme/widgets/pull/1",
       "https://github.com/acme/widgets/pull/1/files",
@@ -320,11 +320,13 @@ test.describe("Guided review overlay", () => {
     const page = await context.newPage();
     for (const url of tabUrls) {
       await page.goto(url);
-      await expect(page.getByTestId("guided-review-start")).toBeVisible();
+      await expect(page.getByTestId("pr-review-helper-start")).toBeVisible();
     }
   });
 
-  test("injects Start Guided Review after SPA navigation from the PR list", async ({ context }) => {
+  test("injects Start PR Review Helper after SPA navigation from the PR list", async ({
+    context,
+  }) => {
     // Content script matches all of github.com so it is already running on the
     // list page; MutationObserver + URL check should inject after a client-side
     // route change without a full reload.
@@ -338,7 +340,7 @@ test.describe("Guided review overlay", () => {
     const page = await context.newPage();
     await page.goto(PULLS_LIST_URL);
 
-    await expect(page.getByTestId("guided-review-start")).toHaveCount(0);
+    await expect(page.getByTestId("pr-review-helper-start")).toHaveCount(0);
 
     // Simulate GitHub SPA navigation: history update + swap in PR header DOM
     // (the MutationObserver reacts to the DOM mutation).
@@ -362,8 +364,8 @@ test.describe("Guided review overlay", () => {
       `;
     }, PR_URL);
 
-    await expect(page.getByTestId("guided-review-start")).toBeVisible();
-    await expect(page.getByTestId("guided-review-start")).toBeVisible();
+    await expect(page.getByTestId("pr-review-helper-start")).toBeVisible();
+    await expect(page.getByTestId("pr-review-helper-start")).toBeVisible();
   });
 
   test("browses files without a key and returns from provider setup without generating", async ({
@@ -378,7 +380,7 @@ test.describe("Guided review overlay", () => {
     });
     const page = await context.newPage();
     await page.goto(PR_URL);
-    await page.getByTestId("guided-review-start").click();
+    await page.getByTestId("pr-review-helper-start").click();
     await page.getByTestId("review-file-src/foo.ts").click();
     await expect(page.getByTestId("diff-file-header")).toBeVisible();
     await expect(page.getByTestId("connect-provider-prompt")).toHaveCount(0);
@@ -408,7 +410,7 @@ test.describe("Guided review overlay", () => {
 
     const page = await context.newPage();
     await page.goto(PR_URL);
-    await page.getByTestId("guided-review-start").click();
+    await page.getByTestId("pr-review-helper-start").click();
 
     await expect(page.getByTestId("description-pane")).toBeVisible();
     await expect(page.getByTestId("footer-step-status")).toHaveText("PR Description");
@@ -432,7 +434,7 @@ test.describe("Guided review overlay", () => {
     await page.getByTestId("confirmation-ok").click();
 
     await expect(page.getByTestId("description-pane")).toHaveCount(0);
-    await expect(page.getByTestId("guided-review-start")).toBeVisible();
+    await expect(page.getByTestId("pr-review-helper-start")).toBeVisible();
   });
 
   test("draft line comment via keyboard", async ({ context, extensionId }) => {
@@ -589,7 +591,7 @@ test.describe("Guided review overlay", () => {
 
     const page = await context.newPage();
     await page.goto(PR_URL);
-    await page.getByTestId("guided-review-start").click();
+    await page.getByTestId("pr-review-helper-start").click();
 
     await page.getByTestId("navigation-tab-units").click();
     await page.getByTestId("generate-review-plan").click();
@@ -617,8 +619,8 @@ test.describe("Guided review overlay", () => {
     const page = await context.newPage();
     await page.goto(PR_FILES_URL);
 
-    // Overlay should open without clicking Start Guided Review.
-    await expect(page.getByTestId("guided-review-overlay")).toBeVisible();
+    // Overlay should open without clicking Start PR Review Helper.
+    await expect(page.getByTestId("pr-review-helper-overlay")).toBeVisible();
     await expect(page.getByTestId("description-pane")).toBeVisible();
     await expect(page.getByTestId("review-file-src/foo.ts")).toBeVisible();
   });
@@ -724,7 +726,7 @@ test.describe("Guided review overlay", () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 900, height: 720 });
     await page.goto(PR_URL);
-    await page.getByTestId("guided-review-start").click();
+    await page.getByTestId("pr-review-helper-start").click();
     await page.getByTestId("browse-changes").click();
     const drawer = page.getByTestId("navigation-drawer");
     const filesTab = drawer.getByTestId("navigation-tab-files");
@@ -787,7 +789,7 @@ test.describe("Guided review overlay", () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(PR_URL);
-    await page.getByTestId("guided-review-start").click();
+    await page.getByTestId("pr-review-helper-start").click();
 
     await expect(page.getByTestId("description-pane")).toBeVisible();
     await page.getByTestId("review-next-unit").click();

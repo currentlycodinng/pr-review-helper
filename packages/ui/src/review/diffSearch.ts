@@ -3,8 +3,8 @@
  * highlight matches, and map hits back to display units.
  */
 import Fuse, { type IFuseOptions } from "fuse.js";
-import { isImagePath } from "@guided-review/core";
-import type { DiffLine, ParsedDiff, ReviewPlan } from "@guided-review/ui/review/types";
+import { isImagePath } from "@pr-review-helper/core";
+import type { DiffLine, ParsedDiff, ReviewPlan } from "@pr-review-helper/ui/review/types";
 import type { DiffSide } from "./commentTypes";
 import { buildDisplayUnits } from "./store";
 

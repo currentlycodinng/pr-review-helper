@@ -29,7 +29,7 @@ describe("authStorage", () => {
 
   it("ignores invalid stored shapes", async () => {
     await chrome.storage.local.set({
-      "guidedReview.githubAuth": { accessToken: "x" },
+      "prReviewHelper.githubAuth": { accessToken: "x" },
     });
     await expect(getGitHubAuth()).resolves.toBeNull();
   });

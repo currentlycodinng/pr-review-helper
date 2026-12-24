@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { buildFileTree } from "@guided-review/ui/review/fileNavigation";
-import { getFocusableElements } from "@guided-review/ui/review/focusTrap";
-import { useReviewStore } from "@guided-review/ui/review/store";
-import type { ParsedDiff } from "@guided-review/ui/review/types";
+import { buildFileTree } from "@pr-review-helper/ui/review/fileNavigation";
+import { getFocusableElements } from "@pr-review-helper/ui/review/focusTrap";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
+import type { ParsedDiff } from "@pr-review-helper/ui/review/types";
 import { FileNavigation } from "./FileNavigation";
 
 beforeEach(() => useReviewStore.setState(useReviewStore.getInitialState(), true));

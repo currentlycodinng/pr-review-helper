@@ -1,19 +1,19 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Overlay } from "@guided-review/ui/review/Overlay";
-import { resetConfirmationQueueForTests } from "@guided-review/ui";
-import { DEFAULT_DIFF_VIEW_MODE } from "@guided-review/ui/review/diffView";
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { Overlay } from "@pr-review-helper/ui/review/Overlay";
+import { resetConfirmationQueueForTests } from "@pr-review-helper/ui";
+import { DEFAULT_DIFF_VIEW_MODE } from "@pr-review-helper/ui/review/diffView";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 import {
   shouldLetComboboxHandleKey,
   VIEW_CHORD_WINDOW_MS,
-} from "@guided-review/ui/review/useOverlayKeyboard";
+} from "@pr-review-helper/ui/review/useOverlayKeyboard";
 import type { ParsedDiff, PRContext, ReviewPlan } from "@extension/lib/types";
 import * as messaging from "@extension/lib/messaging";
 import * as oauthConfig from "@extension/lib/github/oauthConfig";
 import { createGitHubReviewHost } from "@extension/content/githubHost";
-import { createMemoryReviewHost, setActiveReviewHost } from "@guided-review/ui/review/host";
-import type { LocalDiffControls } from "@guided-review/ui/review/localReview";
+import { createMemoryReviewHost, setActiveReviewHost } from "@pr-review-helper/ui/review/host";
+import type { LocalDiffControls } from "@pr-review-helper/ui/review/localReview";
 
 const sampleAuth = {
   accessToken: "gho_test",
@@ -466,7 +466,7 @@ describe("Overlay", () => {
     seedReadyReview(1);
     render(<Overlay allowExit={false} inert />);
 
-    expect(screen.getByTestId("guided-review-overlay")).toHaveAttribute("inert");
+    expect(screen.getByTestId("pr-review-helper-overlay")).toHaveAttribute("inert");
     fireEvent.keyDown(window, { key: "c" });
     expect(useReviewStore.getState().uiMode).toBe("navigate");
     fireEvent.keyDown(window, { key: "Escape" });

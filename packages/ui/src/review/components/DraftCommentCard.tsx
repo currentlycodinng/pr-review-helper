@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { formatLineRangeLabel, type DraftComment } from "@guided-review/ui/review/commentTypes";
-import { Button, Kbd, Textarea } from "@guided-review/ui";
+import { formatLineRangeLabel, type DraftComment } from "@pr-review-helper/ui/review/commentTypes";
+import { Button, Kbd, Textarea } from "@pr-review-helper/ui";
 import { ModEnterChord } from "./ShortcutKeys";
 
 interface DraftCommentCardProps {

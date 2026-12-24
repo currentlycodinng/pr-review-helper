@@ -40,10 +40,10 @@ describe("parseArgs", () => {
     expect(() => parseArgs(["--base", "--port", "0"])).toThrow(/--base requires a value/);
     expect(() => parseArgs(["--provider"])).toThrow(/--provider requires a value/);
     expect(() => parseArgs(["--port"])).toThrow(/--port requires a value/);
-    expect(() => parseArgs(["--nope"])).toThrow(/guidedreview --help/);
+    expect(() => parseArgs(["--nope"])).toThrow(/pr-review-helper --help/);
   });
 
   it("help names the published command", () => {
-    expect(HELP.startsWith("Usage: guidedreview ")).toBe(true);
+    expect(HELP.startsWith("Usage: pr-review-helper ")).toBe(true);
   });
 });

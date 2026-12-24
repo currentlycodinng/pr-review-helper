@@ -1,5 +1,5 @@
-import type { DiffLine } from "@guided-review/ui/review/types";
-import { isImagePath, type ResolvedUnitFile } from "@guided-review/core";
+import type { DiffLine } from "@pr-review-helper/ui/review/types";
+import { isImagePath, type ResolvedUnitFile } from "@pr-review-helper/core";
 import { buildSplitRows } from "./buildSplitRows";
 import type { DiffViewMode } from "./diffView";
 import { lineIdFor, sideForLine, type DiffSide, type SelectableLine } from "./commentTypes";

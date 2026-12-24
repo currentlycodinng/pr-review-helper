@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { cn } from "@guided-review/ui";
-import { isImagePath } from "@guided-review/core";
-import type { DiffFile } from "@guided-review/ui/review/types";
-import { useReviewHost } from "@guided-review/ui/review/host";
-import { useReviewStore } from "@guided-review/ui/review/store";
-import type { DiffViewMode } from "@guided-review/ui/review/diffView";
-import { imageSidesForStatus, reconstructedImageSrcs } from "@guided-review/ui/review/imagePreview";
+import { cn } from "@pr-review-helper/ui";
+import { isImagePath } from "@pr-review-helper/core";
+import type { DiffFile } from "@pr-review-helper/ui/review/types";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
+import type { DiffViewMode } from "@pr-review-helper/ui/review/diffView";
+import {
+  imageSidesForStatus,
+  reconstructedImageSrcs,
+} from "@pr-review-helper/ui/review/imagePreview";
 import { BinaryElidedEmptyState } from "./BinaryElidedEmptyState";
 
 const CHECKER =

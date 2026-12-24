@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { DiffHunk } from "@guided-review/ui/review/types";
-import { afterPaint } from "@guided-review/ui/review/afterPaint";
+import type { DiffHunk } from "@pr-review-helper/ui/review/types";
+import { afterPaint } from "@pr-review-helper/ui/review/afterPaint";
 import { highlightHunkLines } from "./hunkShared";
 
 type Highlight = (string | null)[];

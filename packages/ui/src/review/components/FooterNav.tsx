@@ -1,4 +1,4 @@
-import { Button, Kbd } from "@guided-review/ui";
+import { Button, Kbd } from "@pr-review-helper/ui";
 
 interface FooterNavProps {
   canGoPrev: boolean;

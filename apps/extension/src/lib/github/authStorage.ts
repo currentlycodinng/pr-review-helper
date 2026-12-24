@@ -1,7 +1,7 @@
 import type { GitHubAuthState } from "@extension/lib/types";
 import { readLocal, removeLocal, writeLocal } from "@extension/lib/storage";
 
-const STORAGE_KEY = "guidedReview.githubAuth";
+const STORAGE_KEY = "prReviewHelper.githubAuth";
 
 /** Stored sessions missing any required field are treated as absent. */
 function parseAuth(value: unknown): GitHubAuthState | null {

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { DraftComment } from "@guided-review/ui/review/commentTypes";
+import type { DraftComment } from "@pr-review-helper/ui/review/commentTypes";
 import { DraftCommentCard } from "./DraftCommentCard";
 
 const draft: DraftComment = {

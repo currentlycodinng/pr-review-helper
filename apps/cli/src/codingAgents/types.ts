@@ -1,4 +1,4 @@
-import type { ProviderId } from "@guided-review/core";
+import type { ProviderId } from "@pr-review-helper/core";
 
 export const CODING_AGENT_IDS = ["claude-code", "codex", "grok"] as const;
 

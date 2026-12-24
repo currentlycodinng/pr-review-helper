@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from "@guided-review/ui";
+import { Kbd, KbdGroup } from "@pr-review-helper/ui";
 import { useId } from "react";
 import { ShortcutKeys, type ShortcutJoin } from "./ShortcutKeys";
 

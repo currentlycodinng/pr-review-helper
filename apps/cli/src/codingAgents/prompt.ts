@@ -22,7 +22,7 @@ export async function promptForAgent(
     : -1;
   const hasPreferred = preferredIndex >= 0;
 
-  output.write("Which coding agent should Guided Review use to generate the review?\n\n");
+  output.write("Which coding agent should PR Review Helper use to generate the review?\n\n");
   agents.forEach((agent, index) => {
     const mark = hasPreferred && index === preferredIndex ? "  (last used)" : "";
     output.write(`  ${index + 1}. ${agent.displayName}${mark}\n`);

@@ -7,18 +7,18 @@ import { readLocal, watchLocal, writeLocal } from "./storage";
 
 // ---- Auto-open on Files changed tab ----------------------------------------
 
-const AUTO_OPEN_KEY = "guidedReview.autoOpenOnFilesTab";
+const AUTO_OPEN_KEY = "prReviewHelper.autoOpenOnFilesTab";
 
 function parseAutoOpen(raw: unknown): boolean {
   return typeof raw === "boolean" ? raw : false;
 }
 
-/** Read whether Guided Review should open on the Files changed / Changes tab. */
+/** Read whether PR Review Helper should open on the Files changed / Changes tab. */
 export async function getAutoOpenOnFilesTab(): Promise<boolean> {
   try {
     return await readLocal(AUTO_OPEN_KEY, parseAutoOpen);
   } catch (error) {
-    console.warn(`Guided Review: failed to read ${AUTO_OPEN_KEY}`, error);
+    console.warn(`PR Review Helper: failed to read ${AUTO_OPEN_KEY}`, error);
     return false;
   }
 }
@@ -28,7 +28,7 @@ export async function setAutoOpenOnFilesTab(enabled: boolean): Promise<void> {
   try {
     await writeLocal(AUTO_OPEN_KEY, enabled);
   } catch (error) {
-    console.warn(`Guided Review: failed to persist ${AUTO_OPEN_KEY}`, error);
+    console.warn(`PR Review Helper: failed to persist ${AUTO_OPEN_KEY}`, error);
   }
 }
 
@@ -42,12 +42,12 @@ export function onAutoOpenOnFilesTabChanged(listener: (enabled: boolean) => void
 
 // ---- Diff view mode (unified | split) --------------------------------------
 
-export type { DiffViewMode } from "@guided-review/ui/review/diffView";
-export { DEFAULT_DIFF_VIEW_MODE } from "@guided-review/ui/review/diffView";
+export type { DiffViewMode } from "@pr-review-helper/ui/review/diffView";
+export { DEFAULT_DIFF_VIEW_MODE } from "@pr-review-helper/ui/review/diffView";
 
-import { DEFAULT_DIFF_VIEW_MODE, type DiffViewMode } from "@guided-review/ui/review/diffView";
+import { DEFAULT_DIFF_VIEW_MODE, type DiffViewMode } from "@pr-review-helper/ui/review/diffView";
 
-const DIFF_VIEW_MODE_KEY = "guidedReview.diffViewMode";
+const DIFF_VIEW_MODE_KEY = "prReviewHelper.diffViewMode";
 
 function parseDiffViewMode(raw: unknown): DiffViewMode {
   return raw === "unified" || raw === "split" ? raw : DEFAULT_DIFF_VIEW_MODE;
@@ -58,7 +58,7 @@ export async function getStoredDiffViewMode(): Promise<DiffViewMode> {
   try {
     return await readLocal(DIFF_VIEW_MODE_KEY, parseDiffViewMode);
   } catch (error) {
-    console.warn(`Guided Review: failed to read ${DIFF_VIEW_MODE_KEY}`, error);
+    console.warn(`PR Review Helper: failed to read ${DIFF_VIEW_MODE_KEY}`, error);
     return DEFAULT_DIFF_VIEW_MODE;
   }
 }
@@ -68,6 +68,6 @@ export async function setStoredDiffViewMode(mode: DiffViewMode): Promise<void> {
   try {
     await writeLocal(DIFF_VIEW_MODE_KEY, mode);
   } catch (error) {
-    console.warn(`Guided Review: failed to persist ${DIFF_VIEW_MODE_KEY}`, error);
+    console.warn(`PR Review Helper: failed to persist ${DIFF_VIEW_MODE_KEY}`, error);
   }
 }

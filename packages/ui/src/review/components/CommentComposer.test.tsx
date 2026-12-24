@@ -1,4 +1,4 @@
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CommentComposer } from "./CommentComposer";

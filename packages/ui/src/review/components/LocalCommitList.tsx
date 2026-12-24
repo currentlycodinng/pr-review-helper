@@ -2,7 +2,7 @@ import {
   MAX_SIDEBAR_COMMITS,
   type LocalCommitCard,
   type LocalDiffScopeOption,
-} from "@guided-review/ui/review/localReview";
+} from "@pr-review-helper/ui/review/localReview";
 import { DiffStatCounts } from "./DiffStatCounts";
 
 export function LocalCommitList({

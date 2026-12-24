@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getProvider, type ProviderId } from "@guided-review/core";
+import { getProvider, type ProviderId } from "@pr-review-helper/core";
 import type { ReviewSessionPayload } from "../server/createServer";
-import { Overlay } from "@guided-review/ui/review/Overlay";
-import { ReviewHostProvider } from "@guided-review/ui/review/host";
-import { persistSession, restoreSession, useReviewStore } from "@guided-review/ui/review/store";
-import type { LocalDiffControls } from "@guided-review/ui/review/localReview";
+import { Overlay } from "@pr-review-helper/ui/review/Overlay";
+import { ReviewHostProvider } from "@pr-review-helper/ui/review/host";
+import { persistSession, restoreSession, useReviewStore } from "@pr-review-helper/ui/review/store";
+import type { LocalDiffControls } from "@pr-review-helper/ui/review/localReview";
 import { createLocalReviewHost } from "./host";
 import { codingAgentLabel } from "./codingAgentLabel";
 import { SettingsApp } from "./settings/SettingsApp";

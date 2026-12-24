@@ -8,8 +8,8 @@ import {
   type Ref,
   type RefObject,
 } from "react";
-import type { ReviewEvent, ReviewSubmission } from "@guided-review/ui/review/commentTypes";
-import { Button, CloseButton, Kbd, KbdGroup, ModalShell, Textarea } from "@guided-review/ui";
+import type { ReviewEvent, ReviewSubmission } from "@pr-review-helper/ui/review/commentTypes";
+import { Button, CloseButton, Kbd, KbdGroup, ModalShell, Textarea } from "@pr-review-helper/ui";
 import { ModEnterChord } from "./ShortcutKeys";
 
 interface SubmitReviewModalProps {

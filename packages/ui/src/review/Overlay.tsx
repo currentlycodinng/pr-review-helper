@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useId, useMemo, useRef, useState } from "react";
-import type { SelectHandle } from "@guided-review/ui";
-import { formatAgentPrompt, resolveUnitFiles, summarizeDiff } from "@guided-review/core";
-import type { ReviewErrorInfo, ReviewPlan } from "@guided-review/ui/review/types";
+import type { SelectHandle } from "@pr-review-helper/ui";
+import { formatAgentPrompt, resolveUnitFiles, summarizeDiff } from "@pr-review-helper/core";
+import type { ReviewErrorInfo, ReviewPlan } from "@pr-review-helper/ui/review/types";
 import {
   selectionKey,
   reviewNavigation,
@@ -18,22 +18,22 @@ import { restoreFocusAfterOverlay } from "./focusTrap";
 import { useOverlayKeyboard, type ViewChordPending } from "./useOverlayKeyboard";
 import { useSubmitReviewFlow } from "./useSubmitReviewFlow";
 import { findUnitForFile, type DiffSearchResult, type SearchScrollTarget } from "./diffSearch";
-import { ProgressHeader } from "@guided-review/ui/review/components/ProgressHeader";
-import { Sidebar } from "@guided-review/ui/review/components/Sidebar";
-import { ShortcutKeys } from "@guided-review/ui/review/components/ShortcutKeys";
-import { DiffPane } from "@guided-review/ui/review/components/DiffPane";
-import { DescriptionPane } from "@guided-review/ui/review/components/DescriptionPane";
-import { ContextPanel } from "@guided-review/ui/review/components/ContextPanel";
-import { FooterNav } from "@guided-review/ui/review/components/FooterNav";
+import { ProgressHeader } from "@pr-review-helper/ui/review/components/ProgressHeader";
+import { Sidebar } from "@pr-review-helper/ui/review/components/Sidebar";
+import { ShortcutKeys } from "@pr-review-helper/ui/review/components/ShortcutKeys";
+import { DiffPane } from "@pr-review-helper/ui/review/components/DiffPane";
+import { DescriptionPane } from "@pr-review-helper/ui/review/components/DescriptionPane";
+import { ContextPanel } from "@pr-review-helper/ui/review/components/ContextPanel";
+import { FooterNav } from "@pr-review-helper/ui/review/components/FooterNav";
 import { CommandPaletteProvider, useCommandPalette } from "./commandPalette";
-import { CommandPalette } from "@guided-review/ui/review/components/CommandPalette";
-import { ReviewCommands } from "@guided-review/ui/review/components/ReviewCommands";
-import { DiffSearch } from "@guided-review/ui/review/components/DiffSearch";
-import { Button, confirm, ConfirmationHost, useConfirmationOpen } from "@guided-review/ui";
-import { GeneratePromptModal } from "@guided-review/ui/review/components/GeneratePromptModal";
-import { SubmitReviewModal } from "@guided-review/ui/review/components/SubmitReviewModal";
-import { ReviewSubmittedModal } from "@guided-review/ui/review/components/ReviewSubmittedModal";
-import { ReviewUnitsIllustration } from "@guided-review/ui/review/components/ReviewUnitsEmptyState";
+import { CommandPalette } from "@pr-review-helper/ui/review/components/CommandPalette";
+import { ReviewCommands } from "@pr-review-helper/ui/review/components/ReviewCommands";
+import { DiffSearch } from "@pr-review-helper/ui/review/components/DiffSearch";
+import { Button, confirm, ConfirmationHost, useConfirmationOpen } from "@pr-review-helper/ui";
+import { GeneratePromptModal } from "@pr-review-helper/ui/review/components/GeneratePromptModal";
+import { SubmitReviewModal } from "@pr-review-helper/ui/review/components/SubmitReviewModal";
+import { ReviewSubmittedModal } from "@pr-review-helper/ui/review/components/ReviewSubmittedModal";
+import { ReviewUnitsIllustration } from "@pr-review-helper/ui/review/components/ReviewUnitsEmptyState";
 import { BUILD_PLAN_PRIMARY, buildPhaseDetail, GENERATE_REVIEW_UNITS } from "./overlayCopy";
 import { useReviewHost } from "./host";
 import type { LocalDiffControls } from "./localReview";
@@ -514,7 +514,7 @@ function ReviewLayout({
 
   if (!isOpen) return null;
 
-  const dialogTitle = prContext?.title?.trim() || "Guided Review";
+  const dialogTitle = prContext?.title?.trim() || "PR Review Helper";
 
   // z-index: GitHub's sticky header and dialogs stack in the millions; sit above them.
   // color-scheme: native scrollbars follow the overlay, not the light GitHub page.
@@ -527,7 +527,7 @@ function ReviewLayout({
       tabIndex={-1}
       inert={inert || undefined}
       className="gr-review motion-safe:animate-gr-fade fixed inset-0 z-[2147483000] flex flex-col bg-surface font-sans text-base text-foreground antialiased outline-none [color-scheme:dark] [text-rendering:optimizeLegibility]"
-      data-testid="guided-review-overlay"
+      data-testid="pr-review-helper-overlay"
     >
       <div
         role="status"

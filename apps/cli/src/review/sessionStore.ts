@@ -26,7 +26,7 @@ export class SessionStore {
   readonly directory: string;
   private queues = new Map<string, Promise<unknown>>();
   constructor(gitDir: string) {
-    this.directory = path.join(gitDir, "guided-review", "sessions");
+    this.directory = path.join(gitDir, "pr-review-helper", "sessions");
   }
   private filename(key: string): string {
     return path.join(this.directory, `${createHash("sha256").update(key).digest("hex")}.json`);

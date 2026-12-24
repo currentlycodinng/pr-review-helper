@@ -1,7 +1,7 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
-import { formatLineRangeLabel } from "@guided-review/ui/review/commentTypes";
-import { Button, Kbd, Textarea } from "@guided-review/ui";
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { formatLineRangeLabel } from "@pr-review-helper/ui/review/commentTypes";
+import { Button, Kbd, Textarea } from "@pr-review-helper/ui";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 import { ModEnterChord } from "./ShortcutKeys";
 
 interface CommentComposerProps {

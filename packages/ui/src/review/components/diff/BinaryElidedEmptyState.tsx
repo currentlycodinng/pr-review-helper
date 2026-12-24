@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useReviewHost } from "@guided-review/ui/review/host";
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 
 /** Empty body for binary/LFS/elided files; optional deep link to GitHub Files tab. */
 export function BinaryElidedEmptyState({ filePath }: { filePath: string }) {

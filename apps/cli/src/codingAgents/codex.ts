@@ -5,7 +5,7 @@ import { unusableAuth } from "./types";
 
 const DISPLAY_NAME = "Codex";
 const CHATGPT_REASON =
-  "Codex is signed in with ChatGPT, not an OpenAI API key. Guided Review calls api.openai.com, which rejects ChatGPT tokens. Set OPENAI_API_KEY or run `printenv OPENAI_API_KEY | codex login --with-api-key`.";
+  "Codex is signed in with ChatGPT, not an OpenAI API key. PR Review Helper calls api.openai.com, which rejects ChatGPT tokens. Set OPENAI_API_KEY or run `printenv OPENAI_API_KEY | codex login --with-api-key`.";
 
 function codexHome(io: AgentIo): string {
   return io.env("CODEX_HOME") ?? path.join(io.homedir(), ".codex");

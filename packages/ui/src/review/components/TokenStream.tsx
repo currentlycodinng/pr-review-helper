@@ -1,7 +1,7 @@
-import type { BuildPhase } from "@guided-review/ui/review/store";
-import { buildPhaseDetail } from "@guided-review/ui/review/overlayCopy";
-import type { ReviewTokenUsage } from "@guided-review/core";
-import { cn, Spinner } from "@guided-review/ui";
+import type { BuildPhase } from "@pr-review-helper/ui/review/store";
+import { buildPhaseDetail } from "@pr-review-helper/ui/review/overlayCopy";
+import type { ReviewTokenUsage } from "@pr-review-helper/core";
+import { cn, Spinner } from "@pr-review-helper/ui";
 import { TokenUsage } from "./TokenUsage";
 
 /** A schematic of the request, never model-generated code or a progress estimate. */

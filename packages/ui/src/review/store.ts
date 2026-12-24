@@ -6,10 +6,10 @@ import type {
   ReviewPlan,
   ReviewUnit,
   ReviewTokenUsage,
-} from "@guided-review/ui/review/types";
-import type { ReviewContext } from "@guided-review/core";
-import { NO_API_KEY_ERROR_CODE } from "@guided-review/ui/review/types";
-import type { PRIdentity } from "@guided-review/ui/review/types";
+} from "@pr-review-helper/ui/review/types";
+import type { ReviewContext } from "@pr-review-helper/core";
+import { NO_API_KEY_ERROR_CODE } from "@pr-review-helper/ui/review/types";
+import type { PRIdentity } from "@pr-review-helper/ui/review/types";
 import { orderedFiles } from "./fileNavigation";
 import {
   displayLineNumber,
@@ -857,7 +857,7 @@ export async function persistSession(): Promise<void> {
   try {
     await host.persistSession(state.sessionKey, payload);
   } catch (error) {
-    console.warn("Guided Review: failed to persist session", error);
+    console.warn("PR Review Helper: failed to persist session", error);
   }
 }
 
@@ -872,7 +872,7 @@ export async function restoreSession(
   try {
     saved = (await host.restoreSession(sessionKey)) as PersistedSession | undefined;
   } catch (error) {
-    console.warn("Guided Review: failed to restore session", error);
+    console.warn("PR Review Helper: failed to restore session", error);
     return false;
   }
   if (

@@ -1,10 +1,10 @@
-import { GENERATE_REVIEW_UNITS, RETRY_REVIEW_UNITS } from "@guided-review/ui/review/overlayCopy";
+import { GENERATE_REVIEW_UNITS, RETRY_REVIEW_UNITS } from "@pr-review-helper/ui/review/overlayCopy";
 import { memo, useEffect, useId, useMemo, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { Button, cn } from "@guided-review/ui";
-import { useReviewStore } from "@guided-review/ui/review/store";
-import { useReviewHost } from "@guided-review/ui/review/host";
-import { buildFileTree } from "@guided-review/ui/review/fileNavigation";
+import { Button, cn } from "@pr-review-helper/ui";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
+import { buildFileTree } from "@pr-review-helper/ui/review/fileNavigation";
 import { TestsUnitIcon } from "./TestsUnitIcon";
 import { ReviewUnitsEmptyState } from "./ReviewUnitsEmptyState";
 import { AttentionBadge } from "./ReviewSignals";

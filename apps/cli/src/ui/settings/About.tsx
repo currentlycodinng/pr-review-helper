@@ -1,23 +1,17 @@
 import pkg from "../../../package.json";
 
-const SITE_URL = "https://guidedreview.dev";
-const DOCS_URL = `${SITE_URL}/docs`;
+const DOCS_URL = "https://guidedreview.dev/docs";
 const LOCAL_REVIEW_URL = `${DOCS_URL}/cli`;
 const CHROME_WEB_STORE_URL =
-  "https://chromewebstore.google.com/detail/pdnnimoajmnjpccboemeomoeomancodd";
-const PRIVACY_POLICY_URL = `${SITE_URL}/privacy`;
-const TERMS_URL = `${SITE_URL}/terms`;
-const GITHUB_REPO_URL = "https://github.com/nshntarora/guidedreview";
+  "https://github.com/currentlycodinng/pr-review-helper#chrome-extension";
+const GITHUB_REPO_URL = "https://github.com/currentlycodinng/pr-review-helper";
 
 const textLink =
   "font-medium focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const LINKS = [
-  { href: SITE_URL, label: "Website" },
   { href: LOCAL_REVIEW_URL, label: "Docs" },
   { href: GITHUB_REPO_URL, label: "GitHub" },
-  { href: PRIVACY_POLICY_URL, label: "Privacy" },
-  { href: TERMS_URL, label: "Terms" },
 ] as const;
 
 /**
@@ -37,7 +31,7 @@ export function About() {
           aria-hidden="true"
         />
         <h1 className="mt-5 m-0 font-brand text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Guided Review
+          PR Review Helper
         </h1>
         {pkg.version ? (
           <p className="mt-2 m-0 font-mono text-xs text-muted tabular-nums">v{pkg.version}</p>
@@ -93,8 +87,8 @@ export function About() {
             Chrome extension
           </a>{" "}
           overlays a pull request: click{" "}
-          <strong className="font-semibold text-foreground">Start Guided Review</strong>, then walk
-          clustered review units mapped to the real diff.
+          <strong className="font-semibold text-foreground">Start PR Review Helper</strong>, then
+          walk clustered review units mapped to the real diff.
         </p>
       </section>
 
@@ -106,7 +100,7 @@ export function About() {
           Privacy
         </h2>
         <p className="mt-4 m-0 text-base leading-relaxed text-muted">
-          Guided Review has no product backend. Local diffs are sent only to the provider you
+          PR Review Helper has no product backend. Local diffs are sent only to the provider you
           choose, and notes stay in the running session until you copy them. Your API key stays on
           this machine in{" "}
           <code className="rounded bg-surface-raised px-1 py-0.5 font-mono text-sm text-foreground">

@@ -1,7 +1,7 @@
 import { WindowedRows } from "./WindowedRows";
 import { useMemo } from "react";
-import { cn } from "@guided-review/ui";
-import { buildSplitRows, type SplitCell } from "@guided-review/ui/review/buildSplitRows";
+import { cn } from "@pr-review-helper/ui";
+import { buildSplitRows, type SplitCell } from "@pr-review-helper/ui/review/buildSplitRows";
 import {
   CodeContent,
   DIFF_LINE_WRAP,
@@ -10,7 +10,7 @@ import {
   selectionClasses,
   type HunkViewProps,
 } from "./hunkShared";
-import { lineIdFor } from "@guided-review/ui/review/commentTypes";
+import { lineIdFor } from "@pr-review-helper/ui/review/commentTypes";
 import { useDeferredHighlight } from "./useDeferredHighlight";
 
 function SplitCellView({

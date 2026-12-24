@@ -17,7 +17,7 @@ export interface CliArgs {
 function takeValue(flag: string, argv: string[], index: number): string {
   const value = argv[index + 1];
   if (value === undefined || value.startsWith("-")) {
-    throw new Error(`${flag} requires a value. Run guidedreview --help.`);
+    throw new Error(`${flag} requires a value. Run pr-review-helper --help.`);
   }
   return value;
 }
@@ -86,7 +86,7 @@ export function parseArgs(argv: string[]): CliArgs {
       continue;
     }
     if (token.startsWith("-")) {
-      throw new Error(`Unknown flag ${token}. Run guidedreview --help.`);
+      throw new Error(`Unknown flag ${token}. Run pr-review-helper --help.`);
     }
     positional.push(token);
   }
@@ -95,7 +95,7 @@ export function parseArgs(argv: string[]): CliArgs {
   return args;
 }
 
-export const HELP = `Usage: guidedreview [dir] [options]
+export const HELP = `Usage: pr-review-helper [dir] [options]
 
 Review a local branch, commit, or working tree. Opens a browser UI.
 

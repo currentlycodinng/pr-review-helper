@@ -4,7 +4,7 @@ import {
   type DraftComment,
   type LineSelection,
   type SelectableLine,
-} from "@guided-review/ui/review/commentTypes";
+} from "@pr-review-helper/ui/review/commentTypes";
 import type { ComposerRange } from "./hunkShared";
 
 /**

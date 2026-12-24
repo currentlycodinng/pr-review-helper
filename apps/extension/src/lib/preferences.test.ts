@@ -25,7 +25,7 @@ describe("autoOpenOnFilesTab", () => {
   });
 
   it("ignores invalid stored values", async () => {
-    await chrome.storage.local.set({ "guidedReview.autoOpenOnFilesTab": "yes" });
+    await chrome.storage.local.set({ "prReviewHelper.autoOpenOnFilesTab": "yes" });
     await expect(getAutoOpenOnFilesTab()).resolves.toBe(false);
   });
 
@@ -45,7 +45,7 @@ describe("autoOpenOnFilesTab", () => {
     const listener = vi.fn();
     const unsubscribe = onAutoOpenOnFilesTabChanged(listener);
 
-    await chrome.storage.local.set({ "guidedReview.somethingElse": 1 });
+    await chrome.storage.local.set({ "prReviewHelper.somethingElse": 1 });
     expect(listener).not.toHaveBeenCalled();
 
     unsubscribe();
@@ -57,7 +57,7 @@ describe("autoOpenOnFilesTab", () => {
 
     await expect(getAutoOpenOnFilesTab()).resolves.toBe(false);
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("failed to read guidedReview.autoOpenOnFilesTab"),
+      expect.stringContaining("failed to read prReviewHelper.autoOpenOnFilesTab"),
       expect.any(Error),
     );
   });
@@ -68,7 +68,7 @@ describe("autoOpenOnFilesTab", () => {
 
     await expect(setAutoOpenOnFilesTab(true)).resolves.toBeUndefined();
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("failed to persist guidedReview.autoOpenOnFilesTab"),
+      expect.stringContaining("failed to persist prReviewHelper.autoOpenOnFilesTab"),
       expect.any(Error),
     );
   });
@@ -89,7 +89,7 @@ describe("diffViewMode storage", () => {
   });
 
   it("ignores invalid stored values", async () => {
-    await chrome.storage.local.set({ "guidedReview.diffViewMode": "sideways" });
+    await chrome.storage.local.set({ "prReviewHelper.diffViewMode": "sideways" });
     await expect(getStoredDiffViewMode()).resolves.toBe(DEFAULT_DIFF_VIEW_MODE);
   });
 });

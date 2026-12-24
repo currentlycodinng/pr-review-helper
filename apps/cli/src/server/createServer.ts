@@ -9,7 +9,7 @@ import {
   getProviderClient,
   type AnnotateReviewStreamEvent,
   type ProviderSettings,
-} from "@guided-review/core";
+} from "@pr-review-helper/core";
 import {
   applyDetectedAgent,
   applyProviderSettings,
@@ -519,7 +519,7 @@ export function createReviewServer(options: CreateReviewServerOptions) {
       if (!err) return;
       const missing = !existsSync(path.join(staticDir, "index.html"));
       const message = missing
-        ? "UI assets missing from this install. Reinstall @guided-review/cli."
+        ? "UI assets missing from this install. Reinstall @pr-review-helper/cli."
         : "Failed to serve UI.";
       uiLog.warn(
         missing ? message : `${message} ${err instanceof Error ? err.message : String(err)}`,

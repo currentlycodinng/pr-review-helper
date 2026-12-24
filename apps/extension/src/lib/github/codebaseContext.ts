@@ -5,7 +5,7 @@ import {
   type CodebaseContext,
   type CodebaseFile,
   type ParsedDiff,
-} from "@guided-review/core";
+} from "@pr-review-helper/core";
 import { buildRawFileUrl, isSafeGitHubPath, isSafeGitHubRef, pullHeadRef } from "./prUrls";
 
 const CONCURRENCY = 6;

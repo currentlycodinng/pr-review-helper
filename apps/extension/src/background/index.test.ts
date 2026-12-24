@@ -4,10 +4,10 @@ import { setGitHubAuth } from "@extension/lib/github/authStorage";
 import { setProviderSettings } from "@extension/lib/settings";
 import { MOCK_EXTENSION_ID } from "@extension/test/chromeMock";
 import type { MockPort } from "@extension/test/chromeMock";
-import type { AnnotateReviewStreamEvent as CoreAnnotateEvent } from "@guided-review/core";
+import type { AnnotateReviewStreamEvent as CoreAnnotateEvent } from "@pr-review-helper/core";
 
 /**
- * Scripted `annotateReview` — clustering lives in `@guided-review/core`.
+ * Scripted `annotateReview` — clustering lives in `@pr-review-helper/core`.
  * These tests only prove the chrome-port wrapper.
  */
 const annotate = vi.hoisted(() => ({
@@ -19,8 +19,8 @@ vi.mock("@extension/lib/github/codebaseContext", () => ({
   fetchCodebaseContext: async () => ({ rules: [], files: [] }),
 }));
 
-vi.mock("@guided-review/core", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@guided-review/core")>();
+vi.mock("@pr-review-helper/core", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@pr-review-helper/core")>();
   return {
     ...actual,
     async *annotateReview(input: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DiffHunk } from "@guided-review/ui/review/types";
+import type { DiffHunk } from "@pr-review-helper/ui/review/types";
 import { hasLineGapBetween, hunkEndLine, withHunkGaps } from "./hunkGaps";
 
 function hunk(overrides: Partial<DiffHunk> & Pick<DiffHunk, "id">): DiffHunk {

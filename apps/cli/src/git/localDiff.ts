@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { parseDiff, type ParsedDiff, type ReviewContext } from "@guided-review/core";
+import { parseDiff, type ParsedDiff, type ReviewContext } from "@pr-review-helper/core";
 import { GitError, runGit } from "./run";
 
 export interface LocalDiffOptions {

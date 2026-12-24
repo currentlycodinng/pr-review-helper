@@ -4,30 +4,30 @@ import { parsePRUrl, type PRIdentity } from "@extension/lib/github/diffFetch";
 import { isIgnoredPrPath } from "@extension/lib/github/prUrls";
 import { fetchConversationDescription, scrapePRContext } from "@extension/lib/github/prContext";
 import { requestPRDiff } from "@extension/lib/messaging";
-import { getProvider } from "@guided-review/core";
+import { getProvider } from "@pr-review-helper/core";
 import { getProviderSettings, onProviderSettingsChanged } from "@extension/lib/settings";
 import { MessageType, type ContentRequest, type ParsedDiff } from "@extension/lib/types";
-import type { ReviewContext } from "@guided-review/core";
+import type { ReviewContext } from "@pr-review-helper/core";
 import { ensureFallbackHost, FALLBACK_HOST_ID, findButtonAnchor } from "./buttonAnchor";
 import { createGitHubReviewHost } from "./githubHost";
 import { lazy, Suspense } from "react";
-import { Button } from "@guided-review/ui";
-import { ReviewHostProvider, setActiveReviewHost } from "@guided-review/ui/review/host";
+import { Button } from "@pr-review-helper/ui";
+import { ReviewHostProvider, setActiveReviewHost } from "@pr-review-helper/ui/review/host";
 import { isPrFilesChangedPath } from "@extension/lib/github/prUrls";
 
-import { useReviewStore, restoreSession, buildSessionKey } from "@guided-review/ui/review/store";
+import { useReviewStore, restoreSession, buildSessionKey } from "@pr-review-helper/ui/review/store";
 
 const reviewHost = createGitHubReviewHost({ onGeneratePlan: retryAnnotation });
 setActiveReviewHost(reviewHost);
 
-const BUTTON_ID = "guided-review-start-btn";
-const BUTTON_STYLE_ID = "guided-review-start-btn-styles";
-const HOST_ID = "guided-review-overlay-host";
+const BUTTON_ID = "pr-review-helper-start-btn";
+const BUTTON_STYLE_ID = "pr-review-helper-start-btn-styles";
+const HOST_ID = "pr-review-helper-overlay-host";
 const Overlay = lazy(async () => {
   try {
     const [module, { default: css }] = await Promise.all([
-      import("@guided-review/ui/review/Overlay"),
-      import("@guided-review/ui/review/styles/overlay.css?inline"),
+      import("@pr-review-helper/ui/review/Overlay"),
+      import("@pr-review-helper/ui/review/styles/overlay.css?inline"),
     ]);
     const style = document.getElementById(HOST_ID)?.shadowRoot?.querySelector("style");
     if (style) style.textContent = css;
@@ -36,7 +36,7 @@ const Overlay = lazy(async () => {
     return {
       default: () => (
         <div role="alert" style={{ position: "fixed", inset: 0, zIndex: 2147483647 }}>
-          Guided Review could not load. Refresh the PR tab and try again.
+          PR Review Helper could not load. Refresh the PR tab and try again.
           <Button onClick={() => window.location.reload()}>Refresh PR</Button>
         </div>
       ),
@@ -89,9 +89,9 @@ function init(): void {
   void hydrateAutoOpenPreference();
 
   // The toolbar icon opens the action popup (`src/popup/`); when the active tab
-  // is a PR page it sends START_GUIDED_REVIEW here instead of rendering.
+  // is a PR page it sends START_PR_REVIEW_HELPER here instead of rendering.
   chrome.runtime.onMessage.addListener((message: ContentRequest) => {
-    if (message?.type === MessageType.START_GUIDED_REVIEW) {
+    if (message?.type === MessageType.START_PR_REVIEW_HELPER) {
       void onStartReview();
     }
   });
@@ -229,9 +229,9 @@ function tryInjectButton(): void {
   );
 
   const label = document.createElement("span");
-  label.textContent = "Start Guided Review";
+  label.textContent = "Start PR Review Helper";
 
-  button.dataset.testid = "guided-review-start";
+  button.dataset.testid = "pr-review-helper-start";
 
   button.append(mark, label);
   button.addEventListener("click", onStartReview);
@@ -379,7 +379,7 @@ function ensureOverlayMounted(): void {
   // another PR never leaves a stale prUrl prop from the first mount.
   createRoot(appRoot).render(
     <ReviewHostProvider host={reviewHost}>
-      <Suspense fallback={<div role="status">Opening Guided Review…</div>}>
+      <Suspense fallback={<div role="status">Opening PR Review Helper…</div>}>
         <Overlay onRequestClose={cancelActiveStream} onRetry={retryAnnotation} />
       </Suspense>
     </ReviewHostProvider>,

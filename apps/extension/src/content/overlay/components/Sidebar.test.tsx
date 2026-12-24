@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import { createMemoryReviewHost, setActiveReviewHost } from "@guided-review/ui/review/host";
-import { useReviewStore } from "@guided-review/ui/review/store";
-import { Sidebar } from "@guided-review/ui/review/components/Sidebar";
+import { createMemoryReviewHost, setActiveReviewHost } from "@pr-review-helper/ui/review/host";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
+import { Sidebar } from "@pr-review-helper/ui/review/components/Sidebar";
 
 beforeEach(() => {
   useReviewStore.setState(useReviewStore.getInitialState());

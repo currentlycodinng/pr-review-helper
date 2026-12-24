@@ -2,9 +2,12 @@ import { useRef } from "react";
 import { expect, it, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { ParsedDiff } from "@guided-review/ui/review/types";
-import { Button } from "@guided-review/ui";
-import { CommandPaletteProvider, useCommandPalette } from "@guided-review/ui/review/commandPalette";
+import type { ParsedDiff } from "@pr-review-helper/ui/review/types";
+import { Button } from "@pr-review-helper/ui";
+import {
+  CommandPaletteProvider,
+  useCommandPalette,
+} from "@pr-review-helper/ui/review/commandPalette";
 import { CommandPalette } from "./CommandPalette";
 import { DiffSearch } from "./DiffSearch";
 

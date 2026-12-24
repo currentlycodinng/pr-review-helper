@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DraftComment, SelectableLine } from "@guided-review/ui/review/commentTypes";
+import type { DraftComment, SelectableLine } from "@pr-review-helper/ui/review/commentTypes";
 import { deriveSelection } from "./deriveSelection";
 
 describe("deriveSelection", () => {

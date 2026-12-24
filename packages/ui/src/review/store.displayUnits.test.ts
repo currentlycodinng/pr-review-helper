@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDisplayUnits, displayUnitCount } from "./store";
-import type { ReviewPlan } from "@guided-review/ui/review/types";
+import type { ReviewPlan } from "@pr-review-helper/ui/review/types";
 
 const plan: ReviewPlan = {
   units: [

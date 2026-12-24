@@ -1,6 +1,6 @@
-import { cn, Kbd } from "@guided-review/ui";
-import type { DiffViewMode } from "@guided-review/ui/review/diffView";
-import { ShortcutKeys } from "@guided-review/ui/review/components/ShortcutKeys";
+import { cn, Kbd } from "@pr-review-helper/ui";
+import type { DiffViewMode } from "@pr-review-helper/ui/review/diffView";
+import { ShortcutKeys } from "@pr-review-helper/ui/review/components/ShortcutKeys";
 
 export function DiffViewToggle({
   mode,

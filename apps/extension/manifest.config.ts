@@ -3,7 +3,7 @@ import pkg from "./package.json";
 
 export default defineManifest({
   manifest_version: 3,
-  name: "Guided Review",
+  name: "PR Review Helper",
   // Chrome caps description at 132 characters (browser load + Web Store).
   // Keep in sync with the short description in store-listing.md.
   description:

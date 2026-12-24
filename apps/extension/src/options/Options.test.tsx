@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Options } from "./Options";
-import { defaultModelFor } from "@guided-review/core";
+import { defaultModelFor } from "@pr-review-helper/core";
 
 async function chooseOption(
   user: ReturnType<typeof userEvent.setup>,
@@ -17,7 +17,7 @@ async function chooseOption(
 describe("Options", () => {
   it("hydrates the form from stored settings", async () => {
     await chrome.storage.local.set({
-      "guidedReview.providerSettings": {
+      "prReviewHelper.providerSettings": {
         provider: "openai",
         model: "gpt-4.1",
         apiKey: "sk-existing",
@@ -60,8 +60,8 @@ describe("Options", () => {
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     expect(await screen.findByText("Saved")).toBeInTheDocument();
-    const stored = await chrome.storage.local.get("guidedReview.providerSettings");
-    expect(stored["guidedReview.providerSettings"]).toEqual({
+    const stored = await chrome.storage.local.get("prReviewHelper.providerSettings");
+    expect(stored["prReviewHelper.providerSettings"]).toEqual({
       provider: "anthropic",
       model: defaultModelFor("anthropic"),
       apiKey: "sk-new-key",
@@ -189,7 +189,7 @@ describe("Options", () => {
 
   it("hydrates and persists the Files changed auto-open preference", async () => {
     const user = userEvent.setup();
-    await chrome.storage.local.set({ "guidedReview.autoOpenOnFilesTab": true });
+    await chrome.storage.local.set({ "prReviewHelper.autoOpenOnFilesTab": true });
 
     render(<Options />);
 
@@ -202,8 +202,8 @@ describe("Options", () => {
     expect(toggle).toHaveAttribute("aria-checked", "false");
 
     await waitFor(async () => {
-      const stored = await chrome.storage.local.get("guidedReview.autoOpenOnFilesTab");
-      expect(stored["guidedReview.autoOpenOnFilesTab"]).toBe(false);
+      const stored = await chrome.storage.local.get("prReviewHelper.autoOpenOnFilesTab");
+      expect(stored["prReviewHelper.autoOpenOnFilesTab"]).toBe(false);
     });
   });
 });

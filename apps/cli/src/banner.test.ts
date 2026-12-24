@@ -19,7 +19,7 @@ describe("formatBanner", () => {
   it("renders the mark, URL, diff, model, and last pull", () => {
     const text = formatBanner(status);
     expect(text).toContain(PRODUCT_MARK);
-    expect(text).toContain("Guided Review");
+    expect(text).toContain("PR Review Helper");
     expect(text).toContain("http://127.0.0.1:7182/");
     expect(text).toContain("173 files");
     expect(text).toContain("feat vs main");

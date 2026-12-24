@@ -14,7 +14,7 @@ export type CapturedLog = {
 };
 
 function resolveLevel(): string {
-  const raw = process.env.GUIDED_REVIEW_LOG_LEVEL?.toLowerCase();
+  const raw = process.env.PR_REVIEW_HELPER_LOG_LEVEL?.toLowerCase();
   if (raw && ALLOWED_LEVELS.has(raw)) return raw;
   return "info";
 }

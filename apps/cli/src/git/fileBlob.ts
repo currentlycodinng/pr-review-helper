@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { imageMimeType, isImagePath } from "@guided-review/core";
-import type { DiffFile } from "@guided-review/core";
+import { imageMimeType, isImagePath } from "@pr-review-helper/core";
+import type { DiffFile } from "@pr-review-helper/core";
 import { GitError, runGitBuffer } from "./run";
 import type { DiffScopeId, LocalReviewSnapshot } from "./localDiff";
 

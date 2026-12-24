@@ -1,17 +1,17 @@
 import type { Ref } from "react";
-import type { ParsedDiff } from "@guided-review/ui/review/types";
-import type { ReviewContext } from "@guided-review/core";
-import { summarizeDiff } from "@guided-review/core";
-import { Button, Kbd, Select, type SelectHandle, type SelectOption } from "@guided-review/ui";
-import { useReviewHost } from "@guided-review/ui/review/host";
-import { useCommandAction, useCommandPalette } from "@guided-review/ui/review/commandPalette";
+import type { ParsedDiff } from "@pr-review-helper/ui/review/types";
+import type { ReviewContext } from "@pr-review-helper/core";
+import { summarizeDiff } from "@pr-review-helper/core";
+import { Button, Kbd, Select, type SelectHandle, type SelectOption } from "@pr-review-helper/ui";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
+import { useCommandAction, useCommandPalette } from "@pr-review-helper/ui/review/commandPalette";
 import {
   isCommitScopeId,
   limitCommitScopes,
   RECENT_COMMITS_GROUP,
   type LocalDiffControls,
   type LocalDiffScopeOption,
-} from "@guided-review/ui/review/localReview";
+} from "@pr-review-helper/ui/review/localReview";
 import { DiffStatCounts } from "./DiffStatCounts";
 import { ScopeIcon } from "./ScopeIcons";
 import { ModEnterChord, ShortcutKeys } from "./ShortcutKeys";

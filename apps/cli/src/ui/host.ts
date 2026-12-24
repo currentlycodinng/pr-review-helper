@@ -1,7 +1,7 @@
 import { validSession } from "../review/sessionSchema";
-import type { AnnotateReviewStreamEvent, ParsedDiff, ReviewContext } from "@guided-review/core";
-import type { ReviewHost, StreamPlanHandlers } from "@guided-review/ui/review/host";
-import { DEFAULT_DIFF_VIEW_MODE, type DiffViewMode } from "@guided-review/ui/review/diffView";
+import type { AnnotateReviewStreamEvent, ParsedDiff, ReviewContext } from "@pr-review-helper/core";
+import type { ReviewHost, StreamPlanHandlers } from "@pr-review-helper/ui/review/host";
+import { DEFAULT_DIFF_VIEW_MODE, type DiffViewMode } from "@pr-review-helper/ui/review/diffView";
 
 export function createLocalReviewHost(options: {
   onConnectProvider: () => void;
@@ -16,7 +16,7 @@ export function createLocalReviewHost(options: {
   const pending = new Map<string, string>();
   const queues = new Map<string, Promise<void>>();
   const url = (key: string) => `/api/review-state?${new URLSearchParams({ key })}`;
-  const browserKey = (key: string) => `guidedReview.session.${key}`;
+  const browserKey = (key: string) => `prReviewHelper.session.${key}`;
   async function write(key: string): Promise<void> {
     while (pending.has(key)) {
       const body = pending.get(key)!;
@@ -176,10 +176,10 @@ export function createLocalReviewHost(options: {
     },
     connectProvider: onConnectProvider,
     persistDiffViewMode: async (mode: DiffViewMode) => {
-      localStorage.setItem("guidedReview.diffViewMode", mode);
+      localStorage.setItem("prReviewHelper.diffViewMode", mode);
     },
     readDiffViewMode: async () => {
-      const raw = localStorage.getItem("guidedReview.diffViewMode");
+      const raw = localStorage.getItem("prReviewHelper.diffViewMode");
       return raw === "unified" || raw === "split" ? raw : DEFAULT_DIFF_VIEW_MODE;
     },
     filePreviewUrl: async ({ path, side }) => {

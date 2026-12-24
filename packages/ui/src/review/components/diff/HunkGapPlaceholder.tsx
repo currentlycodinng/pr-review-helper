@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { cn } from "@guided-review/ui";
-import { useReviewHost } from "@guided-review/ui/review/host";
-import { useReviewStore } from "@guided-review/ui/review/store";
+import { cn } from "@pr-review-helper/ui";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
 
 interface HunkGapPlaceholderProps {
   filePath: string;

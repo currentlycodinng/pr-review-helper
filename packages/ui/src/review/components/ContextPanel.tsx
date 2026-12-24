@@ -1,15 +1,18 @@
-import type { ReviewErrorInfo, ReviewUnit } from "@guided-review/ui/review/types";
+import type { ReviewErrorInfo, ReviewUnit } from "@pr-review-helper/ui/review/types";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
-import { Button, Spinner } from "@guided-review/ui";
+import { Button, Spinner } from "@pr-review-helper/ui";
 import {
   BUILD_PLAN_PRIMARY,
   missingMetadataHint,
   PR_DESCRIPTION_HINT,
-} from "@guided-review/ui/review/overlayCopy";
-import { useReviewStore } from "@guided-review/ui/review/store";
-import { useReviewHost } from "@guided-review/ui/review/host";
-import type { DiffSummary } from "@guided-review/core";
-import type { LocalCommitCard, LocalDiffScopeOption } from "@guided-review/ui/review/localReview";
+} from "@pr-review-helper/ui/review/overlayCopy";
+import { useReviewStore } from "@pr-review-helper/ui/review/store";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
+import type { DiffSummary } from "@pr-review-helper/core";
+import type {
+  LocalCommitCard,
+  LocalDiffScopeOption,
+} from "@pr-review-helper/ui/review/localReview";
 import { LocalCommitList } from "./LocalCommitList";
 import { SkeletonBar } from "./SkeletonBar";
 import { AttentionBadge, UnitFocus } from "./ReviewSignals";

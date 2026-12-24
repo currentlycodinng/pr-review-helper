@@ -1,8 +1,8 @@
 import type { ProviderSettings } from "./types";
-import { defaultModelFor, normalizeProviderSettings } from "@guided-review/core";
+import { defaultModelFor, normalizeProviderSettings } from "@pr-review-helper/core";
 import { readLocal, watchLocal, writeLocal } from "./storage";
 
-const STORAGE_KEY = "guidedReview.providerSettings";
+const STORAGE_KEY = "prReviewHelper.providerSettings";
 
 const FALLBACK_SETTINGS: ProviderSettings = {
   provider: "anthropic",

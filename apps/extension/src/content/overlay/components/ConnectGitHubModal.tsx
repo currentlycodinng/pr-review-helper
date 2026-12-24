@@ -4,12 +4,12 @@ import {
   GITHUB_CLIENT_ID_ENV_VAR,
   isGitHubOAuthConfigured,
 } from "@extension/lib/github/oauthConfig";
-import { useCopyToClipboard } from "@guided-review/ui/review/useCopyToClipboard";
+import { useCopyToClipboard } from "@pr-review-helper/ui/review/useCopyToClipboard";
 import {
   openVerificationUri,
   useGitHubDeviceAuth,
 } from "@extension/lib/github/useGitHubDeviceAuth";
-import { Button, CloseButton, Kbd, ModalShell, Spinner } from "@guided-review/ui";
+import { Button, CloseButton, Kbd, ModalShell, Spinner } from "@pr-review-helper/ui";
 
 export interface ConnectGitHubModalProps {
   open: boolean;

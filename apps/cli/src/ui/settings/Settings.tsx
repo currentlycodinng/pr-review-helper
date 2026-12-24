@@ -5,7 +5,7 @@ import {
   getProvider,
   modelsForProvider,
   type ProviderId,
-} from "@guided-review/core";
+} from "@pr-review-helper/core";
 import {
   Button,
   Callout,
@@ -19,7 +19,7 @@ import {
   Spinner,
   Toggle,
   type SelectOption,
-} from "@guided-review/ui";
+} from "@pr-review-helper/ui";
 
 export interface PublicSettings {
   provider: ProviderId;
@@ -165,7 +165,7 @@ function ApiKeyField({
         <code className="rounded bg-background/80 px-1 py-0.5 font-mono text-sm text-foreground">
           {configPath}
         </code>{" "}
-        — never sent to Guided Review. A saved key always wins over a subscription.
+        — never sent to PR Review Helper. A saved key always wins over a subscription.
       </p>
     </div>
   );
@@ -241,7 +241,7 @@ export function Settings({ onSaved, onDirtyChange }: SettingsProps) {
   const [last4, setLast4] = useState<string | null>(null);
   const [useSubscription, setUseSubscription] = useState(false);
   const [baseUrl, setBaseUrl] = useState("");
-  const [configPath, setConfigPath] = useState("~/.config/guided-review/config.json");
+  const [configPath, setConfigPath] = useState("~/.config/pr-review-helper/config.json");
   const [agents, setAgents] = useState<PublicAgent[] | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [saveStatus, setSaveStatus] = useState<ActionStatus>({ kind: "idle" });
@@ -532,7 +532,7 @@ export function Settings({ onSaved, onDirtyChange }: SettingsProps) {
                 </p>
                 <p id="use-subscription-hint" className="mt-1 m-0 text-sm text-muted">
                   Read the current login from {agentName} on this machine. The token stays in that
-                  agent&apos;s store — Guided Review does not copy it into the config file.
+                  agent&apos;s store — PR Review Helper does not copy it into the config file.
                 </p>
               </div>
               <Toggle
@@ -651,8 +651,8 @@ export function Settings({ onSaved, onDirtyChange }: SettingsProps) {
       </div>
 
       <p className="mt-6 m-0 text-sm leading-relaxed text-muted">
-        Guided Review has no product backend. Local diffs are sent only to the provider you choose,
-        and notes stay in the running session until you copy them.
+        PR Review Helper has no product backend. Local diffs are sent only to the provider you
+        choose, and notes stay in the running session until you copy them.
       </p>
     </main>
   );

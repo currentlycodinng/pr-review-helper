@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { defaultModelFor } from "@guided-review/core";
-import { resetConfirmationQueueForTests } from "@guided-review/ui";
+import { defaultModelFor } from "@pr-review-helper/core";
+import { resetConfirmationQueueForTests } from "@pr-review-helper/ui";
 import { Settings } from "./Settings";
 import { SettingsApp } from "./SettingsApp";
 import type { PublicAgent, PublicSettings } from "./Settings";
@@ -13,7 +13,7 @@ const settings: PublicSettings = {
   hasKey: true,
   last4: "key1",
   codingAgent: null,
-  configPath: "/tmp/guided-review/config.json",
+  configPath: "/tmp/pr-review-helper/config.json",
   baseUrl: null,
 };
 
@@ -114,7 +114,7 @@ describe("Settings", () => {
       "aria-checked",
       "false",
     );
-    expect(screen.getByText("/tmp/guided-review/config.json")).toBeInTheDocument();
+    expect(screen.getByText("/tmp/pr-review-helper/config.json")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "How It Works" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "If It Fails" })).toBeInTheDocument();
     expect(
@@ -319,12 +319,12 @@ describe("SettingsApp", () => {
     expect(screen.getByRole("heading", { name: "Chrome extension" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Chrome extension" })).toHaveAttribute(
       "href",
-      "https://chromewebstore.google.com/detail/pdnnimoajmnjpccboemeomoeomancodd",
+      "https://github.com/currentlycodinng/pr-review-helper#chrome-extension",
     );
     expect(screen.queryByRole("combobox", { name: /provider/i })).not.toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "About" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
-    expect(document.title).toBe("Guided Review — About");
+    expect(document.title).toBe("PR Review Helper — About");
   });
 
   it("closes from the header button and Escape when nothing has changed", async () => {

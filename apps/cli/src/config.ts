@@ -6,7 +6,7 @@ import {
   normalizeProviderSettings,
   type ProviderId,
   type ProviderSettings,
-} from "@guided-review/core";
+} from "@pr-review-helper/core";
 import {
   CODING_AGENTS,
   createDefaultAgentIo,
@@ -65,10 +65,10 @@ export interface ResolvedCliSettings {
 }
 
 export function configDir(): string {
-  if (process.env.GUIDED_REVIEW_CONFIG_DIR) return process.env.GUIDED_REVIEW_CONFIG_DIR;
+  if (process.env.PR_REVIEW_HELPER_CONFIG_DIR) return process.env.PR_REVIEW_HELPER_CONFIG_DIR;
   const xdg = process.env.XDG_CONFIG_HOME;
-  if (xdg) return path.join(xdg, "guided-review");
-  return path.join(homedir(), ".config", "guided-review");
+  if (xdg) return path.join(xdg, "pr-review-helper");
+  return path.join(homedir(), ".config", "pr-review-helper");
 }
 
 export function configPath(): string {
@@ -185,9 +185,9 @@ export async function resolveSettings(flags: {
   log?: (message: string) => void;
 }): Promise<ResolvedCliSettings> {
   const file = await readConfigFile();
-  const envProvider = process.env.GUIDED_REVIEW_PROVIDER;
+  const envProvider = process.env.PR_REVIEW_HELPER_PROVIDER;
   const provider = flags.provider ?? envProvider ?? file.provider ?? "anthropic";
-  const model = flags.model ?? process.env.GUIDED_REVIEW_MODEL ?? file.model;
+  const model = flags.model ?? process.env.PR_REVIEW_HELPER_MODEL ?? file.model;
   const normalized = normalizeProviderSettings({
     provider,
     model,
@@ -231,7 +231,10 @@ export async function resolveSettings(flags: {
     return { settings, codingAgent: null };
   }
 
-  const fromAgent = settingsFromAuth(chosen.auth, flags.model ?? process.env.GUIDED_REVIEW_MODEL);
+  const fromAgent = settingsFromAuth(
+    chosen.auth,
+    flags.model ?? process.env.PR_REVIEW_HELPER_MODEL,
+  );
   if (persist) {
     await patchConfigFile({
       provider: fromAgent.provider,

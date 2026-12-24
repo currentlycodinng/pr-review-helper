@@ -49,8 +49,8 @@ export const test = base.extend<{ reviewServer: ReviewServer }>({
     });
     if (!repoDir || !configDir) throw new Error("Failed to create temp dirs.");
 
-    const prevConfigDir = process.env.GUIDED_REVIEW_CONFIG_DIR;
-    process.env.GUIDED_REVIEW_CONFIG_DIR = configDir;
+    const prevConfigDir = process.env.PR_REVIEW_HELPER_CONFIG_DIR;
+    process.env.PR_REVIEW_HELPER_CONFIG_DIR = configDir;
 
     await createReviewRepo(repoDir);
     const snapshot = await buildLocalReview({ cwd: repoDir });
@@ -71,8 +71,8 @@ export const test = base.extend<{ reviewServer: ReviewServer }>({
       server.closeAllConnections();
       server.close((err) => (err ? reject(err) : resolve()));
     });
-    if (prevConfigDir === undefined) delete process.env.GUIDED_REVIEW_CONFIG_DIR;
-    else process.env.GUIDED_REVIEW_CONFIG_DIR = prevConfigDir;
+    if (prevConfigDir === undefined) delete process.env.PR_REVIEW_HELPER_CONFIG_DIR;
+    else process.env.PR_REVIEW_HELPER_CONFIG_DIR = prevConfigDir;
     await rm(repoDir, { recursive: true, force: true });
     await rm(configDir, { recursive: true, force: true });
   },

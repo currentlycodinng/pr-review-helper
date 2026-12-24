@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { cn } from "@guided-review/ui";
+import { cn } from "@pr-review-helper/ui";
 
-import { middleTruncate } from "@guided-review/core";
+import { middleTruncate } from "@pr-review-helper/core";
 
 interface MiddleEllipsisTextProps {
   /** Full text to display; truncated in the middle when it overflows. */

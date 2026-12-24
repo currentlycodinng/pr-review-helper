@@ -20,7 +20,7 @@ describe("App", () => {
       "href",
       "https://guidedreview.dev/docs",
     );
-    expect(document.title).toBe("Guided Review — Settings");
+    expect(document.title).toBe("PR Review Helper — Settings");
   });
 
   it("shows the about page when the hash is #about", async () => {
@@ -35,7 +35,7 @@ describe("App", () => {
     );
     expect(screen.queryByRole("combobox", { name: /provider/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
-    expect(document.title).toBe("Guided Review — About");
+    expect(document.title).toBe("PR Review Helper — About");
   });
 
   it("navigates between settings and about via hash links", async () => {

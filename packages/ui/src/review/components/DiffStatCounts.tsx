@@ -1,4 +1,4 @@
-import { cn } from "@guided-review/ui";
+import { cn } from "@pr-review-helper/ui";
 
 /** Green/red +/− counts, matching the Changes sidebar. */
 export function DiffStatCounts({

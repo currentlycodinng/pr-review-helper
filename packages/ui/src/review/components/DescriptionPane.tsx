@@ -1,10 +1,10 @@
-import type { FileChangeStatus, ParsedDiff } from "@guided-review/ui/review/types";
-import type { ReviewContext } from "@guided-review/core";
-import { summarizeDiff, type DiffSummary, type FileDiffSummary } from "@guided-review/core";
-import { cn } from "@guided-review/ui";
-import { missingMetadataHint } from "@guided-review/ui/review/overlayCopy";
-import { summaryUnitTitle, useReviewStore } from "@guided-review/ui/review/store";
-import { useReviewHost } from "@guided-review/ui/review/host";
+import type { FileChangeStatus, ParsedDiff } from "@pr-review-helper/ui/review/types";
+import type { ReviewContext } from "@pr-review-helper/core";
+import { summarizeDiff, type DiffSummary, type FileDiffSummary } from "@pr-review-helper/core";
+import { cn } from "@pr-review-helper/ui";
+import { missingMetadataHint } from "@pr-review-helper/ui/review/overlayCopy";
+import { summaryUnitTitle, useReviewStore } from "@pr-review-helper/ui/review/store";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
 import { MiddleEllipsisText } from "./MiddleEllipsisText";
 import { SkeletonBar } from "./SkeletonBar";
 import { ReviewBriefCard } from "./ReviewSignals";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DiffFile, DiffHunk } from "@guided-review/ui/review/types";
+import type { DiffFile, DiffHunk } from "@pr-review-helper/ui/review/types";
 import {
   imageSidesForStatus,
   looksLikeSvg,

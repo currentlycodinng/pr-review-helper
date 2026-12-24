@@ -8,15 +8,15 @@ import {
   getConfirmationDialogElement,
   isConfirmationOpen,
   Kbd,
-} from "@guided-review/ui";
-import { trapTabKey } from "@guided-review/ui/review/focusTrap";
+} from "@pr-review-helper/ui";
+import { trapTabKey } from "@pr-review-helper/ui/review/focusTrap";
 import {
   CommandPaletteProvider,
   useCommandAction,
   useCommandPalette,
-} from "@guided-review/ui/review/commandPalette";
-import { CommandPalette } from "@guided-review/ui/review/components/CommandPalette";
-import { ShortcutKeys } from "@guided-review/ui/review/components/ShortcutKeys";
+} from "@pr-review-helper/ui/review/commandPalette";
+import { CommandPalette } from "@pr-review-helper/ui/review/components/CommandPalette";
+import { ShortcutKeys } from "@pr-review-helper/ui/review/components/ShortcutKeys";
 import { About } from "./About";
 import { Settings, type PublicSettings } from "./Settings";
 
@@ -25,8 +25,8 @@ export type SettingsRoute = "settings" | "about";
 const DOCS_URL = "https://guidedreview.dev/docs";
 
 const ROUTES = [
-  { id: "settings", label: "Settings", title: "Guided Review — Settings", href: "#settings" },
-  { id: "about", label: "About", title: "Guided Review — About", href: "#about" },
+  { id: "settings", label: "Settings", title: "PR Review Helper — Settings", href: "#settings" },
+  { id: "about", label: "About", title: "PR Review Helper — About", href: "#about" },
 ] as const;
 
 const NAV_LINK_CLASS = "text-foreground hover:text-primary";
@@ -69,7 +69,7 @@ function SettingsShell({
   useCommandAction({
     id: "about",
     label: "View about",
-    keywords: "Guided Review version",
+    keywords: "PR Review Helper version",
     onSelect: () => {
       window.location.hash = "about";
     },
@@ -169,7 +169,7 @@ function SettingsShell({
           >
             <img
               src="/logo.svg"
-              alt="Guided Review"
+              alt="PR Review Helper"
               width={350}
               height={49}
               className="block h-6 w-auto sm:h-7"
@@ -271,7 +271,7 @@ export function SettingsApp({
 
   useEffect(() => {
     const previous = document.title;
-    document.title = ROUTES.find((r) => r.id === route)?.title ?? "Guided Review";
+    document.title = ROUTES.find((r) => r.id === route)?.title ?? "PR Review Helper";
     return () => {
       document.title = previous;
     };

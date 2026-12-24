@@ -3,7 +3,7 @@
  * module allowed to touch chrome messaging, storage, and GitHub URLs.
  */
 
-import type { ReviewContext } from "@guided-review/core";
+import type { ReviewContext } from "@pr-review-helper/core";
 import type { PRContext } from "@extension/lib/types";
 import {
   getGitHubAuthStatus,
@@ -20,11 +20,11 @@ import {
   navigateToPrConversation,
   pullHeadRef,
 } from "@extension/lib/github/prUrls";
-import type { ReviewHost } from "@guided-review/ui/review/host";
+import type { ReviewHost } from "@pr-review-helper/ui/review/host";
 import { ConnectGitHubModal } from "./overlay/components/ConnectGitHubModal";
 
 function sessionStorageKey(sessionKey: string): string {
-  return `guidedReview.session.${sessionKey}`;
+  return `prReviewHelper.session.${sessionKey}`;
 }
 
 function githubIdentity(context: ReviewContext): {

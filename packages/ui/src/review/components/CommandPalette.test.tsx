@@ -2,13 +2,13 @@ import { useRef } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Button } from "@guided-review/ui";
+import { Button } from "@pr-review-helper/ui";
 import {
   CommandPaletteProvider,
   useCommandAction,
   useCommandPalette,
   type CommandAction,
-} from "@guided-review/ui/review/commandPalette";
+} from "@pr-review-helper/ui/review/commandPalette";
 import { CommandPalette } from "./CommandPalette";
 
 function RegisteredAction({ action }: { action: CommandAction | null }) {

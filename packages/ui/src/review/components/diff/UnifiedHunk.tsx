@@ -1,5 +1,5 @@
 import { WindowedRows } from "./WindowedRows";
-import { cn } from "@guided-review/ui";
+import { cn } from "@pr-review-helper/ui";
 import {
   CodeContent,
   DIFF_LINE_WRAP,
@@ -8,7 +8,7 @@ import {
   selectionClasses,
   type HunkViewProps,
 } from "./hunkShared";
-import { lineIdFor, sideForLine } from "@guided-review/ui/review/commentTypes";
+import { lineIdFor, sideForLine } from "@pr-review-helper/ui/review/commentTypes";
 import { useDeferredHighlight } from "./useDeferredHighlight";
 
 export function UnifiedHunk({

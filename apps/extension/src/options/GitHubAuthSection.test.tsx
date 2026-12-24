@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { resetConfirmationQueueForTests } from "@guided-review/ui";
+import { resetConfirmationQueueForTests } from "@pr-review-helper/ui";
 import { GitHubAuthSection } from "./GitHubAuthSection";
 import * as messaging from "@extension/lib/messaging";
 import * as oauthConfig from "@extension/lib/github/oauthConfig";

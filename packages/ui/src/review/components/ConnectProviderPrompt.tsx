@@ -1,5 +1,5 @@
-import { Button, buttonClassName } from "@guided-review/ui";
-import { useReviewHost } from "@guided-review/ui/review/host";
+import { Button, buttonClassName } from "@pr-review-helper/ui";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
 
 /** Docs: configure Anthropic / OpenAI / Grok and paste an API key. */
 const CONFIGURE_PROVIDER_DOCS_URL = "https://guidedreview.dev/docs/configure-provider";
@@ -124,8 +124,8 @@ export function ConnectProviderPrompt() {
 
       <p className="m-0 text-base leading-relaxed text-muted">
         {host.kind === "local"
-          ? "You're walking this change file by file. Connect Claude, OpenAI, or Grok and Guided Review will cluster related changes into review units — you still read the code."
-          : "You're walking this PR file by file. Connect Claude, OpenAI, or Grok and Guided Review will cluster related changes into review units — you still read the code."}
+          ? "You're walking this change file by file. Connect Claude, OpenAI, or Grok and PR Review Helper will cluster related changes into review units — you still read the code."
+          : "You're walking this PR file by file. Connect Claude, OpenAI, or Grok and PR Review Helper will cluster related changes into review units — you still read the code."}
       </p>
 
       <div className="flex flex-col items-center gap-2">

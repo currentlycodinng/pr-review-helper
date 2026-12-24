@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ParsedDiff, ReviewPlan } from "@guided-review/ui/review/types";
+import type { ParsedDiff, ReviewPlan } from "@pr-review-helper/ui/review/types";
 import {
   buildDiffSearchIndex,
   buildLinePreview,

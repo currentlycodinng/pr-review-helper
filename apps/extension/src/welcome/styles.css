@@ -5,7 +5,7 @@
 @import "@fontsource/victor-mono/latin-400.css";
 @import "@fontsource/victor-mono/latin-700.css";
 
-@import "@guided-review/ui/theme.css";
+@import "@pr-review-helper/ui/theme.css";
 
 @theme {
   --font-victor-mono: "Victor Mono";

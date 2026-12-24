@@ -129,7 +129,7 @@ export default tseslint.config(
             {
               group: [
                 "**/apps/extension/**",
-                "@guided-review/extension",
+                "@pr-review-helper/extension",
                 "@extension",
                 "@extension/**",
                 "**/apps/web/**",
@@ -161,7 +161,7 @@ export default tseslint.config(
             {
               group: [
                 "**/apps/extension/**",
-                "@guided-review/extension",
+                "@pr-review-helper/extension",
                 "@extension",
                 "@extension/**",
               ],
@@ -187,7 +187,7 @@ export default tseslint.config(
             {
               group: [
                 "**/apps/extension/**",
-                "@guided-review/extension",
+                "@pr-review-helper/extension",
                 "@extension",
                 "@extension/**",
               ],
@@ -213,7 +213,8 @@ export default tseslint.config(
           patterns: [
             {
               group: ["@extension", "@extension/**", "**/apps/extension/**"],
-              message: "Shared React UI belongs in @guided-review/ui, not the extension package.",
+              message:
+                "Shared React UI belongs in @pr-review-helper/ui, not the extension package.",
             },
           ],
         },

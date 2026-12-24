@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DiffLine } from "@guided-review/ui/review/types";
+import type { DiffLine } from "@pr-review-helper/ui/review/types";
 import { buildSplitRows } from "./buildSplitRows";
 
 describe("buildSplitRows", () => {

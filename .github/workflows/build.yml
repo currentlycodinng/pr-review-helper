@@ -18,11 +18,7 @@ concurrency:
 
 env:
   HUSKY: "0"
-  NEXT_TELEMETRY_DISABLED: "1"
   CI: "true"
-  # The repository variable can be empty (e.g. on fork PRs); fall back so the
-  # build check still runs. Deploys set the real value in deploy.yml.
-  NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://guidedreview.dev' }}
 
 jobs:
   build:
@@ -40,14 +36,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
-
-      - name: Cache Next.js build
-        uses: actions/cache@v4
-        with:
-          path: apps/web/.next/cache
-          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'apps/web/package.json', 'apps/web/next.config.ts', 'packages/ui/package.json') }}
-          restore-keys: |
-            next-${{ runner.os }}-
 
       - name: Build packages
         # The client ID is public and is only inlined into this CI verification
