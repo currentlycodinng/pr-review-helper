@@ -1,3 +1,4 @@
+import { askAboutUnit } from "@pr-review-helper/ui/review/ask";
 import type { ReviewErrorInfo, ReviewUnit } from "@pr-review-helper/ui/review/types";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
 import { Button, Spinner } from "@pr-review-helper/ui";
@@ -211,6 +212,17 @@ export function ContextPanel({
         </div>
       )}
       <UnitFocus focus={unit.focus} flags={unit.flags} />
+      {host.ask && (
+        <Button
+          variant="secondary"
+          size="sm"
+          className="mt-3"
+          data-testid="ask-about-unit"
+          onClick={() => askAboutUnit(unit)}
+        >
+          Ask About This Part
+        </Button>
+      )}
       {stats && (
         <div
           className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted"

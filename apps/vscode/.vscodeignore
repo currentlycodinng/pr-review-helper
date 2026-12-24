@@ -1,0 +1,6 @@
+**
+!dist/extension.cjs
+!dist/webview/**
+!media/**
+!package.json
+!LICENSE

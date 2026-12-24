@@ -3,6 +3,8 @@
  * Used by UnifiedHunk and SplitHunk.
  */
 
+import { askAboutSelection } from "@pr-review-helper/ui/review/ask";
+import { useReviewHost } from "@pr-review-helper/ui/review/host";
 import { cn, confirm } from "@pr-review-helper/ui";
 import { highlightToLines } from "@pr-review-helper/ui/review/highlight";
 import type { DiffHunk } from "@pr-review-helper/ui/review/types";
@@ -129,6 +131,7 @@ export function LineExtras({
   const closeComposer = useReviewStore((s) => s.closeComposer);
   const removeDraftComment = useReviewStore((s) => s.removeDraftComment);
   const updateDraftComment = useReviewStore((s) => s.updateDraftComment);
+  const host = useReviewHost();
   const drafts = draftsByEndLineId.get(lineId) ?? [];
   const showComposer = composerPlacementId === lineId && composerRange;
 
@@ -164,6 +167,7 @@ export function LineExtras({
           endLine={composerRange.endLine}
           onSave={(body) => saveDraftComment(body, unitId)}
           onCancel={closeComposer}
+          onAsk={host.ask ? (question) => askAboutSelection(question, unitId) : undefined}
         />
       )}
     </div>

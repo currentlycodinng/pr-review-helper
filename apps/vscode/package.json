@@ -1,0 +1,86 @@
+{
+  "name": "pr-review-helper-vscode",
+  "displayName": "PR Review Helper",
+  "description": "Walk through a GitHub pull request in VS Code: the goal, where to look and what looks off.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "currentlycodinng",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/currentlycodinng/pr-review-helper"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onUri"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "prReviewHelper.review",
+        "title": "Review Pull Request",
+        "category": "PR Review Helper",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "prReviewHelper.clearFlags",
+        "title": "Clear Flags From Editor",
+        "category": "PR Review Helper"
+      },
+      {
+        "command": "prReviewHelper.connect",
+        "title": "Connect to Claude",
+        "category": "PR Review Helper"
+      },
+      {
+        "command": "prReviewHelper.disconnect",
+        "title": "Disconnect From Claude",
+        "category": "PR Review Helper"
+      }
+    ],
+    "configuration": {
+      "title": "PR Review Helper",
+      "properties": {
+        "prReviewHelper.model": {
+          "type": "string",
+          "default": "claude-sonnet-5-5",
+          "description": "Claude model for reviews and questions."
+        },
+        "prReviewHelper.claudePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the claude CLI. Empty: look in PATH and the usual install folders."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build && node scripts/bundle-extension.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.webview.json --noEmit",
+    "package": "pnpm run build && npx -y @vscode/vsce package --no-dependencies --out dist-vsix/pr-review-helper.vsix"
+  },
+  "devDependencies": {
+    "@fontsource/victor-mono": "^5.3.0",
+    "@pr-review-helper/core": "workspace:*",
+    "@pr-review-helper/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.2.7",
+    "@types/vscode": "^1.150.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "esbuild": "^0.28.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.2.4"
+  }
+}
