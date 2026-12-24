@@ -14,6 +14,7 @@ import {
 import type {
   ParsedDiff,
   ReviewContext,
+  ReviewBrief,
   ReviewErrorInfo,
   ReviewPlan,
   ReviewUnit,
@@ -26,6 +27,7 @@ import type { DraftComment } from "./commentTypes";
 
 export interface StreamPlanHandlers {
   onUnit: (unit: ReviewUnit) => void;
+  onBrief?: (brief: ReviewBrief) => void;
   onDone: (plan: ReviewPlan) => void;
   onError: (error: ReviewErrorInfo) => void;
   onStatus?: (phase: "waiting_for_tokens" | "tokens_streaming") => void;

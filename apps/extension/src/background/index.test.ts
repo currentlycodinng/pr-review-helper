@@ -15,6 +15,10 @@ const annotate = vi.hoisted(() => ({
   gate: null as Promise<void> | null,
 }));
 
+vi.mock("@extension/lib/github/codebaseContext", () => ({
+  fetchCodebaseContext: async () => ({ rules: [], files: [] }),
+}));
+
 vi.mock("@guided-review/core", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@guided-review/core")>();
   return {

@@ -1,7 +1,12 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@guided-review/ui";
 
-import { isImagePath, summarizeDiff, type ResolvedUnitFile } from "@guided-review/core";
+import {
+  isImagePath,
+  summarizeDiff,
+  type ResolvedUnitFile,
+  type ReviewFlag,
+} from "@guided-review/core";
 import { languageForPath } from "@guided-review/ui/review/highlight";
 import { afterPaint } from "@guided-review/ui/review/afterPaint";
 import {
@@ -30,6 +35,7 @@ import { deriveSelection } from "@guided-review/ui/review/components/diff/derive
 import { FileIcon } from "./FileIcon";
 import { DiffStatCounts } from "./DiffStatCounts";
 import { TestsUnitIcon } from "./TestsUnitIcon";
+import { HunkFlags } from "./ReviewSignals";
 
 /** How long the search-match flash highlight stays on the target line/file. */
 const SEARCH_HIGHLIGHT_MS = 1600;
@@ -47,6 +53,8 @@ interface DiffPaneProps {
   isTestsUnit?: boolean;
   /** Review unit id for associating saved drafts. */
   unitId?: string;
+  /** AI flags for the active unit, shown above the hunk they point at. */
+  flags?: ReviewFlag[];
   /**
    * Flat selectable-line list for `files` in the active view mode. Owned by
    * Overlay (which also feeds it to the keyboard handler) so entering comment
@@ -96,6 +104,7 @@ interface DiffFileCardProps {
   unitId?: string;
   searchHighlight: SearchScrollTarget | null;
   highlightEnabled: boolean;
+  flagsByHunkId: Map<string, string[]>;
 }
 
 /** One file's path header + hunks (or binary empty state) inside the unit pane. */
@@ -111,6 +120,7 @@ const DiffFileCard = memo(function DiffFileCard({
   unitId,
   searchHighlight,
   highlightEnabled,
+  flagsByHunkId,
 }: DiffFileCardProps) {
   const { file, hunks } = resolved;
   const language = languageForPath(file.path);
@@ -180,30 +190,40 @@ const DiffFileCard = memo(function DiffFileCard({
               );
             }
             const { hunk } = item;
-            return diffViewMode === "split" ? (
-              <SplitHunk
-                hunk={hunk}
-                language={highlightEnabled ? language : undefined}
-                key={hunk.id}
-                selectedIds={selectedIds}
-                focusId={effectiveFocusId}
-                draftsByEndLineId={draftsByEndLineId}
-                composerPlacementId={composerPlacementId}
-                composerRange={composerRange}
-                unitId={unitId}
-              />
+            const flagNotes = flagsByHunkId.get(hunk.id);
+            const hunkView =
+              diffViewMode === "split" ? (
+                <SplitHunk
+                  hunk={hunk}
+                  language={highlightEnabled ? language : undefined}
+                  key={hunk.id}
+                  selectedIds={selectedIds}
+                  focusId={effectiveFocusId}
+                  draftsByEndLineId={draftsByEndLineId}
+                  composerPlacementId={composerPlacementId}
+                  composerRange={composerRange}
+                  unitId={unitId}
+                />
+              ) : (
+                <UnifiedHunk
+                  hunk={hunk}
+                  language={highlightEnabled ? language : undefined}
+                  key={hunk.id}
+                  selectedIds={selectedIds}
+                  focusId={effectiveFocusId}
+                  draftsByEndLineId={draftsByEndLineId}
+                  composerPlacementId={composerPlacementId}
+                  composerRange={composerRange}
+                  unitId={unitId}
+                />
+              );
+            return flagNotes ? (
+              <Fragment key={hunk.id}>
+                <HunkFlags notes={flagNotes} />
+                {hunkView}
+              </Fragment>
             ) : (
-              <UnifiedHunk
-                hunk={hunk}
-                language={highlightEnabled ? language : undefined}
-                key={hunk.id}
-                selectedIds={selectedIds}
-                focusId={effectiveFocusId}
-                draftsByEndLineId={draftsByEndLineId}
-                composerPlacementId={composerPlacementId}
-                composerRange={composerRange}
-                unitId={unitId}
-              />
+              hunkView
             );
           })
         )}
@@ -218,11 +238,18 @@ export function DiffPane({
   unitTitleTooltip,
   isTestsUnit = false,
   unitId,
+  flags,
   selectableForUnit,
   searchScrollTarget = null,
   onSearchScrollTargetConsumed,
   onFilesRendered,
 }: DiffPaneProps) {
+  const flagsByHunkId = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const flag of flags ?? [])
+      map.set(flag.hunkId, [...(map.get(flag.hunkId) ?? []), flag.note]);
+    return map;
+  }, [flags]);
   const diffViewMode = useReviewStore((s) => s.diffViewMode);
   const setDiffViewMode = useReviewStore((s) => s.setDiffViewMode);
   const uiMode = useReviewStore((s) => s.uiMode);
@@ -388,6 +415,7 @@ export function DiffPane({
             unitId={unitId}
             searchHighlight={searchScrollTarget ?? searchHighlight}
             highlightEnabled={true}
+            flagsByHunkId={flagsByHunkId}
           />
         ))}
       </div>

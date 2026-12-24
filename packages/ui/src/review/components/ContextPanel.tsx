@@ -12,6 +12,7 @@ import type { DiffSummary } from "@guided-review/core";
 import type { LocalCommitCard, LocalDiffScopeOption } from "@guided-review/ui/review/localReview";
 import { LocalCommitList } from "./LocalCommitList";
 import { SkeletonBar } from "./SkeletonBar";
+import { AttentionBadge, UnitFocus } from "./ReviewSignals";
 
 interface ContextPanelProps {
   commits?: LocalCommitCard[];
@@ -200,11 +201,13 @@ export function ContextPanel({
   }
   const unitSummary = unit ? (
     <div>
+      <AttentionBadge attention={unit.attention} className="mb-2" />
       {unit.context.trim() && (
         <div className="text-base leading-[1.7] text-foreground" data-testid="context-panel-body">
           {unit.context}
         </div>
       )}
+      <UnitFocus focus={unit.focus} flags={unit.flags} />
       {stats && (
         <div
           className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted"

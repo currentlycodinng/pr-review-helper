@@ -3,10 +3,11 @@ import type { ReviewContext } from "@guided-review/core";
 import { summarizeDiff, type DiffSummary, type FileDiffSummary } from "@guided-review/core";
 import { cn } from "@guided-review/ui";
 import { missingMetadataHint } from "@guided-review/ui/review/overlayCopy";
-import { summaryUnitTitle } from "@guided-review/ui/review/store";
+import { summaryUnitTitle, useReviewStore } from "@guided-review/ui/review/store";
 import { useReviewHost } from "@guided-review/ui/review/host";
 import { MiddleEllipsisText } from "./MiddleEllipsisText";
 import { SkeletonBar } from "./SkeletonBar";
+import { ReviewBriefCard } from "./ReviewSignals";
 
 interface DescriptionPaneProps {
   prContext: ReviewContext | null;
@@ -40,6 +41,7 @@ const STATUS_BADGE_CLASS: Record<FileChangeStatus, string> = {
  */
 export function DescriptionPane({ prContext, diff, loading = false }: DescriptionPaneProps) {
   const host = useReviewHost();
+  const brief = useReviewStore((s) => s.brief);
   const description = prContext?.description ?? "";
   const descriptionHtml = prContext?.descriptionHtml ?? "";
   const hasTitle = hasNonEmpty(prContext?.title);
@@ -62,6 +64,7 @@ export function DescriptionPane({ prContext, diff, loading = false }: Descriptio
         <h2 className="mb-5 text-[1.375rem] font-semibold leading-snug tracking-[-0.01em] text-foreground">
           {summaryUnitTitle(host.kind)}
         </h2>
+        {brief && <ReviewBriefCard brief={brief} />}
         {loadingDescription ? (
           <div aria-label="Loading PR description" data-testid="description-pane-loading">
             <div aria-hidden="true" className="space-y-3">

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type {
   ParsedDiff,
   ReviewErrorInfo,
+  ReviewBrief,
   ReviewPlan,
   ReviewUnit,
   ReviewTokenUsage,
@@ -178,6 +179,8 @@ interface ReviewState {
   providerLabel: string | null;
   diff: ParsedDiff | null;
   plan: ReviewPlan | null;
+  /** Goal and scope notes; arrives before the units and is kept on the final plan. */
+  brief: ReviewBrief | null;
   prContext: ReviewContext | null;
   selection: ContentSelection;
   navigationMode: NavigationMode;
@@ -236,6 +239,7 @@ interface ReviewState {
    */
   beginRetry: () => number;
   appendUnit: (unit: ReviewUnit, generation: number) => void;
+  setBrief: (brief: ReviewBrief, generation: number) => void;
   setReady: (diff: ParsedDiff, plan: ReviewPlan, generation?: number) => void;
   setError: (error: ReviewErrorInfo | string, generation?: number) => void;
   /**
@@ -293,6 +297,7 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
   providerLabel: null,
   diff: null,
   plan: null,
+  brief: null,
   prContext: null,
   ...NAVIGATION_RESET,
   planComplete: false,
@@ -327,6 +332,7 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
       ...NAVIGATION_RESET,
       planComplete: false,
       plan: null,
+      brief: null,
       diff: null,
       sessionKey,
       streamGeneration,
@@ -346,6 +352,7 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
       ...NAVIGATION_RESET,
       planComplete: false,
       plan: null,
+      brief: null,
       diff,
       sessionKey,
       streamGeneration,
@@ -374,6 +381,7 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
       status: "ready",
       diff,
       plan: null,
+      brief: null,
       planComplete: false,
       buildPhase: null,
       error: null,
@@ -405,6 +413,7 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
       needsProvider: false,
       // Unit IDs are scoped to a request, not stable across model generations.
       plan: hasDiff ? { units: [] } : null,
+      brief: null,
       lastUnitSelection: null,
       scrollPositions: Object.fromEntries(
         Object.entries(state.scrollPositions).filter(([key]) => !key.startsWith("unit:")),
@@ -449,6 +458,11 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
     });
   },
 
+  setBrief: (brief, generation) => {
+    if (get().streamGeneration !== generation) return;
+    set({ brief });
+  },
+
   setReady: (diff, plan, generation) => {
     if (generation !== undefined && get().streamGeneration !== generation) return;
     const state = get();
@@ -463,6 +477,7 @@ export const useReviewStore = create<ReviewState>((set, get) => ({
       status: "ready",
       diff,
       plan,
+      brief: plan.brief ?? state.brief,
       selection,
       error: null,
       buildPhase: null,
@@ -897,6 +912,7 @@ function normalizeSession(saved: PersistedSession, sessionKey: string): Partial<
     planComplete: plan !== null && (saved.planComplete ?? true),
     diff: saved.diff,
     plan,
+    brief: plan?.brief ?? null,
     prContext: saved.prContext ?? null,
     selection,
     navigationMode: saved.navigationMode ?? (plan ? "units" : "files"),

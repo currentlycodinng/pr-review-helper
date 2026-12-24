@@ -35,6 +35,7 @@ import {
 } from "@extension/lib/github/oauthConfig";
 import { fetchPRDiff, parsePRUrl } from "@extension/lib/github/diffFetch";
 import { fetchRawFilePreview } from "@extension/lib/github/rawFile";
+import { fetchCodebaseContext } from "@extension/lib/github/codebaseContext";
 import { submitPullRequestReview } from "@extension/lib/github/submitReview";
 import { annotateReview, getProviderClient, ProviderError } from "@guided-review/core";
 import { getProviderSettings } from "@extension/lib/settings";
@@ -269,11 +270,20 @@ async function handleAnnotateReviewStream(
 
   if (signal.aborted) return;
 
+  const { owner, repo, number, baseRef } = request.prContext;
+  const codebase = await fetchCodebaseContext(
+    { owner, repo, number, baseRef },
+    request.diff,
+    signal,
+  );
+  if (signal.aborted) return;
+
   for await (const event of annotateReview({
     diff: request.diff,
     context: { ...request.prContext, source: request.prContext.source ?? "github" },
     settings,
     signal,
+    codebase,
   })) {
     if (signal.aborted) return;
     postEvent(port, event);

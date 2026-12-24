@@ -156,6 +156,9 @@ export function createLocalReviewHost(options: {
           case "UNIT":
             handlers.onUnit(message.unit);
             return;
+          case "BRIEF":
+            handlers.onBrief?.(message.brief);
+            return;
           case "DONE":
             finish(() => handlers.onDone(message.plan));
             return;

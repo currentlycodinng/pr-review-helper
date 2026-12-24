@@ -596,6 +596,7 @@ function ReviewLayout({
                 unitTitleTooltip={currentReviewUnit?.title}
                 isTestsUnit={currentReviewUnit?.kind === "tests"}
                 unitId={currentReviewUnit?.id}
+                flags={currentReviewUnit?.flags}
                 selectableForUnit={selectableForUnit}
                 searchScrollTarget={searchScrollTarget}
                 onSearchScrollTargetConsumed={clearSearchScrollTarget}

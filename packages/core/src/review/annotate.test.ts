@@ -149,6 +149,40 @@ describe("annotateReview", () => {
     expect(donePlan(events)?.map((unit) => unit.id)).toEqual(unitIds(events));
   });
 
+  it("streams the brief first and keeps only flags on hunks the unit shows", async () => {
+    const unit = {
+      id: "retry",
+      title: "Retry",
+      context: "Why",
+      attention: "high",
+      focus: "The give-up condition.",
+      flags: [
+        { hunkId: "a.ts#1", note: "Timeout changed." },
+        { hunkId: "a.ts#0", note: "Hunk belongs to the next unit." },
+        { hunkId: "made-up#3", note: "Invented." },
+      ],
+      files: [{ fileId: "a.ts", hunkIds: ["a.ts#1"], role: "core_logic" }],
+    };
+    const text = `{"brief":{"goal":"Retry failed jobs.","scopeNotes":""},"units":[${JSON.stringify(unit)},${unitJsonForHunks("rest", "a.ts", ["a.ts#0"])}]}`;
+    provider.deltasByFirstFilePath.set("a.ts", [text.slice(0, 60), text.slice(60)]);
+
+    const events = await collect({ files: [twoHunkFile("a.ts")] });
+
+    const briefIdx = events.findIndex((e) => e.type === "BRIEF");
+    expect(briefIdx).toBeGreaterThan(-1);
+    expect(briefIdx).toBeLessThan(events.findIndex((e) => e.type === "UNIT"));
+    const [first, second] = donePlan(events) ?? [];
+    expect(first).toMatchObject({
+      attention: "high",
+      focus: "The give-up condition.",
+      flags: [{ hunkId: "a.ts#1", note: "Timeout changed." }],
+    });
+    expect(second).toMatchObject({ attention: "normal", focus: "", flags: [] });
+    expect(events.find((e) => e.type === "DONE")).toMatchObject({
+      plan: { brief: { goal: "Retry failed jobs.", scopeNotes: "" } },
+    });
+  });
+
   it("namespaces unit ids per chunk so ids from different chunks cannot collide", async () => {
     provider.deltasByFirstFilePath.set("a.ts", [planJson([unitJson("shared", "a.ts")])]);
     provider.deltasByFirstFilePath.set("b.ts", [planJson([unitJson("shared", "b.ts")])]);

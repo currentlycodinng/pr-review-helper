@@ -114,6 +114,7 @@ export function App() {
       onUsage: (usage) => useReviewStore.getState().setTokenUsage(usage, generation),
       onStatus: (phase) => useReviewStore.getState().setBuildPhase(phase, generation),
       onUnit: (unit) => useReviewStore.getState().appendUnit(unit, generation),
+      onBrief: (brief) => useReviewStore.getState().setBrief(brief, generation),
       onDone: (plan) => {
         useReviewStore.getState().setReady(diff, plan, generation);
       },

@@ -7,6 +7,7 @@ import { useReviewHost } from "@guided-review/ui/review/host";
 import { buildFileTree } from "@guided-review/ui/review/fileNavigation";
 import { TestsUnitIcon } from "./TestsUnitIcon";
 import { ReviewUnitsEmptyState } from "./ReviewUnitsEmptyState";
+import { AttentionBadge } from "./ReviewSignals";
 import { FileNavigation } from "./FileNavigation";
 import { ShortcutKeys } from "./ShortcutKeys";
 import { TokenStream } from "./TokenStream";
@@ -202,6 +203,11 @@ export const Sidebar = memo(function Sidebar({ onGenerate, onSelect }: SidebarPr
                   <span className="min-w-0 self-center break-words leading-relaxed">
                     {unit.kind === "tests" && <TestsUnitIcon className="mr-1.5 inline-block" />}
                     {unit.title}
+                    <AttentionBadge
+                      attention={unit.attention}
+                      flagCount={unit.flags?.length}
+                      className="mt-1 flex"
+                    />
                   </span>
                 </Button>
               );

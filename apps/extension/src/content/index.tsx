@@ -266,6 +266,7 @@ function startAnnotationStream(
     onUsage: (usage) => useReviewStore.getState().setTokenUsage(usage, streamGeneration),
     onStatus: (phase) => useReviewStore.getState().setBuildPhase(phase, streamGeneration),
     onUnit: (unit) => useReviewStore.getState().appendUnit(unit, streamGeneration),
+    onBrief: (brief) => useReviewStore.getState().setBrief(brief, streamGeneration),
     onDone: (plan) => {
       if (useReviewStore.getState().streamGeneration !== streamGeneration) return;
       activeStreamCancel = null;

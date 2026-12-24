@@ -1,9 +1,10 @@
-import type { ParsedDiff, ProviderSettings, ReviewContext } from "../types";
+import type { CodebaseContext, ParsedDiff, ProviderSettings, ReviewContext } from "../types";
 
 export interface AnnotateReviewInput {
   diff: ParsedDiff;
   context: ReviewContext;
   settings: ProviderSettings;
+  codebase?: CodebaseContext;
 }
 
 export type AnnotateStreamEvent =

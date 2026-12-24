@@ -61,6 +61,22 @@ export interface ReviewContext {
   author?: string;
 }
 
+/** A text file from the repository, sent to the model as reading context. */
+export interface CodebaseFile {
+  path: string;
+  content: string;
+}
+
+/**
+ * Repository context beyond the diff: the base branch's own rules files and
+ * the full head-side text of changed files. Lets the model judge whether a
+ * change fits the codebase, not just whether the diff reads well.
+ */
+export interface CodebaseContext {
+  rules: CodebaseFile[];
+  files: CodebaseFile[];
+}
+
 // ---- Review plan (LLM structured output) ------------------------------------
 
 /**
@@ -94,6 +110,30 @@ export type UnitKind = (typeof UNIT_KINDS)[number];
 /** Kind assigned when the model omits one or returns something unrecognized. */
 export const DEFAULT_UNIT_KIND: UnitKind = "change";
 
+/**
+ * How much reviewer attention a unit deserves. `high` = behavior, data,
+ * security or public API risk; `low` = mechanical (renames, generated, config).
+ */
+export const ATTENTION_LEVELS = ["high", "normal", "low"] as const;
+
+export type AttentionLevel = (typeof ATTENTION_LEVELS)[number];
+
+export const DEFAULT_ATTENTION: AttentionLevel = "normal";
+
+/** Something in one hunk that looks off and deserves a human look. */
+export interface ReviewFlag {
+  hunkId: string;
+  note: string;
+}
+
+/** PR-level orientation shown before the walkthrough. */
+export interface ReviewBrief {
+  /** What the change is trying to achieve, in plain words. */
+  goal: string;
+  /** Where the diff does more, less or something else than the description says. Empty when it matches. */
+  scopeNotes: string;
+}
+
 export interface ReviewUnitFileRef {
   fileId: string;
   /** Hunk ids within the file relevant to this unit; empty = whole file. */
@@ -119,11 +159,19 @@ export interface ReviewUnit {
   /** Why the change was made (inferred). */
   context: string;
   files: ReviewUnitFileRef[];
+  /** Absent on the no-AI plan and on sessions saved before these fields existed. */
+  attention?: AttentionLevel;
+  /** What in this unit deserves the reviewer's eyes. */
+  focus?: string;
+  /** Hunks that look odd; every hunkId belongs to this unit. */
+  flags?: ReviewFlag[];
 }
 
 export interface ReviewPlan {
   /** Review units in the order the human should walk through them. */
   units: ReviewUnit[];
+  /** Set by AI plans once the stream finishes. */
+  brief?: ReviewBrief;
 }
 
 // ---- Provider / settings -----------------------------------------------------
@@ -186,6 +234,7 @@ export type AnnotateReviewStreamEvent =
   | { type: "STATUS"; phase: AnnotateStreamStatusPhase }
   | { type: "USAGE"; usage: ReviewTokenUsage }
   | { type: "UNIT"; unit: ReviewUnit }
+  | { type: "BRIEF"; brief: ReviewBrief }
   | { type: "DONE"; plan: ReviewPlan }
   | { type: "ERROR"; error: ReviewErrorInfo };
 

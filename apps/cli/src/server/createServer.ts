@@ -51,6 +51,8 @@ function describePlanEvent(event: AnnotateReviewStreamEvent): string | null {
       return event.phase;
     case "UNIT":
       return `unit ${event.unit.id} (${event.unit.files.length} file(s))`;
+    case "BRIEF":
+      return "brief";
     case "DONE":
       return `done ${event.plan.units.length} unit(s)`;
     case "ERROR": {

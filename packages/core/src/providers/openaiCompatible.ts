@@ -1,5 +1,5 @@
 import type { ProviderSettings } from "../types";
-import { buildUserPrompt, SYSTEM_PROMPT } from "../review/buildPrompt";
+import { buildCodebasePrompt, buildUserPrompt, SYSTEM_PROMPT } from "../review/buildPrompt";
 import { REVIEW_PLAN_JSON_SCHEMA } from "../review/reviewSchema";
 import { postProviderJson, resolveApiUrl } from "./http";
 import { readSseJsonStream } from "./sse";
@@ -29,7 +29,7 @@ export function createOpenAICompatibleProvider(
 
   return {
     async *annotateReviewStream(
-      { diff, context, settings }: AnnotateReviewInput,
+      { diff, context, settings, codebase }: AnnotateReviewInput,
       options?: { signal?: AbortSignal },
     ): AsyncGenerator<AnnotateStreamEvent, void, unknown> {
       const response = await postProviderJson(
@@ -41,7 +41,13 @@ export function createOpenAICompatibleProvider(
           stream_options: { include_usage: true },
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
-            { role: "user", content: buildUserPrompt(diff, context) },
+            {
+              role: "user",
+              // Codebase first: these APIs cache a repeated prompt prefix automatically.
+              content: [buildCodebasePrompt(codebase), buildUserPrompt(diff, context)]
+                .filter(Boolean)
+                .join("\n\n"),
+            },
           ],
           response_format: {
             type: "json_schema",

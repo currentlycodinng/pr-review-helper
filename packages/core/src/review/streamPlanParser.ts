@@ -28,6 +28,31 @@ export class StreamPlanParser {
    * first unit the scanner skipped.
    */
   private scannedCount = 0;
+  private briefTaken = false;
+
+  /**
+   * The top-level `brief` object once it has fully streamed, returned once.
+   * Structured output emits it before `units`, so it lands early.
+   */
+  takeBrief(): unknown {
+    if (this.briefTaken) return null;
+    const match = /"brief"\s*:\s*\{/.exec(this.buffer);
+    if (!match) return null;
+    const start = match.index + match[0].length - 1;
+    const end = findMatchingBrace(this.buffer, {
+      position: start,
+      depth: 0,
+      inString: false,
+      escape: false,
+    });
+    if (end < 0) return null;
+    this.briefTaken = true;
+    try {
+      return JSON.parse(this.buffer.slice(start, end + 1)) as unknown;
+    } catch {
+      return null;
+    }
+  }
 
   /** Feed a text delta from the provider stream. Returns newly completed units. */
   push(delta: string): unknown[] {

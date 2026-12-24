@@ -1,16 +1,29 @@
 import type {
   AnnotateReviewStreamEvent,
+  CodebaseContext,
   ParsedDiff,
   ProviderSettings,
+  ReviewBrief,
   ReviewContext,
   ReviewErrorInfo,
   ReviewPlan,
   ReviewUnit,
   ReviewTokenUsage,
 } from "../types";
-import { buildUserPrompt, chunkDiffByFile, SYSTEM_PROMPT } from "./buildPrompt";
+import {
+  buildCodebasePrompt,
+  buildUserPrompt,
+  chunkDiffByFile,
+  SYSTEM_PROMPT,
+} from "./buildPrompt";
+import { capCodebaseContext } from "./codebase";
 import { REVIEW_PLAN_JSON_SCHEMA } from "./reviewSchema";
-import { parseReviewUnit, prefixChunkUnitId, stripDuplicateHunks } from "./reviewPlan";
+import {
+  parseReviewBrief,
+  parseReviewUnit,
+  prefixChunkUnitId,
+  stripDuplicateHunks,
+} from "./reviewPlan";
 import { StreamPlanParser } from "./streamPlanParser";
 import { getProviderClient } from "../providers";
 import { ProviderError, type ProviderClient } from "../providers/types";
@@ -20,6 +33,8 @@ export interface AnnotateReviewInput {
   context: ReviewContext;
   settings: ProviderSettings;
   signal?: AbortSignal;
+  /** Rules files and full changed files; capped here, so hosts may pass everything they fetched. */
+  codebase?: CodebaseContext;
 }
 
 /**
@@ -31,6 +46,7 @@ export async function* annotateReview(
   input: AnnotateReviewInput,
 ): AsyncGenerator<AnnotateReviewStreamEvent, void, unknown> {
   const { diff, context, settings, signal } = input;
+  const codebase = input.codebase ? capCodebaseContext(input.codebase) : undefined;
 
   try {
     // Emit before chunking or the first provider call so the host can leave
@@ -43,11 +59,14 @@ export async function* annotateReview(
     const seenHunkIds = new Set<string>();
     let postedStreaming = false;
     const chunkUsage: ReviewTokenUsage[] = [];
+    // Every chunk sees the full title and description; the first chunk's brief is kept.
+    let brief: ReviewBrief | undefined;
 
     for (const [chunkIndex, chunk] of chunks.entries()) {
       if (signal?.aborted) return;
 
       for await (const event of streamChunkUnits(client, chunk, context, settings, {
+        codebase,
         chunkIndex,
         seenHunkIds,
         signal,
@@ -66,6 +85,13 @@ export async function* annotateReview(
           };
           continue;
         }
+        if (event.type === "brief") {
+          if (!brief) {
+            brief = event.brief;
+            yield { type: "BRIEF", brief };
+          }
+          continue;
+        }
         if (event.type === "token") {
           if (!postedStreaming) {
             postedStreaming = true;
@@ -80,7 +106,7 @@ export async function* annotateReview(
 
     if (signal?.aborted) return;
 
-    const plan: ReviewPlan = { units: allUnits };
+    const plan: ReviewPlan = brief ? { units: allUnits, brief } : { units: allUnits };
     yield { type: "DONE", plan };
   } catch (error) {
     if (signal?.aborted) return;
@@ -94,6 +120,7 @@ export async function* annotateReview(
  */
 type ChunkEvent =
   | { type: "token" }
+  | { type: "brief"; brief: ReviewBrief }
   | { type: "unit"; unit: ReviewUnit }
   | { type: "usage"; usage: ReviewTokenUsage };
 
@@ -103,10 +130,12 @@ async function* streamChunkUnits(
   context: ReviewContext,
   settings: ProviderSettings,
   {
+    codebase,
     chunkIndex,
     seenHunkIds,
     signal,
   }: {
+    codebase?: CodebaseContext;
     chunkIndex: number;
     seenHunkIds: Set<string>;
     signal?: AbortSignal;
@@ -121,6 +150,7 @@ async function* streamChunkUnits(
   let usage: ReviewTokenUsage = {
     inputTokens: Math.ceil(
       (SYSTEM_PROMPT.length +
+        buildCodebasePrompt(codebase).length +
         buildUserPrompt(chunk, context).length +
         JSON.stringify(REVIEW_PLAN_JSON_SCHEMA).length) /
         4,
@@ -133,7 +163,7 @@ async function* streamChunkUnits(
   yield { type: "usage", usage };
 
   for await (const event of client.annotateReviewStream(
-    { diff: chunk, context, settings },
+    { diff: chunk, context, settings, codebase },
     { signal },
   )) {
     if (signal?.aborted) return;
@@ -178,6 +208,9 @@ async function* streamChunkUnits(
         : event.type === "done"
           ? parser.finish()
           : [];
+
+    const brief = parseReviewBrief(parser.takeBrief());
+    if (brief) yield { type: "brief", brief };
 
     for (const candidate of raw) {
       for (const cleaned of parseReviewUnit(candidate, knownFiles)) {

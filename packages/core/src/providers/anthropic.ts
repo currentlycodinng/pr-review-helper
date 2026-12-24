@@ -1,5 +1,5 @@
 import type { ProviderSettings } from "../types";
-import { buildUserPrompt, SYSTEM_PROMPT } from "../review/buildPrompt";
+import { buildCodebasePrompt, buildUserPrompt, SYSTEM_PROMPT } from "../review/buildPrompt";
 import { REVIEW_PLAN_JSON_SCHEMA } from "../review/reviewSchema";
 import { postProviderJson, resolveApiUrl } from "./http";
 import { readSseJsonStream } from "./sse";
@@ -29,13 +29,31 @@ function headers(settings: ProviderSettings): Record<string, string> {
 }
 
 /**
+ * The codebase block is the same for every chunk of one review, so it goes
+ * first behind a cache breakpoint: later chunks and retries within the cache
+ * TTL read it at the cached rate. Too-short blocks simply do not cache.
+ */
+function userContent(
+  codebasePrompt: string,
+  diff: AnnotateReviewInput["diff"],
+  context: AnnotateReviewInput["context"],
+) {
+  const chunkPrompt = buildUserPrompt(diff, context);
+  if (!codebasePrompt) return chunkPrompt;
+  return [
+    { type: "text", text: codebasePrompt, cache_control: { type: "ephemeral" } },
+    { type: "text", text: chunkPrompt },
+  ];
+}
+
+/**
  * Claude implementation. Uses `output_config.format` to force a schema-valid
  * ReviewPlan rather than parsing free text, and streams text deltas so the UI
  * can surface units early.
  */
 export const anthropicProvider: ProviderClient = {
   async *annotateReviewStream(
-    { diff, context, settings }: AnnotateReviewInput,
+    { diff, context, settings, codebase }: AnnotateReviewInput,
     options?: { signal?: AbortSignal },
   ): AsyncGenerator<AnnotateStreamEvent, void, unknown> {
     const response = await postProviderJson(
@@ -43,14 +61,16 @@ export const anthropicProvider: ProviderClient = {
       headers(settings),
       {
         model: settings.model,
-        max_tokens: 8000,
+        max_tokens: 16000,
         stream: true,
         system: SYSTEM_PROMPT,
         output_config: {
           effort: "medium",
           format: { type: "json_schema", schema: REVIEW_PLAN_JSON_SCHEMA },
         },
-        messages: [{ role: "user", content: buildUserPrompt(diff, context) }],
+        messages: [
+          { role: "user", content: userContent(buildCodebasePrompt(codebase), diff, context) },
+        ],
       },
       "Claude",
       options?.signal,

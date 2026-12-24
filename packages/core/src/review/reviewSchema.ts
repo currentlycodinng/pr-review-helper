@@ -1,4 +1,4 @@
-import { FILE_ROLES, UNIT_KINDS } from "../types";
+import { ATTENTION_LEVELS, FILE_ROLES, UNIT_KINDS } from "../types";
 
 /**
  * JSON schema for the structured `ReviewPlan` output. Shared by every
@@ -12,6 +12,24 @@ import { FILE_ROLES, UNIT_KINDS } from "../types";
 export const REVIEW_PLAN_JSON_SCHEMA = {
   type: "object",
   properties: {
+    brief: {
+      type: "object",
+      description: "Orientation for the reviewer before the walkthrough. Emit first.",
+      properties: {
+        goal: {
+          type: "string",
+          description:
+            "What this change is trying to achieve, in 1-2 plain sentences, inferred from the title, description and diff.",
+        },
+        scopeNotes: {
+          type: "string",
+          description:
+            "Where the diff does more, less or something different from what the title/description claims (unmentioned behavior changes, missing pieces). Empty string when it matches.",
+        },
+      },
+      required: ["goal", "scopeNotes"],
+      additionalProperties: false,
+    },
     units: {
       type: "array",
       description:
@@ -38,6 +56,37 @@ export const REVIEW_PLAN_JSON_SCHEMA = {
             type: "string",
             description:
               "Why this change was made (intent from PR description and diff). Not a verify/check list. 2-5 sentences.",
+          },
+          attention: {
+            type: "string",
+            enum: ATTENTION_LEVELS,
+            description:
+              "'high' = changes behavior, data, auth/security, money, concurrency or a public API; 'low' = mechanical (renames, formatting, generated, config bumps, straightforward tests); otherwise 'normal'.",
+          },
+          focus: {
+            type: "string",
+            description:
+              "One or two sentences naming the specific thing in this unit a reviewer should look at hardest and why. Empty string for low-attention units.",
+          },
+          flags: {
+            type: "array",
+            description:
+              "Things in this unit's hunks that look odd. Empty array when nothing does. Never pad.",
+            items: {
+              type: "object",
+              properties: {
+                hunkId: {
+                  type: "string",
+                  description: "Hunk id ('path#index') from this unit where the issue is.",
+                },
+                note: {
+                  type: "string",
+                  description: "One or two sentences: what looks off and why it matters.",
+                },
+              },
+              required: ["hunkId", "note"],
+              additionalProperties: false,
+            },
           },
           files: {
             type: "array",
@@ -67,11 +116,11 @@ export const REVIEW_PLAN_JSON_SCHEMA = {
             },
           },
         },
-        required: ["id", "kind", "title", "context", "files"],
+        required: ["id", "kind", "title", "context", "attention", "focus", "flags", "files"],
         additionalProperties: false,
       },
     },
   },
-  required: ["units"],
+  required: ["brief", "units"],
   additionalProperties: false,
 } as const;

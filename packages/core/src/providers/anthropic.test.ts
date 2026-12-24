@@ -84,7 +84,7 @@ describe("anthropicProvider", () => {
       expect.objectContaining({
         model: "claude-sonnet-4-5",
         stream: true,
-        max_tokens: 8000,
+        max_tokens: 16000,
         output_config: expect.objectContaining({
           format: expect.objectContaining({ type: "json_schema" }),
         }),
@@ -99,6 +99,32 @@ describe("anthropicProvider", () => {
       { type: "usage", inputTokens: undefined, outputTokens: 8 },
       { type: "done" },
     ]);
+  });
+
+  it("puts codebase context first behind a cache breakpoint", async () => {
+    postMock.mockResolvedValue(
+      okStreamResponse(
+        streamOf(
+          'data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"{}"}}\n',
+        ),
+      ),
+    );
+
+    await collect(
+      anthropicProvider.annotateReviewStream({
+        ...input,
+        codebase: { rules: [{ path: "AGENTS.md", content: "Use Result types." }], files: [] },
+      }),
+    );
+
+    const body = postMock.mock.calls[0][2] as {
+      messages: { content: { text: string; cache_control?: unknown }[] }[];
+    };
+    const [shared, chunk] = body.messages[0].content;
+    expect(shared.text).toContain("Use Result types.");
+    expect(shared.cache_control).toEqual({ type: "ephemeral" });
+    expect(chunk.text).toContain("Add widgets");
+    expect(chunk).not.toHaveProperty("cache_control");
   });
 
   it("throws when the response body is empty", async () => {

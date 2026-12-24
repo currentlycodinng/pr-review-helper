@@ -10,6 +10,11 @@ export type {
   ReviewUnitFileRef,
   ReviewUnit,
   ReviewPlan,
+  ReviewBrief,
+  CodebaseContext,
+  CodebaseFile,
+  ReviewFlag,
+  AttentionLevel,
   ProviderSettings,
   ReviewErrorInfo,
   ReviewTokenUsage,
@@ -23,6 +28,7 @@ export {
   DEFAULT_FILE_ROLE,
   UNIT_KINDS,
   DEFAULT_UNIT_KIND,
+  ATTENTION_LEVELS,
   NO_API_KEY_ERROR_CODE,
 } from "./types";
 
@@ -33,7 +39,18 @@ export { isImagePath, imageMimeType } from "./diff/image";
 
 export { middleTruncate } from "./middleTruncate";
 
-export { SYSTEM_PROMPT, buildUserPrompt, chunkDiffByFile } from "./review/buildPrompt";
+export {
+  SYSTEM_PROMPT,
+  buildCodebasePrompt,
+  buildUserPrompt,
+  chunkDiffByFile,
+} from "./review/buildPrompt";
+export {
+  RULES_FILE_PATHS,
+  MAX_FILE_CHARS,
+  capCodebaseContext,
+  codebaseFileCandidates,
+} from "./review/codebase";
 export { REVIEW_PLAN_JSON_SCHEMA } from "./review/reviewSchema";
 export { StreamPlanParser } from "./review/streamPlanParser";
 export {

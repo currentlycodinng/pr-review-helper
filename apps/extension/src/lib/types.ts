@@ -25,6 +25,7 @@ export type {
   ReviewUnitFileRef,
   ReviewUnit,
   ReviewPlan,
+  ReviewBrief,
   ProviderSettings,
   ReviewErrorInfo,
   AnnotateStreamStatusPhase,

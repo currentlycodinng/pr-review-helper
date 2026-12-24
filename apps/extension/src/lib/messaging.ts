@@ -34,6 +34,7 @@ import {
   type ParsedDiff,
   type PRContext,
   type ProviderSettings,
+  type ReviewBrief,
   type ReviewCommentInput,
   type ReviewErrorInfo,
   type ReviewEvent,
@@ -56,6 +57,7 @@ function safeDisconnect(port: chrome.runtime.Port): void {
 
 export interface StreamReviewPlanHandlers {
   onUnit: (unit: ReviewUnit) => void;
+  onBrief?: (brief: ReviewBrief) => void;
   onDone: (plan: ReviewPlan) => void;
   onError: (error: ReviewErrorInfo) => void;
   /** Optional: waiting_for_tokens / tokens_streaming from the worker. */
@@ -95,6 +97,9 @@ export function streamReviewPlan(
         return;
       case "UNIT":
         handlers.onUnit(message.unit);
+        return;
+      case "BRIEF":
+        handlers.onBrief?.(message.brief);
         return;
       case "DONE":
         finish(() => handlers.onDone(message.plan));

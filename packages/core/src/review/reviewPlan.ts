@@ -1,13 +1,16 @@
 import { middleTruncate } from "../middleTruncate";
 import type {
+  AttentionLevel,
   DiffFile,
   FileRole,
   ParsedDiff,
+  ReviewBrief,
+  ReviewFlag,
   ReviewPlan,
   ReviewUnit,
   ReviewUnitFileRef,
 } from "../types";
-import { DEFAULT_FILE_ROLE, FILE_ROLES } from "../types";
+import { ATTENTION_LEVELS, DEFAULT_ATTENTION, DEFAULT_FILE_ROLE, FILE_ROLES } from "../types";
 
 // ---- Path → role heuristics -------------------------------------------------
 
@@ -30,6 +33,56 @@ export function roleForPath(path: string): FileRole {
   if (isTestPath(path)) return "test";
   if (CONFIG_PATH.test(path)) return "config_or_generated";
   return "core_logic";
+}
+
+// ---- Attention / flags / brief ---------------------------------------------
+
+const KNOWN_ATTENTION: ReadonlySet<string> = new Set(ATTENTION_LEVELS);
+
+function parseAttention(value: unknown): AttentionLevel {
+  return typeof value === "string" && KNOWN_ATTENTION.has(value)
+    ? (value as AttentionLevel)
+    : DEFAULT_ATTENTION;
+}
+
+function parseFlags(value: unknown): ReviewFlag[] {
+  if (!Array.isArray(value)) return [];
+  const flags: ReviewFlag[] = [];
+  for (const raw of value) {
+    if (!raw || typeof raw !== "object") continue;
+    const { hunkId, note } = raw as Record<string, unknown>;
+    if (typeof hunkId !== "string" || typeof note !== "string" || !note.trim()) continue;
+    flags.push({ hunkId, note: note.trim() });
+  }
+  return flags;
+}
+
+/** Flags must point at a hunk the unit actually shows, or the reviewer can't find them. */
+function flagsWithinUnit(
+  flags: ReviewFlag[] | undefined,
+  files: ReviewUnitFileRef[],
+  knownFiles: Map<string, DiffFile>,
+): ReviewFlag[] {
+  if (!flags?.length) return [];
+  const shown = new Set<string>();
+  for (const ref of files) {
+    const ids =
+      ref.hunkIds.length > 0
+        ? ref.hunkIds
+        : (knownFiles.get(ref.fileId)?.hunks.map((h) => h.id) ?? []);
+    for (const id of ids) shown.add(id);
+  }
+  return flags.filter((flag) => shown.has(flag.hunkId));
+}
+
+export function parseReviewBrief(value: unknown): ReviewBrief | null {
+  if (!value || typeof value !== "object") return null;
+  const { goal, scopeNotes } = value as Record<string, unknown>;
+  if (typeof goal !== "string" || !goal.trim()) return null;
+  return {
+    goal: goal.trim(),
+    scopeNotes: typeof scopeNotes === "string" ? scopeNotes.trim() : "",
+  };
 }
 
 // ---- Unit parse / dedupe ----------------------------------------------------
@@ -141,6 +194,14 @@ export function parseReviewUnit(value: unknown, knownFiles: Map<string, DiffFile
 
   const testFiles = sortFileRefs(files.filter((f) => f.role === "test"));
   const otherFiles = sortFileRefs(files.filter((f) => f.role !== "test"));
+  const attention = parseAttention(unit.attention);
+  const focus = typeof unit.focus === "string" ? unit.focus.trim() : "";
+  const rawFlags = parseFlags(unit.flags);
+  const reviewFields = (unitFiles: ReviewUnitFileRef[]) => ({
+    attention,
+    focus,
+    flags: flagsWithinUnit(rawFlags, unitFiles, knownFiles),
+  });
 
   // Pure tests.
   if (otherFiles.length === 0) {
@@ -151,6 +212,7 @@ export function parseReviewUnit(value: unknown, knownFiles: Map<string, DiffFile
         context: unit.context,
         kind: "tests",
         files: testFiles,
+        ...reviewFields(testFiles),
       },
     ];
   }
@@ -164,6 +226,7 @@ export function parseReviewUnit(value: unknown, knownFiles: Map<string, DiffFile
         context: unit.context,
         kind: "change",
         files: otherFiles,
+        ...reviewFields(otherFiles),
       },
     ];
   }
@@ -177,6 +240,7 @@ export function parseReviewUnit(value: unknown, knownFiles: Map<string, DiffFile
       context: unit.context,
       kind: "change",
       files: otherFiles,
+      ...reviewFields(otherFiles),
     },
     {
       id: testsUnitId(unit.id),
@@ -184,6 +248,10 @@ export function parseReviewUnit(value: unknown, knownFiles: Map<string, DiffFile
       context: unit.context,
       kind: "tests",
       files: testFiles,
+      ...reviewFields(testFiles),
+      // Rating and focus were written for the production half.
+      attention: attention === "high" ? "normal" : attention,
+      focus: "",
     },
   ];
 }
@@ -231,7 +299,10 @@ export function stripDuplicateHunks(
   }
 
   if (files.length === 0) return null;
-  return { ...unit, files: sortFileRefs(files) };
+  const sorted = sortFileRefs(files);
+  return unit.flags
+    ? { ...unit, files: sorted, flags: flagsWithinUnit(unit.flags, sorted, knownFiles) }
+    : { ...unit, files: sorted };
 }
 
 // ---- No-AI fallback plan ----------------------------------------------------

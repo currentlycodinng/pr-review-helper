@@ -125,6 +125,10 @@ async function stubPrPageAndDiff(
       route.fulfill({ path: PR_FIXTURE_PATH, contentType: "text/html" }),
     );
   }
+  // Codebase context fetches; tests that care override this with their own files.
+  await context.route("https://github.com/acme/widgets/raw/**", (route) =>
+    route.fulfill({ status: 404, body: "" }),
+  );
   await context.route(`${PR_URL}.diff`, (route) =>
     route.fulfill({
       status: 200,
@@ -159,6 +163,62 @@ async function startReviewOnCodeUnit(page: Page): Promise<void> {
 }
 
 test.describe("Guided review overlay", () => {
+  test("shows the goal, where to look and what looks odd", async ({ context, extensionId }) => {
+    await seedProviderApiKey(context, extensionId);
+    await stubPrPageAndDiff(context, {
+      plan: {
+        brief: {
+          goal: "Change b and add c.",
+          scopeNotes: "Also exports nothing new for c.",
+        },
+        units: [
+          {
+            ...CANNED_PLAN.units[0],
+            attention: "high",
+            focus: "Callers that read b.",
+            flags: [{ hunkId: "src/foo.ts#0", note: "c is added but never exported." }],
+          },
+        ],
+      },
+    });
+    const rawFiles: Record<string, string> = {
+      "https://github.com/acme/widgets/raw/HEAD/AGENTS.md": "Export every constant you add.",
+      "https://github.com/acme/widgets/raw/refs/pull/1/head/src/foo.ts":
+        "const a = 1;\nconst b = 3;\nconst c = 4;\nexport { a, b };\n",
+    };
+    await context.route("https://github.com/acme/widgets/raw/**", (route) => {
+      const body = rawFiles[route.request().url()];
+      return body === undefined
+        ? route.fulfill({ status: 404, body: "" })
+        : route.fulfill({ status: 200, contentType: "text/plain", body });
+    });
+    const anthropicRequest = context.waitForEvent("request", (request) =>
+      request.url().startsWith("https://api.anthropic.com/v1/messages"),
+    );
+    const page = await context.newPage();
+
+    await startReviewOnCodeUnit(page);
+
+    const sent = (await anthropicRequest).postDataJSON() as {
+      messages: { content: { text: string; cache_control?: unknown }[] }[];
+    };
+    const [codebaseBlock] = sent.messages[0].content;
+    expect(codebaseBlock.cache_control).toEqual({ type: "ephemeral" });
+    expect(codebaseBlock.text).toContain("Export every constant you add.");
+    expect(codebaseBlock.text).toContain("### src/foo.ts\nconst a = 1;");
+    await expect(page.getByTestId("review-unit-1").getByTestId("attention-high")).toBeVisible();
+    await expect(page.getByTestId("review-unit-1").getByTestId("flag-count")).toHaveText(
+      "1 odd spot",
+    );
+    await expect(page.getByTestId("unit-focus")).toContainText("Callers that read b.");
+    await expect(page.getByTestId("unit-flags")).toContainText("c is added but never exported.");
+    await expect(page.getByTestId("hunk-flag")).toContainText("c is added but never exported.");
+
+    await page.getByTestId("review-summary").click();
+    await expect(page.getByTestId("review-brief")).toContainText("Change b and add c.");
+    await expect(page.getByTestId("review-brief-scope")).toContainText("exports nothing new");
+  });
+
   test("generates only on request and preserves file reading and unfinished text when the plan completes", async ({
     context,
     extensionId,
