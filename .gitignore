@@ -1,14 +1,11 @@
 node_modules/
 .pnpm*
 dist/
-dist_chrome/
 *.zip
 .DS_Store
 *.local
 .vite/
 *.tsbuildinfo
-.next/
-.wrangler/
 out/
 .grok/
 

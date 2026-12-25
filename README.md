@@ -143,12 +143,12 @@ Docs: [CLI](https://guidedreview.dev/docs/cli).
 
 **Monorepo** — pnpm workspaces:
 
-| Path                             | What                                           |
-| -------------------------------- | ---------------------------------------------- |
-| [`apps/vscode`](apps/vscode)     | VS Code extension (GitHub PRs)                 |
-| [`apps/cli`](apps/cli)           | Local git review CLI (`pr-review-helper`)      |
-| [`packages/core`](packages/core) | Review engine (parse, cluster, summarise)      |
-| [`packages/ui`](packages/ui)     | Shared tokens, brand assets, presentational UI |
+| Path                             | What                                                |
+| -------------------------------- | --------------------------------------------------- |
+| [`apps/vscode`](apps/vscode)     | VS Code extension (GitHub PRs)                      |
+| [`apps/cli`](apps/cli)           | Local git review CLI (`pr-review-helper`)           |
+| [`packages/core`](packages/core) | Review engine (parse, cluster, summarise)           |
+| [`packages/ui`](packages/ui)     | Shared tokens, review UI, presentational components |
 
 Package READMEs own architecture, deploy, and contribution detail for each.
 

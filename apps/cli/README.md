@@ -1,4 +1,4 @@
-![PR Review Helper](https://raw.githubusercontent.com/currentlycodinng/pr-review-helper/main/packages/ui/src/assets/icons/icon128.png)
+![PR Review Helper](https://raw.githubusercontent.com/currentlycodinng/pr-review-helper/main/apps/vscode/media/icon.png)
 
 # PR Review Helper CLI
 

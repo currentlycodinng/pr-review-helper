@@ -263,9 +263,8 @@ function ReviewLayout({
     if (!allowExit) return;
     confirm({
       title: "Exit Review?",
-      body: host.preview
-        ? "Preview comments will be discarded. You can open a fresh sample review anytime."
-        : host.kind === "local"
+      body:
+        host.kind === "local"
           ? "Draft notes stay for this session. Re-run the command to start again."
           : "You can reopen on this PR later. Draft comments stay for this browser session.",
       variant: "destructive",
@@ -755,7 +754,6 @@ function ReviewLayout({
       />
 
       <SubmitReviewModal
-        preview={Boolean(host.preview)}
         open={submitReviewOpen}
         onClose={closeSubmitReviewModal}
         onSubmit={(submission) => {
@@ -769,7 +767,6 @@ function ReviewLayout({
       />
 
       <ReviewSubmittedModal
-        preview={Boolean(host.preview)}
         open={submitSuccess !== null}
         event={submitSuccess?.event ?? "COMMENT"}
         commentCount={submitSuccess?.commentCount ?? 0}

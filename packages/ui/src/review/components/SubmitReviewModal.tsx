@@ -13,7 +13,6 @@ import { Button, CloseButton, Kbd, KbdGroup, ModalShell, Textarea } from "@pr-re
 import { ModEnterChord } from "./ShortcutKeys";
 
 interface SubmitReviewModalProps {
-  preview?: boolean;
   open: boolean;
   onClose: () => void;
   onSubmit: (submission: ReviewSubmission) => void;
@@ -276,7 +275,6 @@ function ComposeReviewStep({
  * Parent posts the submission to GitHub via the background worker.
  */
 export function SubmitReviewModal({
-  preview = false,
   open,
   onClose,
   onSubmit,
@@ -428,11 +426,6 @@ export function SubmitReviewModal({
         <CloseButton onClick={onClose} disabled={submitting} testId="submit-review-close" />
       </div>
 
-      {preview && (
-        <p className="m-0 px-4 pt-3 text-sm text-muted">
-          This is a sample review. Submitting here will not post anything to GitHub.
-        </p>
-      )}
       {step === "choose" ? (
         <ChooseReviewEventStep
           listboxId={listboxId}
