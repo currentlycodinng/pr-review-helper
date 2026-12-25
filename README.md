@@ -83,7 +83,7 @@ pnpm --filter pr-review-helper-vscode package
 code --install-extension apps/vscode/dist-vsix/pr-review-helper.vsix
 ```
 
-Run **PR Review Helper: Review Pull Request** from the Command Palette and paste a PR link (it suggests the PR of the current branch). VS Code asks you to sign in to GitHub. The first time, it also asks how to reach Claude:
+Open the **PR Review Helper** view in the activity bar: it lists open PRs waiting for your review and your own, and a click opens the review. The **Review PR** button in the status bar, or **PR Review Helper: Review Pull Request** in the Command Palette, takes any PR link (it suggests the PR of the current branch). VS Code asks you to sign in to GitHub. To reach Claude it uses Claude Code when it is installed, and otherwise asks:
 
 - **Claude Code** runs the `claude` CLI already installed and signed in on your machine, so reviews count toward your own Claude plan. The extension starts the CLI and reads its output, and never sees or stores your Claude login.
 - **Anthropic API key** calls the API with a key you paste. The key is kept in VS Code's secret storage.
