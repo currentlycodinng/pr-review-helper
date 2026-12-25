@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { askAboutSelection, useAskStore } from "./ask";
+import { askAboutSelection, useAskStore, writeCommentForSelection } from "./ask";
 import { createMemoryReviewHost, setActiveReviewHost, type AskRequest } from "./host";
 import { useReviewStore } from "./store";
 import type { SelectableLine } from "./commentTypes";
@@ -60,5 +60,33 @@ describe("ask about selected lines", () => {
 
     useAskStore.getState().send("And then?");
     expect(requests[1].history).toEqual([{ question: "Why?", answer: "Because reasons." }]);
+  });
+
+  it("sends notes for a comment with the selection and earlier answers", () => {
+    const requests: AskRequest[] = [];
+    setActiveReviewHost(
+      createMemoryReviewHost({
+        ask: (request, handlers) => {
+          requests.push(request);
+          handlers.onDone();
+          return { cancel: vi.fn() };
+        },
+      }),
+    );
+    useAskStore.setState({
+      turns: [{ question: "Why?", answer: "It retries.", status: "done" }],
+    });
+    useReviewStore.getState().clickLine(lines[1].id, false);
+
+    const handlers = { onText: vi.fn(), onDone: vi.fn(), onError: vi.fn() };
+    expect(writeCommentForSelection("  retry is unbounded ", undefined, handlers)).not.toBeNull();
+    expect(requests[0]).toMatchObject({
+      purpose: "comment",
+      question: "retry is unbounded",
+      scopeLabel: "a.ts:L11",
+      history: [{ question: "Why?", answer: "It retries." }],
+    });
+    expect(handlers.onDone).toHaveBeenCalled();
+    expect(writeCommentForSelection("   ", undefined, handlers)).toBeNull();
   });
 });
