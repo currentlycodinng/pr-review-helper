@@ -106,58 +106,6 @@ jobs:
       - name: Run unit tests
         run: pnpm test
 
-  e2e:
-    name: End-to-end tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        id: playwright-cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-extension-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-
-      # Always install browsers (no-op / seconds when the cache already has the
-      # revision). Skipping install on cache-hit fails when the cache is partial
-      # or was written by another Playwright version.
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install chromium
-        working-directory: apps/extension
-
-      - name: Install Playwright OS dependencies
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install-deps chromium
-        working-directory: apps/extension
-
-      - name: Run e2e tests
-        run: pnpm --filter @pr-review-helper/extension test:e2e
-        # E2E never completes GitHub device auth, but the extension build requires
-        # a client ID so release builds cannot accidentally omit one.
-        env:
-          VITE_GITHUB_CLIENT_ID: test-client-id
-
-      - name: Upload Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: |
-            apps/extension/playwright-report/
-            apps/extension/test-results/
-          retention-days: 7
-
   e2e-cli:
     name: End-to-end tests (CLI UI)
     runs-on: ubuntu-latest

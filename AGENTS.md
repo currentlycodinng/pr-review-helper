@@ -1,53 +1,52 @@
 # AGENTS.md
 
-Chrome MV3 extension: GitHub PR diff → user's LLM → ordered **review units** in a Shadow DOM overlay. pnpm workspaces, Node ≥ 22.
+VS Code extension: GitHub PR diff → Claude → ordered **review units** in a webview panel. A CLI does the same for local git changes. pnpm workspaces, Node ≥ 22.
 
-| Path             | What                                                                         |
-| ---------------- | ---------------------------------------------------------------------------- |
-| `apps/extension` | Chrome MV3 product — load unpacked from **`apps/extension/dist` only**       |
-| `apps/cli`       | Local git review — CLI server + browser UI                                   |
-| `packages/core`  | Review engine — parse, cluster, summarise, providers; no `chrome.*` or React |
-| `packages/ui`    | Shared tokens/UI — source-only; no `chrome.*` or extension imports           |
+| Path            | What                                                                         |
+| --------------- | ---------------------------------------------------------------------------- |
+| `apps/vscode`   | VS Code extension: GitHub PRs in a webview panel                             |
+| `apps/cli`      | Local git review — CLI server + browser UI                                   |
+| `packages/core` | Review engine — parse, cluster, summarise, providers; no `chrome.*` or React |
+| `packages/ui`   | Shared tokens/UI — source-only; no `chrome.*` or extension imports           |
 
 ## Import aliases
 
 Prefer absolute imports over deep `../../` relatives:
 
-| Alias                    | Resolves to            |
-| ------------------------ | ---------------------- |
-| `@extension/*`           | `apps/extension/src/*` |
-| `@pr-review-helper/core` | `packages/core/src`    |
+| Alias                    | Resolves to         |
+| ------------------------ | ------------------- |
+| `@pr-review-helper/core` | `packages/core/src` |
 
 Same-directory `./foo` is fine. Cross-folder imports should use the alias.
 
 ## Commands
 
-`pnpm dev` · `dev:cli` · `build` · `build:extension` · `build:cli` · `typecheck` · `test` · `test:e2e` · `test:e2e:cli` · `lint` · `format`
+`pnpm dev:cli` · `build` · `build:vscode` · `build:cli` · `typecheck` · `test` · `test:e2e` · `test:e2e:cli` · `lint` · `format`
 
 After CLI edits: `pnpm --filter @pr-review-helper/cli test`, then `pnpm build:cli && pnpm review`. This repo does not publish the CLI to npm; run it from source.
 
-After extension edits: `build:extension`, reload in `chrome://extensions`, refresh the PR tab. Tests live next to source (`*.test.*`); e2e under each app's `e2e/`.
+After VS Code extension edits: `pnpm --filter pr-review-helper-vscode package`, `code --install-extension apps/vscode/dist-vsix/pr-review-helper.vsix --force`, then Developer: Reload Window. Tests live next to source (`*.test.*`); e2e under each app's `e2e/`.
 
-## Extension
+## VS Code extension
 
-Contexts talk only via `chrome.runtime.sendMessage`: **content** (DOM/overlay), **background** (fetch/keys/LLM), **options**. Types: `src/lib/types.ts`.
+The extension host (`apps/vscode/src`) loads the PR through VS Code's GitHub sign-in and runs Claude through Claude Code (`claude -p`) or an Anthropic API key. The webview (`src/webview`) renders the shared review UI with its own `ReviewHost` and talks to the extension host over `postMessage` RPC.
 
-**Pipeline:** `parseDiff` → `buildPrompt` (chunk by file, never split a file) → `annotateReview` → overlay from the **real** diff. The engine lives in `@pr-review-helper/core`; the extension is a GitHub host on top of it.
+**Pipeline:** `parseDiff` → `buildPrompt` (chunk by file, never split a file) → `annotateReview` → review UI from the **real** diff. The engine lives in `@pr-review-helper/core`; the extension is a GitHub host on top of it.
 
 **Invariant:** LLM plans structure + commentary only; never supplies code shown to the user.
 
-Sessions: `chrome.storage.session`, key `owner/repo#number` (`buildSessionKey`). Providers: `@pr-review-helper/core` (`ProviderClient`).
+Providers: `@pr-review-helper/core` (`ProviderClient`).
 
 ## Models and saved settings
 
-- Adding models or changing defaults must preserve existing user configuration in both the extension and CLI. Apply defaults only when a setting is absent; never overwrite a saved model, provider, API key, endpoint, or other preference during loading, upgrading, or saving unrelated settings.
+- Adding models or changing defaults must preserve existing user configuration in both the VS Code extension and CLI. Apply defaults only when a setting is absent; never overwrite a saved model, provider, API key, endpoint, or other preference during loading, upgrading, or saving unrelated settings.
 - A saved model remains the user's choice even if it was the previous default or is no longer in the model catalog. Preserve custom model IDs. If a model becomes unavailable, explain the failure and let the user choose a replacement; do not silently switch models or reset settings.
 - When changing the model catalog, defaults, or configuration migrations, verify that existing saved settings survive loading and a settings save unchanged, while fresh configurations receive the new defaults. Prefer extending existing regression tests for these paths.
 
 ## packages/ui
 
 - **ui:** transpile via `transpilePackages`. Tokens `@pr-review-helper/ui/theme.css`. Tailwind v4 that uses ui must `@source packages/ui/src/**/*.{ts,tsx}`.
-- **review UI:** `@pr-review-helper/ui/review` contains the overlay, store, and host contract. GitHub, CLI, and the landing preview supply their own hosts; shared review code must not import from an app. Import `review/styles/review.css` alongside the theme in a document, or `review/styles/overlay.css?inline` for the extension Shadow DOM.
+- **review UI:** `@pr-review-helper/ui/review` contains the overlay, store, and host contract. The VS Code extension and the CLI supply their own hosts; shared review code must not import from an app. Import `review/styles/review.css` alongside the theme.
 
 ## Building UI
 
@@ -66,7 +65,7 @@ Peer engineer, specific, dry.
 
 - AI **structures** the review; humans decide. Never auto-approve / "reviews for you."
 - BYO key; no product backend. Traffic: GitHub + user's provider only.
-- Name **PR Review Helper**. CTA **Start PR Review Helper**. Terms: review units, cluster, overlay, keyboard-first.
+- Name **PR Review Helper**. Terms: review units, cluster, overlay, keyboard-first.
 - Errors: what failed + what to try. No SaaS clichés or overclaiming model accuracy.
 
 ## Tests

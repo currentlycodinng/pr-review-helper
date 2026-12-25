@@ -12,7 +12,7 @@ Free, open source, bring your own LLM key. The CLI binds localhost only and talk
 
 Requires Node.js 22+ and pnpm 11+. The binary is `pr-review-helper`. It is not published to npm.
 
-Most of the [original Guided Review docs](https://guidedreview.dev/docs/cli) apply. For GitHub pull requests, use the [Chrome extension](https://github.com/currentlycodinng/pr-review-helper#chrome-extension).
+Most of the [original Guided Review docs](https://guidedreview.dev/docs/cli) apply. For GitHub pull requests, use the [VS Code extension](https://github.com/currentlycodinng/pr-review-helper#vs-code-extension).
 
 - [Why?](#why)
 - [Quick start](#quick-start)
@@ -28,7 +28,7 @@ Even with AI today, nothing beats reading the code. GitHub still hands you every
 
 PR Review Helper uses AI only where it helps: clustering related hunks into a walkable order and adding short summaries you can take or ignore.
 
-The Chrome extension does this on GitHub PRs. This CLI does the same for local work — before you open the PR, or when there is no PR at all.
+The VS Code extension does this for GitHub PRs, and this CLI does the same for local work, before you open the PR or when there is no PR at all.
 
 ## Quick start
 
@@ -75,7 +75,7 @@ Full flag detail and keyboard shortcuts (original Guided Review docs): [CLI](htt
 
 ## Configuration
 
-Same providers as the extension: Anthropic, OpenAI, Grok.
+Supported providers: Anthropic, OpenAI, Grok.
 
 Keys resolve in order:
 

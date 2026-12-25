@@ -1,7 +1,7 @@
 /**
  * OS detection for keyboard-shortcut labels (⌘ vs Ctrl).
- * Reads `navigator` only at call time, so it is safe in the extension's
- * content script and in client components on the marketing site.
+ * Reads `navigator` only at call time, so it is safe to import where
+ * `navigator` is missing.
  */
 export function isMacPlatform(): boolean {
   if (typeof navigator === "undefined") return false;

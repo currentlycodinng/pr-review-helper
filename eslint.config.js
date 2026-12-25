@@ -82,32 +82,6 @@ export default tseslint.config(
       "@typescript-eslint/no-non-null-assertion": "off",
     },
   },
-  // The extension reaches chrome.storage and chrome.runtime.sendMessage through
-  // exactly one module each, so a future non-Chrome target is a change in two
-  // files rather than thirty. Tests mock the raw APIs and are exempt.
-  {
-    files: ["apps/extension/src/**/*.{ts,tsx}"],
-    ignores: [
-      "apps/extension/src/lib/storage.ts",
-      "apps/extension/src/lib/messaging.ts",
-      "apps/extension/src/**/*.{test,spec}.{ts,tsx}",
-      "apps/extension/src/test/**",
-    ],
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "MemberExpression[object.object.name='chrome'][object.property.name='storage']",
-          message: "Use the helpers in lib/storage.ts instead of chrome.storage directly.",
-        },
-        {
-          selector:
-            "CallExpression[callee.object.object.name='chrome'][callee.object.property.name='runtime'][callee.property.name='sendMessage']",
-          message: "Use the helpers in lib/messaging.ts instead of chrome.runtime.sendMessage.",
-        },
-      ],
-    },
-  },
   // packages/core must stay chrome-free, React-free, and host-free
   {
     files: ["packages/core/**/*.{ts,tsx}"],
@@ -127,16 +101,7 @@ export default tseslint.config(
           ],
           patterns: [
             {
-              group: [
-                "**/apps/extension/**",
-                "@pr-review-helper/extension",
-                "@extension",
-                "@extension/**",
-                "**/apps/web/**",
-                "@web",
-                "@web/**",
-                "**/apps/cli/**",
-              ],
+              group: ["**/apps/vscode/**", "**/apps/web/**", "@web", "@web/**", "**/apps/cli/**"],
               message: "The review engine must not import a host app.",
             },
           ],
@@ -144,7 +109,7 @@ export default tseslint.config(
       ],
     },
   },
-  // packages/ui must stay chrome-free and extension-free
+  // packages/ui must stay chrome-free and host-free
   {
     files: ["packages/ui/**/*.{ts,tsx}"],
     rules: {
@@ -159,13 +124,8 @@ export default tseslint.config(
           ],
           patterns: [
             {
-              group: [
-                "**/apps/extension/**",
-                "@pr-review-helper/extension",
-                "@extension",
-                "@extension/**",
-              ],
-              message: "Shared UI must not import the extension app.",
+              group: ["**/apps/vscode/**", "**/apps/cli/**"],
+              message: "Shared UI must not import a host app.",
             },
             {
               group: ["**/apps/web/**", "@web", "@web/**"],
@@ -176,7 +136,7 @@ export default tseslint.config(
       ],
     },
   },
-  // apps/web must not import the extension
+  // apps/web: prefer @web/* over deep relatives
   {
     files: ["apps/web/**/*.{ts,tsx}"],
     rules: {
@@ -185,57 +145,9 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: [
-                "**/apps/extension/**",
-                "@pr-review-helper/extension",
-                "@extension",
-                "@extension/**",
-              ],
-              message: "Web app must not import the Chrome extension package.",
-            },
-            {
               // Prefer @web/* over deep relative paths.
               group: ["**/../../*", "../../*", "../../../*", "../../../../*"],
               message: "Use @web/... instead of deep relative imports.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  // CLI consumes the shared review UI, never extension implementation code.
-  {
-    files: ["apps/cli/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["@extension", "@extension/**", "**/apps/extension/**"],
-              message:
-                "Shared React UI belongs in @pr-review-helper/ui, not the extension package.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  // apps/extension must not import the web app; prefer @extension/* over deep relatives
-  {
-    files: ["apps/extension/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["**/apps/web/**", "@web", "@web/**"],
-              message: "Extension must not import the web app.",
-            },
-            {
-              group: ["**/../../*", "../../*", "../../../*", "../../../../*"],
-              message: "Use @extension/... instead of deep relative imports.",
             },
           ],
         },
