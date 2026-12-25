@@ -2,7 +2,7 @@
 
 Shared design tokens, brand assets, and presentational components for PR Review Helper apps.
 
-Product behavior and host-specific copy do not belong in this package. Components expose presentation and interaction primitives; the extension, CLI, or web app supplies labels, errors, and workflow language. When a control label is shared across hosts, match the canonical product wording documented in [`apps/web/README.md`](../../apps/web/README.md#product-copy).
+Product behavior and host-specific copy do not belong in this package. Components expose presentation and interaction primitives; the VS Code extension or CLI supplies labels, errors, and workflow language. When a control label is shared across hosts, match the canonical product wording documented in [`apps/web/README.md`](../../apps/web/README.md#product-copy).
 
 ## What belongs here
 
@@ -10,7 +10,7 @@ Add a module when **all** are true:
 
 - A general presentational primitive (form control, layout chrome, status) — even before a second app uses it
 - No `chrome.*`, no extension messaging, no GitHub API
-- No dependency on extension product types
+- No dependency on host app types
 - Styled with shared tokens (or fully prop-driven)
 - Safe to show on a public marketing site
 
