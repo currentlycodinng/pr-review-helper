@@ -1,8 +1,9 @@
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import type { AskHandlers } from "@pr-review-helper/ui/review/host";
 import { formatLineRangeLabel } from "@pr-review-helper/ui/review/commentTypes";
 import { Button, Kbd, Textarea } from "@pr-review-helper/ui";
 import { useReviewStore } from "@pr-review-helper/ui/review/store";
-import { ModEnterChord } from "./ShortcutKeys";
+import { ModEnterChord, ShortcutKeys } from "./ShortcutKeys";
 
 interface CommentComposerProps {
   filePath: string;
@@ -12,6 +13,8 @@ interface CommentComposerProps {
   onCancel: () => void;
   /** Ask the model about the selected lines instead of saving a draft. */
   onAsk?: (question: string) => void;
+  /** Rewrite rough notes into a review comment, streamed into the box. */
+  onWrite?: (notes: string, handlers: AskHandlers) => { cancel(): void } | null;
 }
 
 /**
@@ -25,22 +28,76 @@ export function CommentComposer({
   onSave,
   onCancel,
   onAsk,
+  onWrite,
 }: CommentComposerProps) {
   const body = useReviewStore((s) => s.composerText);
   const setBody = useReviewStore((s) => s.setComposerText);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const writeRef = useRef<{ cancel(): void } | null>(null);
+  const [writing, setWriting] = useState(false);
+  const [notes, setNotes] = useState<string | null>(null);
+  const [writeError, setWriteError] = useState<string | null>(null);
 
   useEffect(() => {
     if (useReviewStore.getState().composerAutoFocus) textareaRef.current?.focus();
+    return () => writeRef.current?.cancel();
   }, []);
 
-  const canSave = body.trim().length > 0;
+  const canSave = body.trim().length > 0 && !writing;
+  const canWrite = Boolean(onWrite) && body.trim().length > 0 && !writing;
+
+  function write(): void {
+    if (!onWrite || !canWrite) return;
+    const rough = body;
+    setWriteError(null);
+    setNotes(rough);
+    setBody("");
+    setWriting(true);
+    const append = (text: string) => setBody(useReviewStore.getState().composerText + text);
+    writeRef.current = onWrite(rough, {
+      onText: append,
+      onDone: () => {
+        writeRef.current = null;
+        setWriting(false);
+        textareaRef.current?.focus();
+      },
+      onError: (message) => {
+        writeRef.current = null;
+        setWriting(false);
+        setBody(rough);
+        setNotes(null);
+        setWriteError(message);
+      },
+    });
+    if (!writeRef.current) {
+      setWriting(false);
+      setBody(rough);
+      setNotes(null);
+    }
+  }
+
+  function restoreNotes(): void {
+    if (notes === null) return;
+    writeRef.current?.cancel();
+    writeRef.current = null;
+    setWriting(false);
+    setBody(notes);
+    setNotes(null);
+    textareaRef.current?.focus();
+  }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>): void {
     if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
-      onCancel();
+      if (writing) restoreNotes();
+      else onCancel();
+      return;
+    }
+    if (event.key.toLowerCase() === "j" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      event.stopPropagation();
+      write();
       return;
     }
     if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
@@ -62,14 +119,34 @@ export function CommentComposer({
       </div>
       <Textarea
         ref={textareaRef}
-        placeholder="Line comment (markdown supported)…"
+        placeholder={
+          onWrite
+            ? "Line comment, or rough notes for Write Comment (markdown supported)…"
+            : "Line comment (markdown supported)…"
+        }
         value={body}
+        readOnly={writing}
         onChange={(e) => setBody(e.target.value)}
         onKeyDown={handleKeyDown}
         aria-label="Comment body"
         data-testid="comment-composer-input"
       />
+      {writeError && (
+        <p className="mt-2 m-0 text-sm text-danger" role="alert">
+          {writeError}
+        </p>
+      )}
       <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
+        {notes !== null && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={restoreNotes}
+            data-testid="comment-composer-restore"
+          >
+            Back to My Notes
+          </Button>
+        )}
         <Button variant="secondary" size="sm" onClick={onCancel}>
           Cancel
           <Kbd>Esc</Kbd>
@@ -82,6 +159,19 @@ export function CommentComposer({
             data-testid="comment-composer-ask"
           >
             Ask About These Lines
+          </Button>
+        )}
+        {onWrite && (
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={!canWrite}
+            onClick={write}
+            data-testid="comment-composer-write"
+            className="disabled:opacity-40"
+          >
+            {writing ? "Writing…" : "Write Comment"}
+            <ShortcutKeys keys={["mod", "J"]} join="chord" />
           </Button>
         )}
         <Button

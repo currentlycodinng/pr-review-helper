@@ -70,6 +70,8 @@ export interface FilePreviewRequest {
 
 /** One question about the PR, a part of it, or selected lines. */
 export interface AskRequest {
+  /** "comment" turns `question` (the reviewer's rough notes) into a review comment. */
+  purpose?: "answer" | "comment";
   question: string;
   /** Earlier turns of this conversation, oldest first. */
   history: { question: string; answer: string }[];

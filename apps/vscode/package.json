@@ -69,6 +69,12 @@
           "type": "string",
           "default": "",
           "description": "Path to the claude CLI. Empty: look in PATH and the usual install folders."
+        },
+        "prReviewHelper.commentStyle": {
+          "type": "string",
+          "default": "",
+          "editPresentation": "multilineText",
+          "description": "Your own style rules for comments written from your notes, e.g. words to avoid or how you open a comment."
         }
       }
     },

@@ -3,7 +3,7 @@
  * Used by UnifiedHunk and SplitHunk.
  */
 
-import { askAboutSelection } from "@pr-review-helper/ui/review/ask";
+import { askAboutSelection, writeCommentForSelection } from "@pr-review-helper/ui/review/ask";
 import { useReviewHost } from "@pr-review-helper/ui/review/host";
 import { cn, confirm } from "@pr-review-helper/ui";
 import { highlightToLines } from "@pr-review-helper/ui/review/highlight";
@@ -168,6 +168,11 @@ export function LineExtras({
           onSave={(body) => saveDraftComment(body, unitId)}
           onCancel={closeComposer}
           onAsk={host.ask ? (question) => askAboutSelection(question, unitId) : undefined}
+          onWrite={
+            host.ask
+              ? (notes, handlers) => writeCommentForSelection(notes, unitId, handlers)
+              : undefined
+          }
         />
       )}
     </div>
