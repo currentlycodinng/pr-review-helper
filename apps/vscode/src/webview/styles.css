@@ -1,14 +1,70 @@
-@import "@fontsource/victor-mono/latin-400.css";
-@import "@fontsource/victor-mono/latin-700.css";
 @import "@pr-review-helper/ui/theme.css";
 @import "@pr-review-helper/ui/review/styles/review.css";
 @source "../../../../packages/ui/src/**/*.{ts,tsx}";
 @source "./**/*.{ts,tsx}";
 
 @theme {
-  --font-victor-mono: "Victor Mono";
-  --font-brand:
-    var(--font-victor-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-brand: var(--vscode-font-family);
+}
+
+/*
+ * The panel takes its colors and fonts from the user's VS Code theme.
+ * Unlayered, so these win over the shared @theme tokens.
+ */
+:root {
+  --editor-bg: var(--vscode-editor-background);
+  --editor-fg: var(--vscode-foreground);
+
+  --color-background: var(--vscode-sideBar-background, var(--editor-bg));
+  --color-surface: var(--editor-bg);
+  --color-surface-raised: color-mix(in srgb, var(--editor-fg) 4%, var(--editor-bg));
+  --color-surface-muted: color-mix(in srgb, var(--editor-fg) 8%, var(--editor-bg));
+
+  --color-foreground: var(--editor-fg);
+  --color-muted: var(--vscode-descriptionForeground);
+  --color-faint: var(--vscode-editorLineNumber-foreground);
+
+  --color-border: color-mix(in srgb, var(--editor-fg) 16%, var(--editor-bg));
+  --color-border-strong: color-mix(in srgb, var(--editor-fg) 28%, var(--editor-bg));
+
+  --color-primary: var(--vscode-textLink-foreground);
+  --color-primary-hover: var(--vscode-textLink-activeForeground);
+  --color-primary-foreground: var(--editor-bg);
+  --color-primary-muted: color-mix(in srgb, var(--color-primary) 16%, var(--editor-bg));
+
+  --color-success: var(--vscode-testing-iconPassed);
+  --color-warning: var(--vscode-editorWarning-foreground);
+  --color-danger: var(--vscode-errorForeground);
+  --color-danger-muted: color-mix(in srgb, var(--color-danger) 14%, var(--editor-bg));
+
+  --color-diff-add-bg: var(--vscode-diffEditor-insertedLineBackground);
+  --color-diff-add: var(--vscode-gitDecoration-addedResourceForeground);
+  --color-diff-del-bg: var(--vscode-diffEditor-removedLineBackground);
+  --color-diff-del: var(--vscode-gitDecoration-deletedResourceForeground);
+
+  --font-sans: var(--vscode-font-family);
+  --font-mono: var(--vscode-editor-font-family), ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Webview CSS has no access to the theme's token colors, so light themes get their own palette. */
+body.vscode-light,
+body.vscode-high-contrast-light {
+  --color-syntax-comment: #6e7781;
+  --color-syntax-keyword: #cf222e;
+  --color-syntax-entity: #8250df;
+  --color-syntax-string: #0a3069;
+  --color-syntax-variable: #953800;
+  --color-syntax-constant: #0550ae;
+  --color-syntax-tag: #116329;
+  --color-syntax-attr: #0550ae;
+  --color-syntax-meta: #6e7781;
+  --color-syntax-deleted: #82071e;
+  --color-syntax-inserted: #116329;
+}
+
+body.vscode-light .gr-review,
+body.vscode-high-contrast-light .gr-review {
+  color-scheme: light;
 }
 
 html,
