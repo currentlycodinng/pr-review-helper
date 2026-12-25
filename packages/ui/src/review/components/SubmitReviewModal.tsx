@@ -226,7 +226,7 @@ function ComposeReviewStep({
 
         {error ? (
           <p
-            className="m-0 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-base leading-snug text-red-200"
+            className="m-0 rounded-md border border-danger/40 bg-danger-muted px-3 py-2 text-base leading-snug text-danger"
             role="alert"
             data-testid="submit-review-error"
           >
