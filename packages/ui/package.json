@@ -9,14 +9,12 @@
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./review": "./src/review/index.ts",
     "./review/styles/*.css": "./src/review/styles/*.css",
     "./review/components/*": "./src/review/components/*.tsx",
     "./review/components/diff/deriveSelection": "./src/review/components/diff/deriveSelection.ts",
     "./review/*": "./src/review/*.ts",
     "./review/Overlay": "./src/review/Overlay.tsx",
-    "./theme.css": "./src/styles/theme.css",
-    "./assets/*": "./src/assets/*"
+    "./theme.css": "./src/styles/theme.css"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0",

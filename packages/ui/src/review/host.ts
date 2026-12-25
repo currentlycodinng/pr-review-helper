@@ -1,6 +1,6 @@
 /**
- * Host adapter for the review overlay. GitHub and the local CLI implement
- * this; the marketing preview simulates either host without importing app code.
+ * Host adapter for the review overlay. The VS Code extension (GitHub PRs) and
+ * the local CLI implement this.
  */
 
 import {
@@ -94,11 +94,6 @@ export interface AskHandlers {
 
 export interface ReviewHost {
   kind: "github" | "local";
-  /** Marketing demo controls. The underlying kind still drives the real host UI. */
-  preview?: {
-    mode: "cli" | "chrome";
-    onModeChange(mode: "cli" | "chrome"): void;
-  };
   assetUrl(path: string): string;
   persistSession(key: string, data: unknown): Promise<void>;
   clearSession?(key: string): Promise<void>;

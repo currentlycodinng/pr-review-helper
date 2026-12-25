@@ -3,7 +3,6 @@ import type { ReviewEvent } from "@pr-review-helper/ui/review/commentTypes";
 import { Button, Kbd, ModalShell } from "@pr-review-helper/ui";
 
 export interface ReviewSubmittedModalProps {
-  preview?: boolean;
   open: boolean;
   event: ReviewEvent;
   /** Number of line comments included in the submitted review. */
@@ -30,7 +29,6 @@ function eventSummary(event: ReviewEvent, commentCount: number): string {
  * Post-submit confirmation: success icon, what was submitted, single exit CTA.
  */
 export function ReviewSubmittedModal({
-  preview = false,
   open,
   event,
   commentCount,
@@ -80,16 +78,14 @@ export function ReviewSubmittedModal({
       </div>
 
       <h2 id={titleId} className="m-0 text-center text-lg font-semibold text-foreground">
-        {preview ? "Sample Review Submitted" : "Review Submitted"}
+        Review Submitted
       </h2>
 
       <p
         className="mt-2 mb-0 text-center text-base leading-relaxed text-muted"
         data-testid="review-submitted-summary"
       >
-        {preview
-          ? `Preview complete. Nothing was posted to GitHub. Your sample review included ${commentCount} line comment${commentCount === 1 ? "" : "s"}.`
-          : eventSummary(event, commentCount)}
+        {eventSummary(event, commentCount)}
       </p>
 
       <Button

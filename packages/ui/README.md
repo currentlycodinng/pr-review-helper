@@ -1,8 +1,8 @@
 # `@pr-review-helper/ui`
 
-Shared design tokens, brand assets, and presentational components for PR Review Helper apps.
+Shared design tokens, the review UI and presentational components for PR Review Helper apps.
 
-Product behavior and host-specific copy do not belong in this package. Components expose presentation and interaction primitives; the VS Code extension or CLI supplies labels, errors, and workflow language. When a control label is shared across hosts, match the canonical product wording documented in [`apps/web/README.md`](../../apps/web/README.md#product-copy).
+Product behavior and host-specific copy do not belong in this package. Components expose presentation and interaction primitives; the VS Code extension or CLI supplies labels, errors, and workflow language. When a control label is shared across hosts, use the same wording in both.
 
 ## What belongs here
 
@@ -12,7 +12,6 @@ Add a module when **all** are true:
 - No `chrome.*`, no extension messaging, no GitHub API
 - No dependency on host app types
 - Styled with shared tokens (or fully prop-driven)
-- Safe to show on a public marketing site
 
 ## Package surface
 
@@ -40,12 +39,11 @@ import {
 } from "@pr-review-helper/ui";
 import type { SelectOption, ConfirmOptions } from "@pr-review-helper/ui";
 import "@pr-review-helper/ui/theme.css";
-import iconUrl from "@pr-review-helper/ui/assets/icon.png";
 ```
 
 ### Design tokens
 
-One dark palette in `src/styles/theme.css` (`@theme` → Tailwind utilities + `var(--color-*)`):
+One dark palette in `src/styles/theme.css` (the VS Code extension maps these tokens to the editor theme) (`@theme` → Tailwind utilities + `var(--color-*)`):
 
 | Token                                                                | Utilities           | Role                       |
 | -------------------------------------------------------------------- | ------------------- | -------------------------- |
@@ -62,11 +60,11 @@ One dark palette in `src/styles/theme.css` (`@theme` → Tailwind utilities + `v
 | `diff-add` / `diff-del` (+ `-bg`)                                    | `text-diff-add`, …  | Diff chrome                |
 | `syntax-*`                                                           | —                   | highlight.js (SCSS)        |
 
-Used by the marketing site, options page, welcome page, and review overlay.
+Used by the CLI UI and the VS Code review panel.
 
 ### Form controls
 
-- **Button** — `variant`: `primary` | `secondary` | `destructive` | `ghost`; `size`: `sm` | `md` | `lg`. Use `buttonClassName()` on `<a>` / Next `Link` when you need a link that looks like a button.
+- **Button** — `variant`: `primary` | `secondary` | `destructive` | `ghost`; `size`: `sm` | `md` | `lg`. Use `buttonClassName()` on an `<a>` that should look like a button.
 - **Input** / **Textarea** / **Label** — standard field primitives.
 - **Select** — accessible custom listbox with optional rich option content (`"use client"` for RSC hosts).
 - **Toggle** — WAI-ARIA switch.
@@ -77,7 +75,7 @@ Used by the marketing site, options page, welcome page, and review overlay.
 - **ProviderIcon** — decorative provider logo (`src` + optional invert for dark-on-transparent marks).
 - **confirm** / **ConfirmationHost** — queued confirmation dialog. Mount `ConfirmationHost` once in the React root that needs it.
 
-- **Source exports only** — no `build` emit step; apps transpile via Vite / Next `transpilePackages`.
+- **Source exports only** — no `build` emit step; apps transpile it with Vite.
 - **RSC-safe by default** — keep components free of hooks/browser APIs unless marked `"use client"` (Select and confirmation are the exceptions).
 
 ## Scripts

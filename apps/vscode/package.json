@@ -116,7 +116,6 @@
     "package": "pnpm run build && npx -y @vscode/vsce package --no-dependencies --out dist-vsix/pr-review-helper.vsix"
   },
   "devDependencies": {
-    "@fontsource/victor-mono": "^5.3.0",
     "@pr-review-helper/core": "workspace:*",
     "@pr-review-helper/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",

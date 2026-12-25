@@ -9,8 +9,6 @@ export default tseslint.config(
       "**/dist/**",
       "**/node_modules/**",
       "**/coverage/**",
-      "**/.next/**",
-      "**/.wrangler/**",
       "**/out/**",
       "**/test-results/**",
       "**/playwright-report/**",
@@ -68,13 +66,6 @@ export default tseslint.config(
       },
     },
   },
-  // Next.js generates this file with triple-slash refs
-  {
-    files: ["**/next-env.d.ts"],
-    rules: {
-      "@typescript-eslint/triple-slash-reference": "off",
-    },
-  },
   {
     files: ["**/*.{test,spec}.{ts,tsx}", "**/test/**/*.{ts,tsx}"],
     rules: {
@@ -101,7 +92,7 @@ export default tseslint.config(
           ],
           patterns: [
             {
-              group: ["**/apps/vscode/**", "**/apps/web/**", "@web", "@web/**", "**/apps/cli/**"],
+              group: ["**/apps/vscode/**", "**/apps/cli/**"],
               message: "The review engine must not import a host app.",
             },
           ],
@@ -126,28 +117,6 @@ export default tseslint.config(
             {
               group: ["**/apps/vscode/**", "**/apps/cli/**"],
               message: "Shared UI must not import a host app.",
-            },
-            {
-              group: ["**/apps/web/**", "@web", "@web/**"],
-              message: "Shared UI must not import the web app.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  // apps/web: prefer @web/* over deep relatives
-  {
-    files: ["apps/web/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              // Prefer @web/* over deep relative paths.
-              group: ["**/../../*", "../../*", "../../../*", "../../../../*"],
-              message: "Use @web/... instead of deep relative imports.",
             },
           ],
         },

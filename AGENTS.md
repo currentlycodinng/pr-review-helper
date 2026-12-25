@@ -45,7 +45,7 @@ Providers: `@pr-review-helper/core` (`ProviderClient`).
 
 ## packages/ui
 
-- **ui:** transpile via `transpilePackages`. Tokens `@pr-review-helper/ui/theme.css`. Tailwind v4 that uses ui must `@source packages/ui/src/**/*.{ts,tsx}`.
+- **ui:** source-only, apps transpile it with Vite. Tokens `@pr-review-helper/ui/theme.css`. Tailwind v4 that uses ui must `@source packages/ui/src/**/*.{ts,tsx}`.
 - **review UI:** `@pr-review-helper/ui/review` contains the overlay, store, and host contract. The VS Code extension and the CLI supply their own hosts; shared review code must not import from an app. Import `review/styles/review.css` alongside the theme.
 
 ## Building UI
