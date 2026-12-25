@@ -19,7 +19,8 @@
   ],
   "main": "./dist/extension.cjs",
   "activationEvents": [
-    "onUri"
+    "onUri",
+    "onStartupFinished"
   ],
   "contributes": {
     "commands": [
@@ -43,6 +44,17 @@
         "command": "prReviewHelper.disconnect",
         "title": "Disconnect From Claude",
         "category": "PR Review Helper"
+      },
+      {
+        "command": "prReviewHelper.refresh",
+        "title": "Refresh",
+        "category": "PR Review Helper",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "prReviewHelper.signIn",
+        "title": "Sign In to GitHub",
+        "category": "PR Review Helper"
       }
     ],
     "configuration": {
@@ -59,6 +71,37 @@
           "description": "Path to the claude CLI. Empty: look in PATH and the usual install folders."
         }
       }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "prReviewHelper",
+          "title": "PR Review Helper",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "prReviewHelper": [
+        {
+          "id": "prReviewHelper.pulls",
+          "name": "Pull Requests"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "prReviewHelper.review",
+          "when": "view == prReviewHelper.pulls",
+          "group": "navigation@1"
+        },
+        {
+          "command": "prReviewHelper.refresh",
+          "when": "view == prReviewHelper.pulls",
+          "group": "navigation@2"
+        }
+      ]
     }
   },
   "scripts": {
