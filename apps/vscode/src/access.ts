@@ -67,9 +67,13 @@ export async function resolveAccess(
   context: vscode.ExtensionContext,
 ): Promise<ClaudeAccess | null> {
   const choice = context.globalState.get<string>(CHOICE_KEY);
-  if (choice === "claudeCode") {
+  // With nothing chosen yet, an installed Claude Code is used without asking.
+  if (choice === "claudeCode" || choice === undefined) {
     const found = claudePath();
-    if (found) return { kind: "claudeCode", claudePath: found };
+    if (found) {
+      if (choice === undefined) await context.globalState.update(CHOICE_KEY, "claudeCode");
+      return { kind: "claudeCode", claudePath: found };
+    }
   }
   if (choice === "apiKey") {
     const apiKey = await context.secrets.get(API_KEY_SECRET);

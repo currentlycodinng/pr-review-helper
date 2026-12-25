@@ -45,6 +45,39 @@ async function token(): Promise<string> {
   return session.accessToken;
 }
 
+export interface PullRequestSummary {
+  url: string;
+  title: string;
+  repo: string;
+  number: number;
+}
+
+/** Null when VS Code has no GitHub session yet; never prompts. */
+export async function searchPullRequests(query: string): Promise<PullRequestSummary[] | null> {
+  const session = await vscode.authentication.getSession("github", ["repo"], { silent: true });
+  if (!session) return null;
+  const response = await fetch(
+    `${API}/search/issues?per_page=30&q=${encodeURIComponent(`is:pr is:open archived:false ${query}`)}`,
+    {
+      headers: {
+        authorization: `Bearer ${session.accessToken}`,
+        accept: "application/vnd.github+json",
+        "x-github-api-version": "2022-11-28",
+      },
+    },
+  );
+  if (!response.ok) throw new Error(`GitHub ${response.status}: ${response.statusText}`);
+  const body = (await response.json()) as {
+    items: { html_url: string; title: string; number: number; repository_url: string }[];
+  };
+  return body.items.map((item) => ({
+    url: item.html_url,
+    title: item.title,
+    number: item.number,
+    repo: item.repository_url.replace(`${API}/repos/`, ""),
+  }));
+}
+
 export async function githubAccount(): Promise<{ login: string } | null> {
   const session = await vscode.authentication.getSession("github", ["repo"], {
     createIfNone: true,

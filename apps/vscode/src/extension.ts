@@ -8,6 +8,7 @@ import {
   type PullRequestRef,
 } from "./github";
 import { clearAllFlags, ReviewPanel } from "./panel";
+import { PullRequestsView } from "./sidebar";
 
 function workspaceRoot(): string | undefined {
   const active = vscode.window.activeTextEditor?.document.uri;
@@ -43,13 +44,42 @@ export function activate(context: vscode.ExtensionContext): void {
   );
   context.subscriptions.push(comments);
 
+  const pulls = new PullRequestsView();
+  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
+  status.text = "$(checklist) Review PR";
+  status.tooltip = "PR Review Helper: Review Pull Request";
+  status.command = "prReviewHelper.review";
+  status.show();
+  context.subscriptions.push(
+    status,
+    vscode.window.createTreeView("prReviewHelper.pulls", { treeDataProvider: pulls }),
+    vscode.commands.registerCommand("prReviewHelper.refresh", () => pulls.refresh()),
+    vscode.commands.registerCommand("prReviewHelper.signIn", async () => {
+      await vscode.authentication.getSession("github", ["repo"], { createIfNone: true });
+      pulls.refresh();
+    }),
+    vscode.authentication.onDidChangeSessions((event) => {
+      if (event.provider.id === "github") pulls.refresh();
+    }),
+  );
+
   context.subscriptions.push(
     vscode.commands.registerCommand("prReviewHelper.review", async (arg?: unknown) => {
       const root = workspaceRoot();
       const ref = await pickPullRequest(root, arg);
       if (!ref) return;
       const access = await resolveAccess(context);
-      if (!access) return;
+      if (!access) {
+        void vscode.window
+          .showWarningMessage(
+            "PR Review Helper needs Claude Code or an Anthropic API key to review.",
+            "Connect to Claude",
+          )
+          .then((choice) => {
+            if (choice) void vscode.commands.executeCommand("prReviewHelper.connect");
+          });
+        return;
+      }
       const config = vscode.workspace.getConfiguration("prReviewHelper");
       try {
         const pr = await vscode.window.withProgress(
