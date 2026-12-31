@@ -24,7 +24,7 @@
     "@pr-review-helper/core": "workspace:*",
     "fuse.js": "^7.5.0",
     "highlight.js": "^11.11.1",
-    "zustand": "^5.0.14",
+    "zustand": "^5.1.1",
     "clsx": "^2.1.1",
     "@react-symbols/icons": "^1.4.1"
   },
